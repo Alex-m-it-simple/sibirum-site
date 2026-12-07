@@ -1,4 +1,7 @@
 {
-  "yandexClientId": "ID",
-  "updatedAt": 1733240000000
+  "version": 1,
+  "yandexClientId": "3c2c5ef9a03646b0a488f45ed04ce0a4",
+  "blockedClientIds": [],
+  "updatedAt": 1796355855059,
+  "sig": "MEUCIQCk2uWNcF/FxZXFw1X2S1k+gCpwYhK7yNUa2M+DbciirQIgcaJvq+fdhLtBbvIYe4kjPCf5n10iSaDv54Dd8cM+X4c="
 }
