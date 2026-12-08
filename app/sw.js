@@ -1,4 +1,4 @@
-const CACHE_NAME = 'simplechat-pwa-202612081417';
+const CACHE_NAME = 'simplechat-pwa-202612081627';
 const STATIC_ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', (event) => {
