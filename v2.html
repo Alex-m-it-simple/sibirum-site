@@ -47,8 +47,8 @@
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(13, 148, 136, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(13, 148, 136, 0.055) 1px, transparent 1px);
+        linear-gradient(to right, rgba(13, 148, 136, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 148, 136, 0.05) 1px, transparent 1px);
       background-size: 48px 48px;
       mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 45%, transparent 100%);
       -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 45%, transparent 100%);
@@ -66,8 +66,8 @@
       height: 460px;
       background: radial-gradient(
         circle,
-        rgba(8, 145, 178, 0.1) 0%,
-        rgba(22, 163, 74, 0.06) 45%,
+        rgba(8, 145, 178, 0.09) 0%,
+        rgba(22, 163, 74, 0.055) 45%,
         transparent 72%
       );
       filter: blur(42px);
@@ -284,7 +284,7 @@
       transform: translate(2px, -2px);
     }
 
-    /* Подсветка всей карточки при наведении на связанный тег */
+    /* Подсветка карточки при наведении на связанный тег */
     .card.tech-highlight {
       border-color: rgba(8, 145, 178, 0.5);
       box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.14), 0 16px 32px -12px rgba(8, 145, 178, 0.18);
@@ -349,7 +349,6 @@
       padding-right: 14px;
     }
 
-    /* На мобильных — компактный Segmented Control */
     @media (max-width: 720px) {
       .side-tabs {
         display: grid;
@@ -1214,7 +1213,7 @@
             },
             {
               head: 'Локальный голосовой интерфейс',
-              text: 'Распознавание и синтез речи (STT/TTS) в связке с локальной языковой моделью для управления голосом внутри периметра.'
+              text: 'Распознавание и синтез речи (STT/TTS) в свяке с локальной языковой моделью для управления голосом внутри периметра.'
             }
           ]
         },
@@ -1276,7 +1275,7 @@
         if (e.key === 'Escape') closeDrawer();
       });
 
-      // 6. Нейросеть: постоянный цвет, свечение, кривизна с 3 отклонениями + автономный режим на мобильных
+      // 6. Органическая нейросеть: градиент радуги с фиксацией цвета нейрона при рождении
       const canvas = document.getElementById('neural-canvas');
       const ctx = canvas.getContext('2d');
 
@@ -1289,14 +1288,14 @@
       let height = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      const NODE_RGB = { r: 13, g: 148, b: 136 };
-      const GLOW_RGB = { r: 6, g: 182, b: 212 };
+      // Текущий оттенок спектра радуги (0..360)
+      let rainbowHue = 165;
 
       const nodes = [];
       const pulses = [];
 
-      const MAX_NODES = isTouch ? 6 : 44;
-      const CONNECTION_DIST = isTouch ? 180 : 135;
+      const MAX_NODES = isTouch ? 6 : 32;
+      const CONNECTION_DIST = isTouch ? 190 : 155;
       const MAX_LINKS_PER_NODE = 2;
 
       function resize() {
@@ -1311,39 +1310,87 @@
       window.addEventListener('resize', resize);
       resize();
 
+      // Адаптивная яркость для светлого фона (чтобы жёлтый и салатовый оставались сочными)
+      function getLightness(hue) {
+        const h = ((hue % 360) + 360) % 360;
+        if (h >= 38 && h <= 165) return 39;
+        return 46;
+      }
+
+      function hsla(hue, alpha, lightBoost = 0, sat = 84) {
+        const l = Math.min(92, getLightness(hue) + lightBoost);
+        return `hsla(${Math.round(hue)}, ${sat}%, ${l}%, ${alpha.toFixed(3)})`;
+      }
+
+      // Создаёт нейрон с органической формой сомы, дендритами и фиксированным цветом
       function spawnNode(x, y, boost = false, persistent = false) {
         if (nodes.length >= MAX_NODES) nodes.shift();
+
+        const lockedHue = rainbowHue;
+        rainbowHue = (rainbowHue + 16) % 360;
+
         const angle = Math.random() * Math.PI * 2;
         const speed = persistent
-          ? 0.22 + Math.random() * 0.25
-          : (boost ? 0.52 : 0.16) + Math.random() * 0.32;
+          ? 0.2 + Math.random() * 0.22
+          : (boost ? 0.42 : 0.14) + Math.random() * 0.24;
+
+        // Параметры органического контура тела нейрона (сомы)
+        const lobes = [
+          { freq: 2, amp: 0.14 + Math.random() * 0.08, phase: Math.random() * Math.PI * 2 },
+          { freq: 3, amp: 0.12 + Math.random() * 0.09, phase: Math.random() * Math.PI * 2 },
+          { freq: 5, amp: 0.06 + Math.random() * 0.05, phase: Math.random() * Math.PI * 2 }
+        ];
+
+        // 3–4 коротких органических отростка-дендрита вокруг клетки
+        const dendriteCount = 3 + Math.floor(Math.random() * 2);
+        const dendrites = [];
+        const baseStep = (Math.PI * 2) / dendriteCount;
+        for (let i = 0; i < dendriteCount; i++) {
+          dendrites.push({
+            angle: i * baseStep + (Math.random() - 0.5) * 0.7,
+            length: 7 + Math.random() * 7,
+            bend: (Math.random() - 0.5) * 0.65
+          });
+        }
 
         nodes.push({
-          x: x + (Math.random() - 0.5) * 18,
-          y: y + (Math.random() - 0.5) * 18,
+          x: x + (Math.random() - 0.5) * 14,
+          y: y + (Math.random() - 0.5) * 14,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          radius: 1.7 + Math.random() * 1.1,
-          life: persistent ? 0.85 : 1.0,
-          decay: persistent ? 0 : 0.0065 + Math.random() * 0.004,
+          radius: 3.4 + Math.random() * 1.4,
+          hue: lockedHue,
+          life: persistent ? 0.88 : 1.0,
+          decay: persistent ? 0 : 0.0052 + Math.random() * 0.003,
           persistent,
+          lobes,
+          dendrites,
+          nucleusAngle: Math.random() * Math.PI * 2,
           curveSign: Math.random() > 0.5 ? 1 : -1,
           curvePhase: Math.random() * Math.PI * 2,
-          ampScale: 0.85 + Math.random() * 0.45
+          pulseOffset: Math.random()
         });
       }
 
-      // Для мобильных устройств запускаем 6 плавно дрейфующих узлов
       if (isTouch) {
         for (let i = 0; i < 6; i++) {
           spawnNode(Math.random() * width, Math.random() * height, false, true);
         }
       } else {
         let lastSpawn = 0;
+        let lastX = -999;
+        let lastY = -999;
+
         window.addEventListener('mousemove', (e) => {
           const now = performance.now();
-          if (now - lastSpawn < 44) return;
+          const moved = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+
+          // Сниженная частота: спавним только раз в 95 мс и при реальном смещении курсора
+          if (now - lastSpawn < 95 || moved < 26) return;
+
           lastSpawn = now;
+          lastX = e.clientX;
+          lastY = e.clientY;
           spawnNode(e.clientX, e.clientY, false, false);
         });
 
@@ -1352,42 +1399,172 @@
             x: e.clientX,
             y: e.clientY,
             radius: 6,
-            maxRadius: 95,
-            alpha: 0.5
+            maxRadius: 90,
+            alpha: 0.45,
+            hue: rainbowHue
           });
-          for (let i = 0; i < 4; i++) {
+          for (let i = 0; i < 3; i++) {
             spawnNode(e.clientX, e.clientY, true, false);
           }
         });
       }
 
-      function drawMultiBendSynapse(a, b, dist, timeSec) {
+      // Точка на кубической кривой Безье для бегущего синаптического импульса
+      function cubicPoint(t, p0, p1, p2, p3) {
+        const u = 1 - t;
+        const tt = t * t;
+        const uu = u * u;
+        const uuu = uu * u;
+        const ttt = tt * t;
+        return {
+          x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+          y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
+        };
+      }
+
+      // Отрисовка естественного органического синапса с цветовым градиентом A -> B
+      function drawOrganicSynapse(a, b, dist, alpha, timeSec) {
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const nx = -dy / dist;
         const ny = dx / dist;
 
-        const baseAmp = dist * 0.22 * a.ampScale;
-        const wave = Math.sin(timeSec * 2.4 + a.curvePhase) * 5;
-        const sign = a.curveSign;
+        // Асимметричные контрольные точки создают живой S- или C-изгиб без искусственной синусоиды
+        const sway1 = Math.sin(timeSec * 1.3 + a.curvePhase) * 8;
+        const sway2 = Math.cos(timeSec * 1.1 + b.curvePhase) * 8;
 
-        const d1 = (baseAmp + wave) * sign;
-        const d2 = (baseAmp * 1.08 - wave) * -sign;
-        const d3 = (baseAmp * 0.82 + wave * 0.7) * sign;
+        const offset1 = (dist * 0.24 + sway1) * a.curveSign;
+        const offset2 = (dist * 0.21 + sway2) * (a.curveSign * (a.curvePhase > 3.14 ? -1 : 0.65));
 
-        const p1 = { x: a.x + dx * 0.24 + nx * d1, y: a.y + dy * 0.24 + ny * d1 };
-        const p2 = { x: a.x + dx * 0.50 + nx * d2, y: a.y + dy * 0.50 + ny * d2 };
-        const p3 = { x: a.x + dx * 0.76 + nx * d3, y: a.y + dy * 0.76 + ny * d3 };
+        const cp1 = {
+          x: a.x + dx * 0.31 + nx * offset1,
+          y: a.y + dy * 0.31 + ny * offset1
+        };
+        const cp2 = {
+          x: a.x + dx * 0.69 + nx * offset2,
+          y: a.y + dy * 0.69 + ny * offset2
+        };
 
-        const m12 = { x: (p1.x + p2.x) * 0.5, y: (p1.y + p2.y) * 0.5 };
-        const m23 = { x: (p2.x + p3.x) * 0.5, y: (p2.y + p3.y) * 0.5 };
+        const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+        grad.addColorStop(0, hsla(a.hue, alpha));
+        grad.addColorStop(1, hsla(b.hue, alpha));
 
+        // Мягкое свечение волокна
+        ctx.save();
+        ctx.strokeStyle = grad;
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 3.2;
+        ctx.globalAlpha = 0.22;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
-        ctx.quadraticCurveTo(p1.x, p1.y, m12.x, m12.y);
-        ctx.quadraticCurveTo(p2.x, p2.y, m23.x, m23.y);
-        ctx.quadraticCurveTo(p3.x, p3.y, b.x, b.y);
+        ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, b.x, b.y);
         ctx.stroke();
+
+        // Основная тонкая нить аксона
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, b.x, b.y);
+        ctx.stroke();
+
+        // Бегущий световой импульс по синапсу
+        const travel = (timeSec * 0.55 + a.pulseOffset) % 1;
+        const spark = cubicPoint(travel, a, cp1, cp2, b);
+        const sparkHue = a.hue + (b.hue - a.hue) * travel;
+        ctx.fillStyle = hsla(sparkHue, alpha * 0.95, 16, 95);
+        ctx.beginPath();
+        ctx.arc(spark.x, spark.y, 1.75, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Отрисовка органического нейрона (дендриты + асимметричная сома + ядро)
+      function drawOrganicNeuron(n, timeSec) {
+        const life = n.life;
+        const hue = n.hue;
+
+        ctx.save();
+        ctx.translate(n.x, n.y);
+
+        // 1. Внешнее мягкое био-свечение
+        const halo = ctx.createRadialGradient(0, 0, 1, 0, 0, n.radius * 3.8);
+        halo.addColorStop(0, hsla(hue, life * 0.24, 10));
+        halo.addColorStop(1, hsla(hue, 0, 10));
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, n.radius * 3.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Короткие органические отростки-дендриты
+        ctx.strokeStyle = hsla(hue, life * 0.55);
+        ctx.lineWidth = 1.0;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < n.dendrites.length; i++) {
+          const d = n.dendrites[i];
+          const ang = d.angle + Math.sin(timeSec * 1.4 + i) * 0.08;
+          const startR = n.radius * 0.85;
+          const endR = n.radius + d.length * (0.75 + 0.25 * life);
+
+          const sx = Math.cos(ang) * startR;
+          const sy = Math.sin(ang) * startR;
+          const ex = Math.cos(ang + d.bend * 0.45) * endR;
+          const ey = Math.sin(ang + d.bend * 0.45) * endR;
+          const cx = Math.cos(ang - d.bend * 0.35) * (startR + endR) * 0.52;
+          const cy = Math.sin(ang - d.bend * 0.35) * (startR + endR) * 0.52;
+
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.quadraticCurveTo(cx, cy, ex, ey);
+          ctx.stroke();
+        }
+
+        // 3. Тело нейрона (сома) с плавным органическим контуром по 12 точкам
+        const segments = 12;
+        const pts = [];
+        for (let i = 0; i < segments; i++) {
+          const theta = (i / segments) * Math.PI * 2;
+          let deform = 1;
+          for (let k = 0; k < n.lobes.length; k++) {
+            const lobe = n.lobes[k];
+            deform += Math.sin(theta * lobe.freq + lobe.phase + timeSec * 1.8) * lobe.amp;
+          }
+          const r = n.radius * deform;
+          pts.push({ x: Math.cos(theta) * r, y: Math.sin(theta) * r });
+        }
+
+        ctx.beginPath();
+        for (let i = 0; i < segments; i++) {
+          const curr = pts[i];
+          const next = pts[(i + 1) % segments];
+          const midX = (curr.x + next.x) * 0.5;
+          const midY = (curr.y + next.y) * 0.5;
+          if (i === 0) {
+            const prev = pts[segments - 1];
+            ctx.moveTo((prev.x + curr.x) * 0.5, (prev.y + curr.y) * 0.5);
+          }
+          ctx.quadraticCurveTo(curr.x, curr.y, midX, midY);
+        }
+        ctx.closePath();
+
+        // Полупрозрачная заливка цитоплазмы
+        ctx.fillStyle = hsla(hue, life * 0.28, 18);
+        ctx.fill();
+
+        // Мембрана клетки
+        ctx.strokeStyle = hsla(hue, life * 0.88);
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        // 4. Светящееся ядро внутри клетки
+        const nucX = Math.cos(n.nucleusAngle) * (n.radius * 0.18);
+        const nucY = Math.sin(n.nucleusAngle) * (n.radius * 0.18);
+        ctx.fillStyle = hsla(hue, life * 0.95, 28, 95);
+        ctx.beginPath();
+        ctx.arc(nucX, nucY, n.radius * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
       }
 
       function animate(time) {
@@ -1399,32 +1576,37 @@
         ctx.clearRect(0, 0, width, height);
         const timeSec = time * 0.001;
 
+        // Плавный фоновый сдвиг радуги даже при паузе движения мыши
+        rainbowHue = (rainbowHue + 0.18) % 360;
+
+        // 1. Импульсы от клика
         for (let i = pulses.length - 1; i >= 0; i--) {
           const p = pulses[i];
-          p.radius += 2.4;
+          p.radius += 2.2;
           p.alpha *= 0.94;
           if (p.alpha < 0.015 || p.radius > p.maxRadius) {
             pulses.splice(i, 1);
             continue;
           }
-          ctx.strokeStyle = `rgba(${GLOW_RGB.r}, ${GLOW_RGB.g}, ${GLOW_RGB.b}, ${p.alpha.toFixed(3)})`;
+          ctx.strokeStyle = hsla(p.hue, p.alpha);
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.stroke();
         }
 
+        // 2. Обновление координат и жизни нейронов
         for (let i = nodes.length - 1; i >= 0; i--) {
           const n = nodes[i];
           n.x += n.vx;
           n.y += n.vy;
 
           if (n.persistent) {
-            if (n.x < 20 || n.x > width - 20) n.vx *= -1;
-            if (n.y < 20 || n.y > height - 20) n.vy *= -1;
+            if (n.x < 24 || n.x > width - 24) n.vx *= -1;
+            if (n.y < 24 || n.y > height - 24) n.vy *= -1;
           } else {
-            n.vx *= 0.992;
-            n.vy *= 0.992;
+            n.vx *= 0.99;
+            n.vy *= 0.99;
             n.life -= n.decay;
             if (n.life <= 0) {
               nodes.splice(i, 1);
@@ -1434,12 +1616,7 @@
           n.links = 0;
         }
 
-        ctx.save();
-        ctx.lineWidth = 1.35;
-        ctx.lineCap = 'round';
-        ctx.shadowBlur = 11;
-        ctx.shadowColor = `rgba(${GLOW_RGB.r}, ${GLOW_RGB.g}, ${GLOW_RGB.b}, 0.72)`;
-
+        // 3. Отрисовка органических синапсов
         for (let i = 0; i < nodes.length; i++) {
           const a = nodes[i];
           if (a.links >= MAX_LINKS_PER_NODE) continue;
@@ -1453,41 +1630,23 @@
             const dy = b.y - a.y;
             const dist = Math.hypot(dx, dy);
 
-            if (dist > 22 && dist < CONNECTION_DIST) {
+            if (dist > 26 && dist < CONNECTION_DIST) {
               a.links++;
               b.links++;
 
               const distFactor = 1 - dist / CONNECTION_DIST;
-              const alpha = Math.min(a.life, b.life) * distFactor * 0.68;
+              const alpha = Math.min(a.life, b.life) * distFactor * 0.72;
 
               if (alpha > 0.02) {
-                ctx.strokeStyle = `rgba(${NODE_RGB.r}, ${NODE_RGB.g}, ${NODE_RGB.b}, ${alpha.toFixed(3)})`;
-                drawMultiBendSynapse(a, b, dist, timeSec);
+                drawOrganicSynapse(a, b, dist, alpha, timeSec);
               }
             }
           }
         }
-        ctx.restore();
 
+        // 4. Отрисовка нейронов
         for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          const life = n.life;
-
-          ctx.fillStyle = `rgba(${GLOW_RGB.r}, ${GLOW_RGB.g}, ${GLOW_RGB.b}, ${(life * 0.22).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.radius * 3.6, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.strokeStyle = `rgba(${NODE_RGB.r}, ${NODE_RGB.g}, ${NODE_RGB.b}, ${(life * 0.85).toFixed(3)})`;
-          ctx.lineWidth = 1.15;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.radius * 2.0, 0, Math.PI * 2);
-          ctx.stroke();
-
-          ctx.fillStyle = `rgba(255, 255, 255, ${(life * 0.95).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.radius * 0.9, 0, Math.PI * 2);
-          ctx.fill();
+          drawOrganicNeuron(nodes[i], timeSec);
         }
 
         requestAnimationFrame(animate);
