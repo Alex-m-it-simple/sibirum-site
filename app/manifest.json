@@ -1,0 +1,19 @@
+{
+  "name": "SimpleChat",
+  "short_name": "SimpleChat",
+  "description": "Личный зашифрованный мессенджер без серверов (BYOS)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F4F3",
+  "theme_color": "#2E9E44",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23286109'/%3E%3Ccircle cx='50' cy='21' r='14' fill='%23E62B1E'/%3E%3Ccircle cx='70' cy='30' r='14' fill='%23FF8000'/%3E%3Ccircle cx='79' cy='50' r='14' fill='%23FFD600'/%3E%3Ccircle cx='70' cy='70' r='14' fill='%2369C928'/%3E%3Ccircle cx='50' cy='79' r='14' fill='%2300BCD4'/%3E%3Ccircle cx='30' cy='70' r='14' fill='%232962FF'/%3E%3Ccircle cx='21' cy='50' r='14' fill='%238E24AA'/%3E%3Ccircle cx='30' cy='30' r='14' fill='%23E91E63'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23FFF59D' stroke='%235D4037' stroke-width='3'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
