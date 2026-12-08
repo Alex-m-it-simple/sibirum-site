@@ -1,133 +1,856 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <a href="directions.html">Направления</a>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>СибирУм — мобильные приложения и IT-решения</title>
-  <meta name="description" content="СибирУм — разработка простых и полезных мобильных приложений для Android." />
+  <meta name="description" content="СибирУм — разработка простых и полезных мобильных приложений для Android, внедрение ИИ и IT-решений." />
   <style>
     :root {
-      --bg: #f6f8f7;
-      --card: #ffffff;
-      --text: #151c18;
-      --muted: #5a6860;
-      --accent: #1f7a4c;
-      --border: #dfe6e2;
+      --bg-base: #050811;
+      --bg-surface: rgba(12, 18, 32, 0.68);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-default: #38bdf8;
+      --brand-green: #34d399;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
       line-height: 1.6;
+      position: relative;
     }
-    .wrap {
-      max-width: 820px;
+
+    /* Инженерная фоновая сетка */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 40%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Фоновое свечение, подстраивающееся под активную карточку */
+    .ambient-glow {
+      position: fixed;
+      top: -18%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      height: 480px;
+      background: radial-gradient(circle, var(--glow-color, rgba(56, 189, 248, 0.14)) 0%, transparent 70%);
+      filter: blur(44px);
+      pointer-events: none;
+      transition: background 0.6s ease;
+      z-index: 0;
+    }
+
+    /* Слой нейронных связей */
+    #neural-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 40px 20px 60px;
+      padding: 36px 24px 80px;
     }
+
+    /* Шапка */
     header {
-      margin-bottom: 36px;
-    }
-    .brand {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0 0 8px;
-    }
-    .brand span {
-      color: var(--accent);
-    }
-    .subtitle {
-      margin: 0;
-      font-size: 17px;
-      color: var(--muted);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 19px;
-    }
-    .card p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: #e7f4ed;
-      padding: 4px 10px;
-      border-radius: 99px;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-      font-size: 14px;
-      color: var(--muted);
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .links {
-      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
       flex-wrap: wrap;
       gap: 16px;
     }
-    a {
-      color: var(--accent);
+
+    .brand {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
-    a:hover {
+
+    .brand span {
+      color: var(--brand-green);
+      text-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 7px 13px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(8px);
+      transition: all 0.22s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-default);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Главный блок */
+    .hero {
+      max-width: 820px;
+      margin-bottom: 48px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #38bdf8;
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--brand-green);
+      box-shadow: 0 0 8px var(--brand-green);
+      animation: pulse-dot 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 15%, #cbd5e1 65%, #64748b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      max-width: 720px;
+    }
+
+    /* Сетка 4 направлений */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px 26px 26px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease,
+                  background-color 0.3s ease;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--card-color, #38bdf8), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 10px;
+      height: 10px;
+      border-top: 1.5px solid var(--card-color, #38bdf8);
+      border-right: 1.5px solid var(--card-color, #38bdf8);
+      opacity: 0.35;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: rgba(15, 23, 42, 0.84);
+      border-color: rgba(var(--card-rgb, 56, 189, 248), 0.45);
+      box-shadow:
+        0 18px 40px -15px rgba(0, 0, 0, 0.75),
+        0 0 24px -6px rgba(var(--card-rgb, 56, 189, 248), 0.22);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover::after {
+      opacity: 0.95;
+      transform: translate(2px, -2px);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--card-color, #38bdf8);
+    }
+
+    .card-index {
+      opacity: 0.65;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.58;
+    }
+
+    /* Боковые вкладки внутри карточки RuStore */
+    .rustore-layout {
+      display: grid;
+      grid-template-columns: 164px 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+      background: rgba(5, 8, 17, 0.55);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .rustore-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .side-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-right: 1px solid rgba(148, 163, 184, 0.12);
+      padding-right: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .side-tabs {
+        flex-direction: row;
+        border-right: none;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        padding-right: 0;
+        padding-bottom: 8px;
+      }
+    }
+
+    .side-tab-btn {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 9px 10px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.35;
+    }
+
+    .side-tab-btn:hover {
+      color: #f8fafc;
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .side-tab-btn.active {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.38);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.15);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .tab-panel-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+
+    .tab-panel-desc {
+      font-size: 13.5px !important;
+      color: var(--text-secondary);
+      margin-bottom: 0 !important;
+      line-height: 1.52 !important;
+    }
+
+    .tab-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .privacy-mini-link {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .privacy-mini-link:hover {
+      color: #34d399;
+      border-color: #34d399;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .card:hover .tag {
+      border-color: rgba(var(--card-rgb, 56, 189, 248), 0.3);
+      color: #f1f5f9;
+    }
+
+    /* Подвал — сохраняет все действующие ссылки и контакты */
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    footer a {
+      color: var(--brand-green);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    footer a:hover {
       text-decoration: underline;
+      opacity: 0.9;
+    }
+
+    .copyright {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      opacity: 0.75;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+
+  <div class="cyber-grid"></div>
+  <div class="ambient-glow" id="ambient-glow"></div>
+  <canvas id="neural-canvas"></canvas>
+
+  <div class="container">
     <header>
-      <h1 class="brand">Сибир<span>Ум</span></h1>
-      <p class="subtitle">Умные технологии простыми словами — полезные приложения для дома и повседневных задач.</p>
+      <a href="/" class="brand">Сибир<span>Ум</span></a>
+      <nav class="nav-links" aria-label="Навигация по разделам">
+        <a href="#directions" class="nav-link">Направления</a>
+        <a href="#rustore-apps" class="nav-link">Приложения RuStore</a>
+        <a href="#contacts" class="nav-link">Поддержка и документы</a>
+      </nav>
     </header>
 
-    <main class="grid">
-      <article class="card">
-        <h2>Калькулятор ремонта</h2>
-        <p>Точный расчёт обоев по полотнам с учётом раппорта, напольных покрытий и расхода материалов без лишних обрезков.</p>
-        <span class="badge">Скоро в RuStore</span>
+    <section class="hero">
+      <div class="hero-kicker">
+        <span class="status-dot"></span>
+        <span>IT-решения · Мобильная разработка · Прикладной AI</span>
+      </div>
+      <h1>Умные технологии простыми словами</h1>
+      <p>
+        Полезные приложения для дома и повседневных задач, управление ИТ-проектами полного цикла, локальные решения умного дома и внедрение ИИ в бизнес-процессы.
+      </p>
+    </section>
+
+    <main class="grid" id="directions">
+      <!-- 01. Заказная разработка -->
+      <article class="card" style="--card-color: #38bdf8; --card-rgb: 56, 189, 248;" data-rgb="56, 189, 248">
+        <div>
+          <div class="card-meta">
+            <span>Delivery &amp; Web</span>
+            <span class="card-index">01</span>
+          </div>
+          <h2>Заказная разработка и управление проектами</h2>
+          <p>
+            Ведение ИТ-проектов полного цикла: обследование бизнес-процессов, формализация требований (BPMN, Use Case), декомпозиция задач, координация разработки и тестирования, проведение демо и приёмка. Сборка рабочих веб-прототипов.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">Project Management</span>
+          <span class="tag">BPMN / Use Case</span>
+          <span class="tag">JS / HTML5</span>
+          <span class="tag">WebRTC / Socket.IO</span>
+        </div>
       </article>
 
-      <article class="card">
-        <h2>SimpleChat</h2>
-        <p>Приватный мессенджер со сквозным шифрованием AES-256 и хранением переписки в личном облаке пользователя.</p>
-        <span class="badge">Скоро в RuStore</span>
+      <!-- 02. Приложения на RuStore с двумя боковыми вкладками -->
+      <article class="card" id="rustore-apps" style="--card-color: #34d399; --card-rgb: 52, 211, 153;" data-rgb="52, 211, 153">
+        <div>
+          <div class="card-meta">
+            <span>Mobile &amp; RuStore</span>
+            <span class="card-index">02</span>
+          </div>
+          <h2>Приложения на RuStore</h2>
+
+          <div class="rustore-layout">
+            <div class="side-tabs" role="tablist" aria-label="Приложения для RuStore">
+              <button type="button" class="side-tab-btn active" role="tab" aria-selected="true" data-tab="tab-calc">
+                01 // Калькулятор ремонта
+              </button>
+              <button type="button" class="side-tab-btn" role="tab" aria-selected="false" data-tab="tab-simplechat">
+                02 // SimpleChat
+              </button>
+            </div>
+
+            <!-- Вкладка 1: Калькулятор ремонта -->
+            <div class="tab-panel active" id="tab-calc" role="tabpanel">
+              <div>
+                <div class="tab-panel-title">Калькулятор ремонта</div>
+                <p class="tab-panel-desc">
+                  Точный расчёт обоев по полотнам с учётом раппорта, напольных покрытий и расхода материалов без лишних обрезков.
+                </p>
+              </div>
+              <div class="tab-footer">
+                <span class="badge">Скоро в RuStore</span>
+                <a href="/privacy-calc" class="privacy-mini-link">Политика конфиденциальности →</a>
+              </div>
+            </div>
+
+            <!-- Вкладка 2: SimpleChat -->
+            <div class="tab-panel" id="tab-simplechat" role="tabpanel">
+              <div>
+                <div class="tab-panel-title">SimpleChat</div>
+                <p class="tab-panel-desc">
+                  Приватный мессенджер со сквозным шифрованием AES-256 и хранением переписки в личном облаке пользователя.
+                </p>
+              </div>
+              <div class="tab-footer">
+                <span class="badge">Скоро в RuStore</span>
+                <a href="/privacy-simplechat" class="privacy-mini-link">Политика конфиденциальности →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tags">
+          <span class="tag">Android Studio</span>
+          <span class="tag">Kotlin / Compose</span>
+          <span class="tag">Git</span>
+          <span class="tag">Docker AI-Test</span>
+          <span class="tag">RuStore</span>
+        </div>
+      </article>
+
+      <!-- 03. Технологии умного дома -->
+      <article class="card" style="--card-color: #fbbf24; --card-rgb: 251, 191, 36;" data-rgb="251, 191, 36">
+        <div>
+          <div class="card-meta">
+            <span>Edge &amp; IoT</span>
+            <span class="card-index">03</span>
+          </div>
+          <h2>Технологии умного дома</h2>
+          <p>
+            Проектирование локальных контуров домашней автоматизации с голосовым управлением и обработкой сценариев внутри периметра без передачи данных во внешние облака — на базе open-source платформ и локальных нейросетей.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">Home Assistant</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Local LLM</span>
+          <span class="tag">Voice / STT / TTS</span>
+        </div>
+      </article>
+
+      <!-- 04. Внедрение ИИ в бизнес-процессы -->
+      <article class="card" style="--card-color: #a78bfa; --card-rgb: 167, 139, 250;" data-rgb="167, 139, 250">
+        <div>
+          <div class="card-meta">
+            <span>AI Automation</span>
+            <span class="card-index">04</span>
+          </div>
+          <h2>Внедрение ИИ в бизнес-процессы</h2>
+          <p>
+            Создание локальных и гибридных AI-конвейеров для приёма, векторного поиска (RAG) и скоринга заявок в бэклог, интеграция чат-ботов с учётными и кассовыми системами, контуры защиты чувствительных данных.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">n8n</span>
+          <span class="tag">Ollama / Qwen</span>
+          <span class="tag">PostgreSQL + pgvector</span>
+          <span class="tag">RAG</span>
+          <span class="tag">1С / АТОЛ</span>
+        </div>
       </article>
     </main>
 
-    <footer>
+    <footer id="contacts">
       <div>Поддержка пользователей: <a href="mailto:m-it-simple@yandex.ru">m-it-simple@yandex.ru</a></div>
       <div class="links">
         <a href="/privacy-calc">Политика конфиденциальности (Калькулятор)</a>
         <a href="/privacy-simplechat">Политика конфиденциальности (SimpleChat)</a>
         <a href="/terms">Пользовательское соглашение</a>
       </div>
-      <div>© 2026 СибирУм · Омск</div>
+      <div class="copyright">© 2026 СибирУм · Омск</div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      // 1. Переключение боковых вкладок в карточке RuStore
+      const tabButtons = document.querySelectorAll('.side-tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          tabPanels.forEach((p) => p.classList.remove('active'));
+
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          const activePanel = document.getElementById(targetId);
+          if (activePanel) activePanel.classList.add('active');
+        });
+      });
+
+      // 2. Футуристичная нейросеть за курсором
+      const canvas = document.getElementById('neural-canvas');
+      const ctx = canvas.getContext('2d');
+      const ambientGlow = document.getElementById('ambient-glow');
+
+      const isTouch = window.matchMedia('(pointer: coarse)').matches;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isTouch || prefersReduced) return;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const DEFAULT_RGB = { r: 56, g: 189, b: 248 };
+      let activeRGB = { ...DEFAULT_RGB };
+
+      const nodes = [];
+      const pulses = [];
+
+      const MAX_NODES = 48;
+      const CONNECTION_DIST = 115;
+      const MAX_LINKS_PER_NODE = 2;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      document.querySelectorAll('.card').forEach((card) => {
+        card.addEventListener('mouseenter', () => {
+          const parts = (card.dataset.rgb || '56, 189, 248').split(',').map(Number);
+          activeRGB = { r: parts[0], g: parts[1], b: parts[2] };
+          ambientGlow.style.setProperty(
+            '--glow-color',
+            `rgba(${parts[0]}, ${parts[1]}, ${parts[2]}, 0.16)`
+          );
+        });
+
+        card.addEventListener('mouseleave', () => {
+          activeRGB = { ...DEFAULT_RGB };
+          ambientGlow.style.setProperty('--glow-color', 'rgba(56, 189, 248, 0.14)');
+        });
+      });
+
+      function spawnNode(x, y, boost = false) {
+        if (nodes.length >= MAX_NODES) nodes.shift();
+        const angle = Math.random() * Math.PI * 2;
+        const speed = (boost ? 0.55 : 0.18) + Math.random() * 0.35;
+
+        nodes.push({
+          x: x + (Math.random() - 0.5) * 16,
+          y: y + (Math.random() - 0.5) * 16,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: 1.5 + Math.random() * 1.1,
+          life: 1.0,
+          decay: 0.007 + Math.random() * 0.004,
+          color: { ...activeRGB },
+          curveSign: Math.random() > 0.5 ? 1 : -1,
+          curvePhase: Math.random() * Math.PI * 2
+        });
+      }
+
+      let lastSpawn = 0;
+      window.addEventListener('mousemove', (e) => {
+        const now = performance.now();
+        if (now - lastSpawn < 42) return;
+        lastSpawn = now;
+        spawnNode(e.clientX, e.clientY, false);
+      });
+
+      window.addEventListener('click', (e) => {
+        pulses.push({
+          x: e.clientX,
+          y: e.clientY,
+          radius: 6,
+          maxRadius: 95,
+          alpha: 0.45,
+          color: { ...activeRGB }
+        });
+        for (let i = 0; i < 4; i++) {
+          spawnNode(e.clientX, e.clientY, true);
+        }
+      });
+
+      function animate(time) {
+        if (document.hidden) {
+          requestAnimationFrame(animate);
+          return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        const t = time * 0.002;
+
+        for (let i = pulses.length - 1; i >= 0; i--) {
+          const p = pulses[i];
+          p.radius += 2.4;
+          p.alpha *= 0.94;
+          if (p.alpha < 0.015 || p.radius > p.maxRadius) {
+            pulses.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${p.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        for (let i = nodes.length - 1; i >= 0; i--) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          n.vx *= 0.992;
+          n.vy *= 0.992;
+          n.life -= n.decay;
+          n.links = 0;
+          if (n.life <= 0) {
+            nodes.splice(i, 1);
+          }
+        }
+
+        ctx.lineWidth = 1.05;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          if (a.links >= MAX_LINKS_PER_NODE) continue;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            if (a.links >= MAX_LINKS_PER_NODE) break;
+            const b = nodes[j];
+            if (b.links >= MAX_LINKS_PER_NODE) continue;
+
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist > 18 && dist < CONNECTION_DIST) {
+              a.links++;
+              b.links++;
+
+              const distFactor = 1 - dist / CONNECTION_DIST;
+              const alpha = Math.min(a.life, b.life) * distFactor * 0.58;
+
+              if (alpha > 0.015) {
+                const midX = (a.x + b.x) * 0.5;
+                const midY = (a.y + b.y) * 0.5;
+                const nx = -dy / dist;
+                const ny = dx / dist;
+                const wave = Math.sin(t + a.curvePhase) * 6;
+                const bend = (dist * 0.16 + wave) * a.curveSign;
+
+                const cpX = midX + nx * bend;
+                const cpY = midY + ny * bend;
+
+                const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+                grad.addColorStop(0, `rgba(${a.color.r}, ${a.color.g}, ${a.color.b}, ${alpha.toFixed(3)})`);
+                grad.addColorStop(1, `rgba(${b.color.r}, ${b.color.g}, ${b.color.b}, ${alpha.toFixed(3)})`);
+
+                ctx.strokeStyle = grad;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.quadraticCurveTo(cpX, cpY, b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const { r, g, b } = n.color;
+          const life = n.life;
+
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(life * 0.16).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius * 3.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(life * 0.72).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius * 2.05, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${(life * 0.92).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius * 0.95, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
 </body>
 </html>
