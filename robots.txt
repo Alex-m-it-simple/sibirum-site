@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+Disallow: /v2.html
+Disallow: /preview.html
+Disallow: /index-backup.html
+
+Sitemap: https://sibirum.ru/sitemap.xml
