@@ -4,14 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>СибирУм — мобильные приложения и IT-решения</title>
-  <meta name="description" content="СибирУм — разработка простых и полезных мобильных приложений для Android, внедрение ИИ и IT-решений." />
+  <meta name="description" content="СибирУм — полезные Android-приложения для RuStore, управление ИТ-проектами, локальный умный дом и внедрение ИИ в бизнес-процессы." />
+  <meta name="theme-color" content="#f4f7f6" />
+  <link rel="canonical" href="https://sibirum.ru/" />
+
+  <!-- Встроенный SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f4f7f6'/%3E%3Ctext x='9' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='32' fill='%2316a34a'%3E%D0%A1%3C/text%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='32' fill='%230891b2'%3E%D0%A3%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Telegram / VK -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="СибирУм" />
+  <meta property="og:title" content="СибирУм — мобильные приложения и IT-решения" />
+  <meta property="og:description" content="Полезные Android-приложения для RuStore, управление ИТ-проектами полного цикла, локальный умный дом и внедрение ИИ в бизнес-процессы." />
+  <meta property="og:url" content="https://sibirum.ru/" />
+  <meta property="og:image" content="https://sibirum.ru/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="СибирУм — мобильные приложения и прикладной ИИ" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="СибирУм — мобильные приложения и IT-решения" />
+  <meta name="twitter:description" content="Полезные Android-приложения для RuStore, управление ИТ-проектами, локальный умный дом и внедрение ИИ." />
+  <meta name="twitter:image" content="https://sibirum.ru/og-preview.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    @property --signal-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
     :root {
       --bg-base: #f4f7f6;
-      --bg-surface: rgba(255, 255, 255, 0.86);
+      --bg-surface: rgba(255, 255, 255, 0.88);
       --border-subtle: rgba(15, 23, 42, 0.09);
       --text-primary: #0f172a;
       --text-secondary: #475569;
@@ -75,11 +105,8 @@
     }
 
     @keyframes signal {
-      from {
-        transform: translate(-50%, -50%) rotate(0deg);
-      }
       to {
-        transform: translate(-50%, -50%) rotate(360deg);
+        --signal-angle: 360deg;
       }
     }
 
@@ -154,9 +181,9 @@
       position: sticky;
       top: 0;
       z-index: 25;
-      background: rgba(244, 247, 246, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(244, 247, 246, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -262,7 +289,7 @@
       height: 40px;
       border-radius: 10px;
       border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--text-primary);
       cursor: pointer;
       transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
@@ -291,8 +318,8 @@
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.38);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       z-index: 60;
     }
 
@@ -375,7 +402,7 @@
       margin-bottom: 48px;
     }
 
-    /* Надпись поверх анимации с мягкой матовой подложкой */
+    /* Надпись поверх анимации с плотной подложкой (без лишнего blur) */
     .hero-kicker {
       position: relative;
       z-index: 3;
@@ -390,9 +417,7 @@
       margin-bottom: 14px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(235, 247, 246, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: #eaf6f5;
       border: 1px solid rgba(13, 148, 136, 0.22);
       box-shadow: 0 2px 10px -4px rgba(13, 148, 136, 0.14);
       opacity: 0;
@@ -451,15 +476,15 @@
       }
     }
 
-    /* Карточки с Hover Lift & Glow и скользящим импульсом по контуру (signal) */
+    /* Карточки с Hover Lift & Glow и лёгким импульсом по контуру при наведении */
     .card {
       position: relative;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 28px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -471,38 +496,28 @@
       overflow: hidden;
     }
 
-    /* Скользящий световой импульс по контуру карточки (signal) */
+    /* Оптимизированный световой импульс по контуру (без 1450px слоя; активен на hover/focus) */
     .card-signal {
       position: absolute;
       inset: 0;
       border-radius: inherit;
       padding: 1.5px;
       pointer-events: none;
-      overflow: hidden;
-      opacity: 0.42;
-      transition: opacity 0.3s ease;
+      opacity: 0;
+      background: conic-gradient(
+        from var(--signal-angle),
+        transparent 0deg 300deg,
+        rgba(8, 145, 178, 0.78) 336deg,
+        rgba(22, 163, 74, 0.82) 352deg,
+        transparent 360deg
+      );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       mask-composite: exclude;
-    }
-
-    .card-signal::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 1450px;
-      height: 1450px;
-      background: conic-gradient(
-        from 0deg,
-        transparent 0deg 305deg,
-        rgba(8, 145, 178, 0.72) 338deg,
-        rgba(22, 163, 74, 0.75) 352deg,
-        transparent 360deg
-      );
-      animation: signal 8.5s linear infinite;
+      animation: signal 4.8s linear infinite paused;
       animation-delay: var(--signal-delay, 0s);
+      transition: opacity 0.28s ease;
     }
 
     /* Spotlight-эффект при наведении курсора на карточку */
@@ -550,6 +565,7 @@
     .card:hover .card-signal,
     .card:focus-within .card-signal {
       opacity: 0.92;
+      animation-play-state: running;
     }
 
     .card:hover::before {
@@ -605,7 +621,7 @@
       grid-template-columns: 205px 1fr;
       gap: 20px;
       margin-bottom: 20px;
-      background: rgba(241, 245, 249, 0.78);
+      background: rgba(241, 245, 249, 0.85);
       border: 1px solid rgba(13, 148, 136, 0.2);
       border-radius: 14px;
       padding: 18px;
@@ -855,7 +871,7 @@
     }
 
     .pipeline-box {
-      background: rgba(241, 245, 249, 0.8);
+      background: rgba(241, 245, 249, 0.85);
       border: 1px solid rgba(2, 132, 199, 0.2);
       border-radius: 12px;
       padding: 14px;
@@ -1073,7 +1089,7 @@
       flex-wrap: wrap;
     }
 
-    /* Подвал с кнопкой копирования email и защитными подложками для надписей поверх анимации */
+    /* Подвал с кнопкой копирования email и плотной подложкой для надписей поверх анимации */
     footer {
       position: relative;
       z-index: 3;
@@ -1156,16 +1172,14 @@
       text-decoration: none;
       padding: 5px 10px;
       border-radius: 8px;
-      background: rgba(244, 247, 246, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(244, 247, 246, 0.97);
       transition: color 0.2s ease, background-color 0.2s ease;
     }
 
     footer .links a:hover,
     footer .links a:focus-visible {
       color: var(--brand-turquoise);
-      background: rgba(255, 255, 255, 0.96);
+      background: #ffffff;
       text-decoration: underline;
       outline: none;
     }
@@ -1183,9 +1197,7 @@
       padding: 4px 10px;
       margin-left: -10px;
       border-radius: 8px;
-      background: rgba(244, 247, 246, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(244, 247, 246, 0.97);
     }
 
     /* Уважение системной настройки снижения анимаций */
@@ -1241,7 +1253,7 @@
 
   <!-- Мобильное выдвижное меню -->
   <div class="mobile-backdrop" id="mobile-backdrop"></div>
-  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Мобильное меню">
+  <aside class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Мобильное меню">
     <div>
       <div class="mobile-drawer-head">
         <a href="/" class="brand" style="font-size: 24px;">
@@ -1399,7 +1411,7 @@
       </article>
 
       <!-- 02. Заказная разработка (7 колонок) -->
-      <article class="card span-7" style="--card-color: #0891b2; --signal-delay: -2.2s;">
+      <article class="card span-7" style="--card-color: #0891b2; --signal-delay: -1.2s;">
         <span class="card-signal" aria-hidden="true"></span>
         <div>
           <div class="card-meta">
@@ -1426,7 +1438,7 @@
       </article>
 
       <!-- 03. Технологии умного дома (5 колонок) -->
-      <article class="card span-5" style="--card-color: #0d9488; --signal-delay: -4.4s;">
+      <article class="card span-5" style="--card-color: #0d9488; --signal-delay: -2.4s;">
         <span class="card-signal" aria-hidden="true"></span>
         <div>
           <div class="card-meta">
@@ -1453,7 +1465,7 @@
       </article>
 
       <!-- 04. Широкий Bento-блок: Внедрение ИИ в бизнес-процессы -->
-      <article class="card span-12" style="--card-color: #0284c7; --signal-delay: -6.3s;">
+      <article class="card span-12" style="--card-color: #0284c7; --signal-delay: -3.6s;">
         <span class="card-signal" aria-hidden="true"></span>
         <div>
           <div class="card-meta">
@@ -1529,7 +1541,7 @@
 
   <!-- Выдвижная панель подробностей -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="drawer" id="detail-drawer" aria-hidden="true" aria-labelledby="drawer-title">
+  <aside class="drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-title">
     <div>
       <div class="drawer-header">
         <span class="drawer-kicker" id="drawer-kicker">ARCHITECTURE</span>
@@ -1553,6 +1565,7 @@
       // 1. Индикатор прогресса чтения под шапкой (progress-track)
       const progressFill = document.getElementById('progress-fill');
       let progressTicking = false;
+      let layoutVersion = 0;
 
       function updateScrollProgress() {
         const doc = document.documentElement;
@@ -1565,41 +1578,70 @@
       }
 
       window.addEventListener('scroll', () => {
+        layoutVersion++;
         if (!progressTicking) {
           progressTicking = true;
           requestAnimationFrame(updateScrollProgress);
         }
       }, { passive: true });
-      window.addEventListener('resize', updateScrollProgress);
+      window.addEventListener('resize', () => {
+        layoutVersion++;
+        updateScrollProgress();
+      }, { passive: true });
       updateScrollProgress();
 
-      // 2. Мобильное выдвижное меню (drawer-in и fade-in)
+      // 2. Общая синхронизация блокировки скролла и возврат фокуса для выдвижных панелей
       const mobileOpenBtn = document.getElementById('mobile-menu-open');
       const mobileCloseBtn = document.getElementById('mobile-menu-close');
       const mobileDrawer = document.getElementById('mobile-drawer');
       const mobileBackdrop = document.getElementById('mobile-backdrop');
 
+      const drawer = document.getElementById('detail-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawerClose = document.getElementById('drawer-close');
+      const drawerKicker = document.getElementById('drawer-kicker');
+      const drawerTitle = document.getElementById('drawer-title');
+      const drawerLead = document.getElementById('drawer-lead');
+      const drawerList = document.getElementById('drawer-list');
+
+      let lastMobileFocus = null;
+      let lastDetailFocus = null;
+
+      function syncBodyScroll() {
+        const anyOpen =
+          (drawer && drawer.classList.contains('open')) ||
+          (mobileDrawer && mobileDrawer.classList.contains('open'));
+        document.body.style.overflow = anyOpen ? 'hidden' : '';
+      }
+
       function openMobileMenu() {
+        lastMobileFocus = document.activeElement;
         mobileDrawer.classList.add('open');
         mobileBackdrop.classList.add('open');
         mobileDrawer.setAttribute('aria-hidden', 'false');
         mobileOpenBtn.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden';
+        syncBodyScroll();
+        if (mobileCloseBtn) mobileCloseBtn.focus();
       }
 
-      function closeMobileMenu() {
+      function closeMobileMenu(restoreFocus = true) {
+        if (!mobileDrawer.classList.contains('open')) return;
         mobileDrawer.classList.remove('open');
         mobileBackdrop.classList.remove('open');
         mobileDrawer.setAttribute('aria-hidden', 'true');
         mobileOpenBtn.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+        syncBodyScroll();
+        if (restoreFocus && lastMobileFocus && typeof lastMobileFocus.focus === 'function') {
+          lastMobileFocus.focus();
+        }
+        lastMobileFocus = null;
       }
 
       if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', openMobileMenu);
-      if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', closeMobileMenu);
-      if (mobileBackdrop) mobileBackdrop.addEventListener('click', closeMobileMenu);
+      if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', () => closeMobileMenu(true));
+      if (mobileBackdrop) mobileBackdrop.addEventListener('click', () => closeMobileMenu(true));
       document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', closeMobileMenu);
+        link.addEventListener('click', () => closeMobileMenu(false));
       });
 
       // 3. Переключение боковых вкладок в карточке RuStore (с анимацией panel-enter)
@@ -1622,15 +1664,31 @@
             void activePanel.offsetWidth;
             activePanel.classList.add('active');
           }
+          layoutVersion++;
         });
       });
 
-      // 4. Spotlight-подсветка на карточках
+      // 4. Spotlight-подсветка на карточках с кэшированием геометрии
       document.querySelectorAll('.card').forEach((card) => {
+        let cachedRect = null;
+        let cachedVersion = -1;
+
+        card.addEventListener('mouseenter', () => {
+          cachedRect = card.getBoundingClientRect();
+          cachedVersion = layoutVersion;
+        });
+
         card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          if (!cachedRect || cachedVersion !== layoutVersion) {
+            cachedRect = card.getBoundingClientRect();
+            cachedVersion = layoutVersion;
+          }
+          card.style.setProperty('--mx', `${e.clientX - cachedRect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - cachedRect.top}px`);
+        });
+
+        card.addEventListener('mouseleave', () => {
+          cachedRect = null;
         });
       });
 
@@ -1671,7 +1729,7 @@
         });
       }
 
-      // 7. Данные и управление выдвижной панелью подробностей
+      // 7. Безопасное наполнение и управление выдвижной панелью подробностей
       const DRAWER_DATA = {
         rustore: {
           kicker: '01 // MOBILE & RUSTORE',
@@ -1747,51 +1805,63 @@
         }
       };
 
-      const drawer = document.getElementById('detail-drawer');
-      const backdrop = document.getElementById('drawer-backdrop');
-      const drawerClose = document.getElementById('drawer-close');
-      const drawerKicker = document.getElementById('drawer-kicker');
-      const drawerTitle = document.getElementById('drawer-title');
-      const drawerLead = document.getElementById('drawer-lead');
-      const drawerList = document.getElementById('drawer-list');
-
-      function openDrawer(key) {
+      function openDrawer(key, triggerEl) {
         const data = DRAWER_DATA[key];
         if (!data) return;
+
+        lastDetailFocus = triggerEl || document.activeElement;
         drawerKicker.textContent = data.kicker;
         drawerTitle.textContent = data.title;
         drawerLead.textContent = data.lead;
-        drawerList.innerHTML = data.items
-          .map((item) => `<li><strong>${item.head}</strong>${item.text}</li>`)
-          .join('');
+
+        // Безопасная сборка DOM без innerHTML
+        const fragment = document.createDocumentFragment();
+        data.items.forEach((item) => {
+          const li = document.createElement('li');
+          const strong = document.createElement('strong');
+          strong.textContent = item.head;
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(item.text));
+          fragment.appendChild(li);
+        });
+        drawerList.replaceChildren(fragment);
+
         drawer.classList.add('open');
         backdrop.classList.add('open');
         drawer.setAttribute('aria-hidden', 'false');
+        syncBodyScroll();
+        drawerClose.focus();
       }
 
       function closeDrawer() {
+        if (!drawer.classList.contains('open')) return;
         drawer.classList.remove('open');
         backdrop.classList.remove('open');
         drawer.setAttribute('aria-hidden', 'true');
+        syncBodyScroll();
+        if (lastDetailFocus && typeof lastDetailFocus.focus === 'function') {
+          lastDetailFocus.focus();
+        }
+        lastDetailFocus = null;
       }
 
       document.querySelectorAll('.drawer-trigger').forEach((btn) => {
-        btn.addEventListener('click', () => openDrawer(btn.dataset.drawer));
+        btn.addEventListener('click', () => openDrawer(btn.dataset.drawer, btn));
       });
       drawerClose.addEventListener('click', closeDrawer);
       backdrop.addEventListener('click', closeDrawer);
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeDrawer();
-          closeMobileMenu();
+          closeMobileMenu(true);
         }
       });
 
-      // 8. Органическая нейросеть:
-      // - Разная скорость прорисовки для каждого синапса (growRate)
-      // - Пульсация как при клике мыши в момент дорисовки каждого синапса
-      // - Цветовая гамма: бирюзовый — синий — фиолетовый — зелёный с плавным переходом
-      // - До 4 связей на нейрон в окне из 7 последних нейронов от курсора
+      // 8. Оптимизированная органическая нейросеть:
+      // - Автопауза rAF в простое и при скрытой вкладке
+      // - Лимит 30 FPS на мобильных устройствах + dt-нормализация скорости
+      // - Индивидуальная скорость прорисовки синапсов + пульсация при замыкании
+      // - Гамма: бирюзовый — синий — фиолетовый — зелёный, до 4 связей в окне из 7 нейронов
       const canvas = document.getElementById('neural-canvas');
       const ctx = canvas.getContext('2d');
 
@@ -1804,9 +1874,7 @@
       let height = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      // Фаза плавного перехода по палитре: 140° (зелёный) ↔ 180° (бирюзовый) ↔ 220° (синий) ↔ 272° (фиолетовый)
       let palettePhase = -0.35;
-
       function currentPaletteHue() {
         return 206 + 66 * Math.sin(palettePhase);
       }
@@ -1820,6 +1888,10 @@
       const CONNECTION_DIST = isTouch ? 210 : 185;
       const MAX_LINKS_PER_NODE = 4;
       const MAX_PULSES = 64;
+      const MOBILE_FRAME_MS = 33; // ~30 FPS на сенсорных экранах
+
+      let rafId = null;
+      let lastFrameTime = 0;
 
       function resize() {
         width = window.innerWidth;
@@ -1830,7 +1902,7 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      window.addEventListener('resize', resize);
+      window.addEventListener('resize', resize, { passive: true });
       resize();
 
       function getPaletteSL(hue) {
@@ -1847,6 +1919,27 @@
         return `hsla(${Math.round(hue)}, ${finalS}%, ${finalL}%, ${Math.max(0, alpha).toFixed(3)})`;
       }
 
+      function ensureAnimating() {
+        if (rafId !== null || document.hidden) return;
+        lastFrameTime = performance.now();
+        rafId = requestAnimationFrame(animate);
+      }
+
+      function stopAnimating() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopAnimating();
+        } else if (isTouch || nodes.length > 0 || pulses.length > 0) {
+          ensureAnimating();
+        }
+      });
+
       function emitPulse(x, y, hue, alpha = 0.45) {
         if (pulses.length >= MAX_PULSES) pulses.shift();
         pulses.push({
@@ -1857,6 +1950,7 @@
           alpha,
           hue
         });
+        ensureAnimating();
       }
 
       function getArmTipPoint(node, armIndex, timeSec, globalPulse) {
@@ -1944,7 +2038,6 @@
             armA: pair.armA,
             armB: pair.armB,
             growth: 0,
-            // Индивидуальная скорость прорисовки для каждого синапса (~0.7–2.4 сек)
             growRate: 0.42 + Math.random() * 0.98,
             completed: false,
             curveSign: Math.random() > 0.5 ? 1 : -1,
@@ -2004,6 +2097,7 @@
 
         nodes.push(newNode);
         connectWithinActiveWindow(newNode);
+        ensureAnimating();
       }
 
       if (isTouch) {
@@ -2025,7 +2119,7 @@
           lastX = e.clientX;
           lastY = e.clientY;
           spawnNode(e.clientX, e.clientY, false, false);
-        });
+        }, { passive: true });
 
         window.addEventListener('click', (e) => {
           emitPulse(e.clientX, e.clientY, currentPaletteHue(), 0.45);
@@ -2072,7 +2166,6 @@
         const startPt = getArmTipPoint(a, armA, timeSec, globalPulse);
         const endPt = getArmTipPoint(b, armB, timeSec, globalPulse);
 
-        // Индивидуальная скорость прорисовки и пульсация при завершении синапса
         if (syn.growth < 1) {
           syn.growth = Math.min(1, syn.growth + dt * syn.growRate);
           if (syn.growth >= 1 && !syn.completed) {
@@ -2172,13 +2265,16 @@
         ctx.save();
         ctx.translate(n.x, n.y);
 
-        const haloRadius = rBase * (3.8 + globalPulse * 0.7);
-        const halo = ctx.createRadialGradient(0, 0, 0.5, 0, 0, haloRadius);
-        halo.addColorStop(0, hsla(hue, effectiveAlpha * 0.28, 10));
-        halo.addColorStop(1, hsla(hue, 0, 10));
-        ctx.fillStyle = halo;
+        // Лёгкое двухслойное свечение без создания объекта RadialGradient каждый кадр
+        const haloRadius = rBase * (3.6 + globalPulse * 0.6);
+        ctx.fillStyle = hsla(hue, effectiveAlpha * 0.1, 12);
         ctx.beginPath();
         ctx.arc(0, 0, haloRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = hsla(hue, effectiveAlpha * 0.16, 10);
+        ctx.beginPath();
+        ctx.arc(0, 0, haloRadius * 0.56, 0, Math.PI * 2);
         ctx.fill();
 
         const tips = [];
@@ -2253,29 +2349,32 @@
         ctx.restore();
       }
 
-      let lastFrameTime = performance.now();
-
       function animate(time) {
         if (document.hidden) {
-          lastFrameTime = time;
-          requestAnimationFrame(animate);
+          rafId = null;
           return;
         }
 
-        const dt = Math.min(0.05, Math.max(0.001, (time - lastFrameTime) * 0.001));
+        const elapsedMs = time - lastFrameTime;
+        if (isTouch && elapsedMs < MOBILE_FRAME_MS) {
+          rafId = requestAnimationFrame(animate);
+          return;
+        }
+
+        const dt = Math.min(0.055, Math.max(0.001, elapsedMs * 0.001));
+        const frameScale = dt * 60;
         lastFrameTime = time;
 
         ctx.clearRect(0, 0, width, height);
         const timeSec = time * 0.001;
-
         const globalPulse = 0.5 + 0.5 * Math.sin(timeSec * 4.2);
 
         palettePhase += dt * 0.22;
 
         for (let i = pulses.length - 1; i >= 0; i--) {
           const p = pulses[i];
-          p.radius += 2.0;
-          p.alpha *= 0.94;
+          p.radius += 2.0 * frameScale;
+          p.alpha *= Math.pow(0.94, frameScale);
           if (p.alpha < 0.015 || p.radius > p.maxRadius) {
             pulses.splice(i, 1);
             continue;
@@ -2287,18 +2386,21 @@
           ctx.stroke();
         }
 
+        const damping = Math.pow(0.99, frameScale);
         for (let i = nodes.length - 1; i >= 0; i--) {
           const n = nodes[i];
-          n.x += n.vx;
-          n.y += n.vy;
+          n.x += n.vx * frameScale;
+          n.y += n.vy * frameScale;
 
           if (n.persistent) {
-            if (n.x < 24 || n.x > width - 24) n.vx *= -1;
-            if (n.y < 24 || n.y > height - 24) n.vy *= -1;
+            if (n.x < 24) { n.x = 24; n.vx = Math.abs(n.vx); }
+            else if (n.x > width - 24) { n.x = width - 24; n.vx = -Math.abs(n.vx); }
+            if (n.y < 24) { n.y = 24; n.vy = Math.abs(n.vy); }
+            else if (n.y > height - 24) { n.y = height - 24; n.vy = -Math.abs(n.vy); }
           } else {
-            n.vx *= 0.99;
-            n.vy *= 0.99;
-            n.life -= n.decay;
+            n.vx *= damping;
+            n.vy *= damping;
+            n.life -= n.decay * frameScale;
             if (n.life <= 0) {
               nodes.splice(i, 1);
             }
@@ -2320,10 +2422,15 @@
           drawStarNeuron(nodes[i], timeSec, globalPulse);
         }
 
-        requestAnimationFrame(animate);
-      }
+        // Автопауза цикла на десктопе, когда все элементы растворились
+        if (!isTouch && nodes.length === 0 && pulses.length === 0 && synapses.length === 0) {
+          ctx.clearRect(0, 0, width, height);
+          rafId = null;
+          return;
+        }
 
-      requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(animate);
+      }
     })();
   </script>
 </body>
