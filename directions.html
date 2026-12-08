@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Направления деятельности — Александр</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: rgba(17, 24, 39, 0.72);
+      --card-border: rgba(148, 163, 184, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Полноэкранный слой для нейросети */
+    #neural-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* Пропускает все клики к карточкам и ссылкам */
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    .hero {
+      max-width: 760px;
+      margin-bottom: 48px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-color, #38bdf8);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--card-color, #38bdf8);
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="neural-canvas"></canvas>
+
+  <div class="container">
+    <header>
+      <a href="index.html" class="back-link">← На главную</a>
+      <span style="font-size: 13px; color: var(--text-muted);">IT Project Management &amp; AI Practice</span>
+    </header>
+
+    <section class="hero">
+      <h1>Профили деятельности и практический стек</h1>
+      <p>
+        Сочетаю 15+ лет инженерного и управленческого опыта в критичных ИТ-системах с практической сборкой решений на базе AI, мобильной разработки и локальной автоматизации.
+      </p>
+    </section>
+
+    <section class="grid">
+      <!-- Профиль 1: Заказная разработка -->
+      <article class="card" style="--card-color: #38bdf8;" data-rgb="56, 189, 248">
+        <div>
+          <span class="card-badge">Delivery &amp; Web</span>
+          <h2>Заказная разработка и управление проектами</h2>
+          <p>
+            Ведение проектов полного цикла: обследование процессов, формализация требований (BPMN, Use Case), декомпозиция задач, координация разработки и тестирования, проведение демо и приёмка. Сборка рабочих веб-прототипов.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">Project Management</span>
+          <span class="tag">BPMN / Use Case</span>
+          <span class="tag">JS / HTML5</span>
+          <span class="tag">WebRTC / Socket.IO</span>
+        </div>
+      </article>
+
+      <!-- Профиль 2: Приложения на RuStore -->
+      <article class="card" style="--card-color: #34d399;" data-rgb="52, 211, 153">
+        <div>
+          <span class="card-badge">Mobile &amp; QA</span>
+          <h2>Приложения на RuStore</h2>
+          <p>
+            Разработка нативных Android-приложений с применением AI-ассистентов (мессенджер с видеосвязью и сквозным шифрованием, интеграция OAuth и облачных API), автоматизированное UI-тестирование сборок и подготовка к публикации в RuStore.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">Kotlin / Compose</span>
+          <span class="tag">Android Studio</span>
+          <span class="tag">Git</span>
+          <span class="tag">Maestro + Ollama</span>
+          <span class="tag">RuStore</span>
+        </div>
+      </article>
+
+      <!-- Профиль 3: Технологии умного дома -->
+      <article class="card" style="--card-color: #fbbf24;" data-rgb="251, 191, 36">
+        <div>
+          <span class="card-badge">Edge &amp; IoT</span>
+          <h2>Технологии умного дома</h2>
+          <p>
+            Проектирование локальных контуров домашней автоматизации с голосовым управлением и обработкой сценариев без передачи данных в облако — на базе open-source платформ и локальных нейросетей.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">Home Assistant</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Local LLM</span>
+          <span class="tag">Voice / TTS / STT</span>
+        </div>
+      </article>
+
+      <!-- Профиль 4: Внедрение ИИ в бизнес-процессы -->
+      <article class="card" style="--card-color: #a78bfa;" data-rgb="167, 139, 250">
+        <div>
+          <span class="card-badge">AI Automation</span>
+          <h2>Внедрение ИИ в бизнес-процессы</h2>
+          <p>
+            Создание локальных и гибридных AI-конвейеров для приёма, RAG-поиска и скоринга заявок в бэклог, интеграция чат-ботов с учётными и кассовыми системами, выстраивание защиты чувствительных данных.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">n8n</span>
+          <span class="tag">Ollama / Qwen</span>
+          <span class="tag">PostgreSQL + pgvector</span>
+          <span class="tag">RAG</span>
+          <span class="tag">1С / АТОЛ</span>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('neural-canvas');
+      const ctx = canvas.getContext('2d');
+
+      // На мобильных устройствах без курсора не нагружаем батарею
+      const isTouch = window.matchMedia('(pointer: coarse)').matches;
+      if (isTouch) return;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Текущий RGB-цвет нейросети (плавно меняется при наведении на карточки)
+      let currentColor = { r: 56, g: 189, b: 248 };
+      let targetColor = { r: 56, g: 189, b: 248 };
+
+      const nodes = [];
+      const MAX_NODES = 75;
+      const CONNECTION_DIST = 135;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Смена оттенка при наведении на карточку профиля
+      document.querySelectorAll('.card').forEach((card) => {
+        card.addEventListener('mouseenter', () => {
+          const parts = (card.dataset.rgb || '56, 189, 248').split(',').map(Number);
+          targetColor = { r: parts[0], g: parts[1], b: parts[2] };
+        });
+        card.addEventListener('mouseleave', () => {
+          targetColor = { r: 56, g: 189, b: 248 };
+        });
+      });
+
+      let lastSpawn = 0;
+      window.addEventListener('mousemove', (e) => {
+        const now = performance.now();
+        // Ограничиваем частоту спавна узлов (~каждые 28 мс), чтобы шлейф был аккуратным
+        if (now - lastSpawn < 28) return;
+        lastSpawn = now;
+
+        // Добавляем 2 узла с лёгким разбросом вокруг курсора
+        for (let i = 0; i < 2; i++) {
+          if (nodes.length >= MAX_NODES) nodes.shift();
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 0.25 + Math.random() * 0.55;
+          nodes.push({
+            x: e.clientX + (Math.random() - 0.5) * 18,
+            y: e.clientY + (Math.random() - 0.5) * 18,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            radius: 1.6 + Math.random() * 1.6,
+            life: 1.0,
+            decay: 0.008 + Math.random() * 0.006 // Скорость затухания
+          });
+        }
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Плавная интерполяция цвета
+        currentColor.r += (targetColor.r - currentColor.r) * 0.05;
+        currentColor.g += (targetColor.g - currentColor.g) * 0.05;
+        currentColor.b += (targetColor.b - currentColor.b) * 0.05;
+
+        const r = Math.round(currentColor.r);
+        const g = Math.round(currentColor.g);
+        const b = Math.round(currentColor.b);
+
+        // Обновляем позиции и время жизни узлов
+        for (let i = nodes.length - 1; i >= 0; i--) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          n.life -= n.decay;
+          if (n.life <= 0) {
+            nodes.splice(i, 1);
+          }
+        }
+
+        // Рисуем синапсы (связи между близкими узлами)
+        ctx.lineWidth = 1;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < nodes.length; j++) {
+            const c = nodes[j];
+            const dx = a.x - c.x;
+            const dy = a.y - c.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < CONNECTION_DIST) {
+              const distFactor = 1 - dist / CONNECTION_DIST;
+              const alpha = Math.min(a.life, c.life) * distFactor * 0.55;
+              if (alpha > 0.01) {
+                ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(c.x, c.y);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        // Рисуем сами нейроны (узлы)
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(n.life * 0.9).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+  </script>
+</body>
+</html>
