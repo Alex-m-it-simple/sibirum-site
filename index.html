@@ -1590,7 +1590,7 @@
           btn.setAttribute('aria-selected', 'true');
           const activePanel = document.getElementById(targetId);
           if (activePanel) {
-            void activePanel.offsetWidth; // Перезапуск анимации panel-enter
+            void activePanel.offsetWidth;
             activePanel.classList.add('active');
           }
         });
@@ -1759,10 +1759,10 @@
       });
 
       // 8. Органическая нейросеть:
-      // - Неправильные 4-конечные звёзды, размер уменьшен вдвое
-      // - Радужный градиент с сохранением цвета каждого нейрона
-      // - Прозрачность связей 50%, до 3 связей в окне из 5 последних узлов
-      // - Синапсы приходят строго в кончики лучей, общая пульсация при затухании
+      // - Замедленная плавная прорисовка синапса без изменения траектории нейронов
+      // - Цветовая гамма: бирюзовый — синий — фиолетовый — зелёный с плавным переходом
+      // - До 4 связей на нейрон в окне из 7 последних нейронов от курсора
+      // - Синапсы приходят строго в кончики 4 лучей звезды
       const canvas = document.getElementById('neural-canvas');
       const ctx = canvas.getContext('2d');
 
@@ -1775,16 +1775,23 @@
       let height = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      let rainbowHue = 165;
+      // Фаза плавного перехода по ограниченной палитре:
+      // 140° (зелёный) ↔ 180° (бирюзовый) ↔ 220° (синий) ↔ 272° (фиолетовый)
+      let palettePhase = -0.35;
+
+      function currentPaletteHue() {
+        return 206 + 66 * Math.sin(palettePhase);
+      }
 
       const nodes = [];
       const synapses = [];
       const pulses = [];
 
-      const MAX_NODES = isTouch ? 5 : 32;
-      const ACTIVE_CURSOR_WINDOW = 5;
-      const CONNECTION_DIST = isTouch ? 195 : 165;
-      const MAX_LINKS_PER_NODE = 3;
+      const MAX_NODES = isTouch ? 7 : 36;
+      const ACTIVE_CURSOR_WINDOW = 7;   // До 7 нейронов участвуют в соединениях
+      const CONNECTION_DIST = isTouch ? 210 : 185;
+      const MAX_LINKS_PER_NODE = 4;     // До 4 связей с соседними нейронами
+      const SYNAPSE_GROW_RATE = 0.9;    // Замедленная прорисовка синапса (~1.1 сек до полного замыкания)
 
       function resize() {
         width = window.innerWidth;
@@ -1798,15 +1805,19 @@
       window.addEventListener('resize', resize);
       resize();
 
-      function getLightness(hue) {
-        const h = ((hue % 360) + 360) % 360;
-        if (h >= 38 && h <= 165) return 39;
-        return 46;
+      // Подбор яркости и насыщенности для бирюзово-сине-фиолетово-зелёной гаммы на светлом фоне
+      function getPaletteSL(hue) {
+        if (hue < 172) return { s: 74, l: 39 }; // зелёный
+        if (hue < 210) return { s: 82, l: 41 }; // бирюзовый
+        if (hue < 248) return { s: 82, l: 46 }; // синий
+        return { s: 74, l: 50 };                // фиолетовый
       }
 
-      function hsla(hue, alpha, lightBoost = 0, sat = 84) {
-        const l = Math.min(92, getLightness(hue) + lightBoost);
-        return `hsla(${Math.round(hue)}, ${sat}%, ${l}%, ${Math.max(0, alpha).toFixed(3)})`;
+      function hsla(hue, alpha, lightBoost = 0, satOverride = null) {
+        const { s, l } = getPaletteSL(hue);
+        const finalS = satOverride !== null ? satOverride : s;
+        const finalL = Math.min(92, l + lightBoost);
+        return `hsla(${Math.round(hue)}, ${finalS}%, ${finalL}%, ${Math.max(0, alpha).toFixed(3)})`;
       }
 
       function getArmTipPoint(node, armIndex, timeSec, globalPulse) {
@@ -1829,18 +1840,21 @@
         };
       }
 
+      // Подбирает пару концов лучей, отдавая приоритет ещё свободным концам звезды
       function pickClosestTipPair(nodeA, nodeB) {
         const nowSec = performance.now() * 0.001;
         const gPulse = 0.5 + 0.5 * Math.sin(nowSec * 4.2);
 
-        let bestPair = { armA: 0, armB: 0, dist: Infinity };
+        let bestPair = { armA: 0, armB: 0, score: Infinity };
         for (let i = 0; i < 4; i++) {
           const pA = getArmTipPoint(nodeA, i, nowSec, gPulse);
           for (let j = 0; j < 4; j++) {
             const pB = getArmTipPoint(nodeB, j, nowSec, gPulse);
             const d = Math.hypot(pB.x - pA.x, pB.y - pA.y);
-            if (d < bestPair.dist) {
-              bestPair = { armA: i, armB: j, dist: d };
+            const reusePenalty = (nodeA.armUsage[i] + nodeB.armUsage[j]) * 42;
+            const score = d + reusePenalty;
+            if (score < bestPair.score) {
+              bestPair = { armA: i, armB: j, score };
             }
           }
         }
@@ -1879,16 +1893,20 @@
           const partner = candidates[i].node;
           if (partner.links >= MAX_LINKS_PER_NODE) continue;
 
-          const pair = pickClosestTipPair(partner, targetNode);
+          // Синапс растёт от нового нейрона (targetNode) к существующему соседу (partner)
+          const pair = pickClosestTipPair(targetNode, partner);
 
           targetNode.links++;
           partner.links++;
+          targetNode.armUsage[pair.armA]++;
+          partner.armUsage[pair.armB]++;
 
           synapses.push({
-            a: partner,
-            b: targetNode,
+            a: targetNode,
+            b: partner,
             armA: pair.armA,
             armB: pair.armB,
+            growth: 0, // Прогресс прорисовки синапса от 0 до 1
             curveSign: Math.random() > 0.5 ? 1 : -1,
             curvePhase: Math.random() * Math.PI * 2,
             pulseOffset: Math.random()
@@ -1902,9 +1920,11 @@
           removed.life = 0;
         }
 
-        const lockedHue = rainbowHue;
-        rainbowHue = (rainbowHue + 16) % 360;
+        // Фиксируем оттенок из плавного градиента бирюза-синий-фиолетовый-зелёный
+        const lockedHue = currentPaletteHue();
+        palettePhase += 0.24;
 
+        // Траектория и скорости движения нейрона сохранены без изменений
         const angle = Math.random() * Math.PI * 2;
         const speed = persistent
           ? 0.2 + Math.random() * 0.22
@@ -1939,6 +1959,7 @@
           decay: persistent ? 0 : 0.0052 + Math.random() * 0.003,
           persistent,
           starArms,
+          armUsage: [0, 0, 0, 0],
           nucleusAngle: Math.random() * Math.PI * 2,
           links: 0
         };
@@ -1948,7 +1969,7 @@
       }
 
       if (isTouch) {
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < 7; i++) {
           spawnNode(Math.random() * width, Math.random() * height, false, true);
         }
       } else {
@@ -1975,12 +1996,30 @@
             radius: 4,
             maxRadius: 72,
             alpha: 0.45,
-            hue: rainbowHue
+            hue: currentPaletteHue()
           });
           for (let i = 0; i < 3; i++) {
             spawnNode(e.clientX, e.clientY, true, false);
           }
         });
+      }
+
+      function lerpPt(p1, p2, t) {
+        return {
+          x: p1.x + (p2.x - p1.x) * t,
+          y: p1.y + (p2.y - p1.y) * t
+        };
+      }
+
+      // Алгоритм Де Кастельжо для точной отрисовки части кубической кривой Безье (0..t)
+      function splitCubicBezier(p0, p1, p2, p3, t) {
+        const q0 = lerpPt(p0, p1, t);
+        const q1 = lerpPt(p1, p2, t);
+        const q2 = lerpPt(p2, p3, t);
+        const r0 = lerpPt(q0, q1, t);
+        const r1 = lerpPt(q1, q2, t);
+        const s0 = lerpPt(r0, r1, t);
+        return { cp1: q0, cp2: r0, end: s0 };
       }
 
       function cubicPoint(t, p0, p1, p2, p3) {
@@ -1995,10 +2034,18 @@
         };
       }
 
-      function drawOrganicSynapse(syn, timeSec, globalPulse) {
+      function drawOrganicSynapse(syn, timeSec, globalPulse, dt) {
         const { a, b, armA, armB } = syn;
         const rawDist = Math.hypot(b.x - a.x, b.y - a.y);
         if (rawDist < 10) return;
+
+        // Плавно наращиваем длину синапса со сниженной скоростью
+        if (syn.growth < 1) {
+          syn.growth = Math.min(1, syn.growth + dt * SYNAPSE_GROW_RATE);
+        }
+        // Мягкое замедление к концу прорисовки (easeOutCubic)
+        const easedGrowth = 1 - Math.pow(1 - syn.growth, 3);
+        if (easedGrowth <= 0.01) return;
 
         const startPt = getArmTipPoint(a, armA, timeSec, globalPulse);
         const endPt = getArmTipPoint(b, armB, timeSec, globalPulse);
@@ -2020,24 +2067,31 @@
         const nx = -dy / dist;
         const ny = dx / dist;
 
-        const sway1 = Math.sin(timeSec * 1.3 + syn.curvePhase) * 6;
-        const sway2 = Math.cos(timeSec * 1.1 + syn.curvePhase * 1.3) * 6;
+        // Более спокойное колыхание волокна синапса
+        const sway1 = Math.sin(timeSec * 0.7 + syn.curvePhase) * 6;
+        const sway2 = Math.cos(timeSec * 0.6 + syn.curvePhase * 1.3) * 6;
 
         const offset1 = (dist * 0.24 + sway1) * syn.curveSign;
         const offset2 = (dist * 0.21 + sway2) * (syn.curveSign * (syn.curvePhase > 3.14 ? -1 : 0.65));
 
-        const cp1 = {
+        const fullCp1 = {
           x: startPt.x + dx * 0.31 + nx * offset1,
           y: startPt.y + dy * 0.31 + ny * offset1
         };
-        const cp2 = {
+        const fullCp2 = {
           x: startPt.x + dx * 0.69 + nx * offset2,
           y: startPt.y + dy * 0.69 + ny * offset2
         };
 
-        const grad = ctx.createLinearGradient(startPt.x, startPt.y, endPt.x, endPt.y);
+        // Получаем текущую прорисовываемую часть кривой от startPt до easedGrowth
+        const partial = easedGrowth < 0.999
+          ? splitCubicBezier(startPt, fullCp1, fullCp2, endPt, easedGrowth)
+          : { cp1: fullCp1, cp2: fullCp2, end: endPt };
+
+        const curEndHue = a.hue + (b.hue - a.hue) * easedGrowth;
+        const grad = ctx.createLinearGradient(startPt.x, startPt.y, partial.end.x, partial.end.y);
         grad.addColorStop(0, hsla(a.hue, alpha));
-        grad.addColorStop(1, hsla(b.hue, alpha));
+        grad.addColorStop(1, hsla(curEndHue, alpha));
 
         ctx.save();
         ctx.strokeStyle = grad;
@@ -2046,23 +2100,31 @@
         ctx.globalAlpha = 0.14 * (0.7 + 0.3 * globalPulse);
         ctx.beginPath();
         ctx.moveTo(startPt.x, startPt.y);
-        ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, endPt.x, endPt.y);
+        ctx.bezierCurveTo(partial.cp1.x, partial.cp1.y, partial.cp2.x, partial.cp2.y, partial.end.x, partial.end.y);
         ctx.stroke();
 
         ctx.globalAlpha = 1;
         ctx.lineWidth = 1.05 + globalPulse * 0.25;
         ctx.beginPath();
         ctx.moveTo(startPt.x, startPt.y);
-        ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, endPt.x, endPt.y);
+        ctx.bezierCurveTo(partial.cp1.x, partial.cp1.y, partial.cp2.x, partial.cp2.y, partial.end.x, partial.end.y);
         ctx.stroke();
 
-        const travel = (timeSec * 0.55 + syn.pulseOffset) % 1;
-        const spark = cubicPoint(travel, startPt, cp1, cp2, endPt);
-        const sparkHue = a.hue + (b.hue - a.hue) * travel;
-        ctx.fillStyle = hsla(sparkHue, alpha * 0.95, 16, 95);
-        ctx.beginPath();
-        ctx.arc(spark.x, spark.y, 1.35 + globalPulse * 0.35, 0, Math.PI * 2);
-        ctx.fill();
+        // Пока синапс растёт — световая точка ведёт его кончик; затем медленно бежит по связи
+        if (easedGrowth < 0.999) {
+          ctx.fillStyle = hsla(curEndHue, alpha * 1.15, 16, 90);
+          ctx.beginPath();
+          ctx.arc(partial.end.x, partial.end.y, 1.55 + globalPulse * 0.3, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const travel = (timeSec * 0.28 + syn.pulseOffset) % 1;
+          const spark = cubicPoint(travel, startPt, fullCp1, fullCp2, endPt);
+          const sparkHue = a.hue + (b.hue - a.hue) * travel;
+          ctx.fillStyle = hsla(sparkHue, alpha * 0.95, 16, 90);
+          ctx.beginPath();
+          ctx.arc(spark.x, spark.y, 1.35 + globalPulse * 0.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.restore();
       }
 
@@ -2151,7 +2213,7 @@
 
         const nucX = Math.cos(n.nucleusAngle) * (rBase * 0.14);
         const nucY = Math.sin(n.nucleusAngle) * (rBase * 0.14);
-        ctx.fillStyle = hsla(hue, effectiveAlpha * 0.96, 26, 95);
+        ctx.fillStyle = hsla(hue, effectiveAlpha * 0.96, 26, 92);
         ctx.beginPath();
         ctx.arc(nucX, nucY, rBase * 0.38, 0, Math.PI * 2);
         ctx.fill();
@@ -2159,18 +2221,25 @@
         ctx.restore();
       }
 
+      let lastFrameTime = performance.now();
+
       function animate(time) {
         if (document.hidden) {
+          lastFrameTime = time;
           requestAnimationFrame(animate);
           return;
         }
+
+        const dt = Math.min(0.05, Math.max(0.001, (time - lastFrameTime) * 0.001));
+        lastFrameTime = time;
 
         ctx.clearRect(0, 0, width, height);
         const timeSec = time * 0.001;
 
         const globalPulse = 0.5 + 0.5 * Math.sin(timeSec * 4.2);
 
-        rainbowHue = (rainbowHue + 0.18) % 360;
+        // Плавный фоновый сдвиг внутри палитры бирюзовый-синий-фиолетовый-зелёный
+        palettePhase += dt * 0.22;
 
         for (let i = pulses.length - 1; i >= 0; i--) {
           const p = pulses[i];
@@ -2213,7 +2282,7 @@
         }
 
         for (let i = 0; i < synapses.length; i++) {
-          drawOrganicSynapse(synapses[i], timeSec, globalPulse);
+          drawOrganicSynapse(synapses[i], timeSec, globalPulse, dt);
         }
 
         for (let i = 0; i < nodes.length; i++) {
