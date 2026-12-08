@@ -7,13 +7,14 @@
   <meta name="description" content="СибирУм — разработка простых и полезных мобильных приложений для Android, внедрение ИИ и IT-решений." />
   <style>
     :root {
-      --bg-base: #050811;
-      --bg-surface: rgba(12, 18, 32, 0.68);
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --accent-default: #38bdf8;
-      --brand-green: #34d399;
+      --bg-base: #f4f7f6;
+      --bg-surface: rgba(255, 255, 255, 0.84);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --brand-green: #16a34a;
+      --brand-turquoise: #0891b2;
+      --teal-accent: #0d9488;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
     }
@@ -34,32 +35,36 @@
       position: relative;
     }
 
-    /* Инженерная фоновая сетка */
+    /* Тонкая инженерная сетка на светлом фоне */
     .cyber-grid {
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(13, 148, 136, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 148, 136, 0.055) 1px, transparent 1px);
       background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 40%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 40%, transparent 100%);
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 45%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 45%, transparent 100%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Фоновое свечение, подстраивающееся под активную карточку */
+    /* Мягкое бирюзово-зелёное фоновое свечение */
     .ambient-glow {
       position: fixed;
-      top: -18%;
+      top: -16%;
       left: 50%;
       transform: translateX(-50%);
-      width: 820px;
-      height: 480px;
-      background: radial-gradient(circle, var(--glow-color, rgba(56, 189, 248, 0.14)) 0%, transparent 70%);
-      filter: blur(44px);
+      width: 860px;
+      height: 460px;
+      background: radial-gradient(
+        circle,
+        rgba(8, 145, 178, 0.1) 0%,
+        rgba(22, 163, 74, 0.06) 45%,
+        transparent 72%
+      );
+      filter: blur(42px);
       pointer-events: none;
-      transition: background 0.6s ease;
       z-index: 0;
     }
 
@@ -88,24 +93,26 @@
       align-items: center;
       margin-bottom: 48px;
       padding-bottom: 20px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      border-bottom: 1px solid var(--border-subtle);
       flex-wrap: wrap;
       gap: 16px;
     }
 
     .brand {
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
+      letter-spacing: -0.025em;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
     }
 
-    .brand span {
+    .logo-sibir {
       color: var(--brand-green);
-      text-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+    }
+
+    .logo-um {
+      color: var(--brand-turquoise);
     }
 
     .nav-links {
@@ -120,18 +127,19 @@
       font-size: 12.5px;
       color: var(--text-secondary);
       text-decoration: none;
-      padding: 7px 13px;
+      padding: 7px 14px;
       border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      background: rgba(15, 23, 42, 0.55);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(8px);
       transition: all 0.22s ease;
     }
 
     .nav-link:hover {
-      color: var(--text-primary);
-      border-color: var(--accent-default);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+      color: var(--teal-accent);
+      border-color: rgba(13, 148, 136, 0.4);
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.12);
     }
 
     /* Главный блок */
@@ -147,9 +155,13 @@
       font-family: var(--font-mono);
       font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: #38bdf8;
+      letter-spacing: 0.12em;
+      color: var(--teal-accent);
       margin-bottom: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(13, 148, 136, 0.08);
+      border: 1px solid rgba(13, 148, 136, 0.18);
     }
 
     .status-dot {
@@ -157,7 +169,7 @@
       height: 7px;
       border-radius: 50%;
       background-color: var(--brand-green);
-      box-shadow: 0 0 8px var(--brand-green);
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.65);
       animation: pulse-dot 2.4s infinite ease-in-out;
     }
 
@@ -168,13 +180,11 @@
 
     .hero h1 {
       font-size: clamp(28px, 4vw, 42px);
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.2;
+      line-height: 1.18;
       margin-bottom: 16px;
-      background: linear-gradient(135deg, #ffffff 15%, #cbd5e1 65%, #64748b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #0f172a;
     }
 
     .hero p {
@@ -200,13 +210,14 @@
       position: relative;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 28px 26px 26px;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 8px 26px -12px rgba(15, 23, 42, 0.08);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.3s ease,
                   box-shadow 0.3s ease,
@@ -218,10 +229,10 @@
       content: "";
       position: absolute;
       top: 0;
-      left: 16px;
-      right: 16px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--card-color, #38bdf8), transparent);
+      left: 20px;
+      right: 20px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--card-color, #0d9488), transparent);
       opacity: 0;
       transition: opacity 0.3s ease;
     }
@@ -229,23 +240,23 @@
     .card::after {
       content: "";
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 12px;
+      right: 12px;
       width: 10px;
       height: 10px;
-      border-top: 1.5px solid var(--card-color, #38bdf8);
-      border-right: 1.5px solid var(--card-color, #38bdf8);
-      opacity: 0.35;
+      border-top: 1.5px solid var(--card-color, #0d9488);
+      border-right: 1.5px solid var(--card-color, #0d9488);
+      opacity: 0.45;
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
-      background: rgba(15, 23, 42, 0.84);
-      border-color: rgba(var(--card-rgb, 56, 189, 248), 0.45);
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(13, 148, 136, 0.32);
       box-shadow:
-        0 18px 40px -15px rgba(0, 0, 0, 0.75),
-        0 0 24px -6px rgba(var(--card-rgb, 56, 189, 248), 0.22);
+        0 18px 36px -14px rgba(15, 23, 42, 0.12),
+        0 0 22px -6px rgba(13, 148, 136, 0.16);
     }
 
     .card:hover::before {
@@ -253,7 +264,7 @@
     }
 
     .card:hover::after {
-      opacity: 0.95;
+      opacity: 1;
       transform: translate(2px, -2px);
     }
 
@@ -264,9 +275,10 @@
       margin-bottom: 14px;
       font-family: var(--font-mono);
       font-size: 11.5px;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--card-color, #38bdf8);
+      color: var(--card-color, #0d9488);
     }
 
     .card-index {
@@ -275,10 +287,10 @@
 
     .card h2 {
       font-size: 20px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.3;
       margin-bottom: 12px;
-      color: #f8fafc;
+      color: var(--text-primary);
     }
 
     .card p {
@@ -291,12 +303,12 @@
     /* Боковые вкладки внутри карточки RuStore */
     .rustore-layout {
       display: grid;
-      grid-template-columns: 164px 1fr;
+      grid-template-columns: 168px 1fr;
       gap: 14px;
       margin-bottom: 18px;
-      background: rgba(5, 8, 17, 0.55);
-      border: 1px solid rgba(52, 211, 153, 0.2);
-      border-radius: 10px;
+      background: rgba(241, 245, 249, 0.78);
+      border: 1px solid rgba(13, 148, 136, 0.2);
+      border-radius: 12px;
       padding: 12px;
     }
 
@@ -310,7 +322,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      border-right: 1px solid rgba(148, 163, 184, 0.12);
+      border-right: 1px solid rgba(15, 23, 42, 0.08);
       padding-right: 10px;
     }
 
@@ -318,7 +330,7 @@
       .side-tabs {
         flex-direction: row;
         border-right: none;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
         padding-right: 0;
         padding-bottom: 8px;
       }
@@ -328,8 +340,9 @@
       text-align: left;
       font-family: var(--font-mono);
       font-size: 12px;
+      font-weight: 500;
       padding: 9px 10px;
-      border-radius: 7px;
+      border-radius: 8px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
@@ -339,15 +352,16 @@
     }
 
     .side-tab-btn:hover {
-      color: #f8fafc;
-      background: rgba(52, 211, 153, 0.08);
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.75);
     }
 
     .side-tab-btn.active {
-      color: #34d399;
-      background: rgba(52, 211, 153, 0.12);
-      border-color: rgba(52, 211, 153, 0.38);
-      box-shadow: 0 0 12px rgba(52, 211, 153, 0.15);
+      color: var(--teal-accent);
+      font-weight: 600;
+      background: #ffffff;
+      border-color: rgba(13, 148, 136, 0.34);
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.1);
     }
 
     .tab-panel {
@@ -363,8 +377,8 @@
 
     .tab-panel-title {
       font-size: 15px;
-      font-weight: 600;
-      color: #f1f5f9;
+      font-weight: 700;
+      color: var(--text-primary);
       margin-bottom: 6px;
     }
 
@@ -389,9 +403,9 @@
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      color: #34d399;
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: var(--brand-green);
+      background: #dcfce7;
+      border: 1px solid rgba(22, 163, 74, 0.25);
       padding: 3px 10px;
       border-radius: 99px;
     }
@@ -399,15 +413,15 @@
     .privacy-mini-link {
       font-family: var(--font-mono);
       font-size: 11.5px;
-      color: var(--text-secondary);
+      color: var(--teal-accent);
       text-decoration: none;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+      border-bottom: 1px dashed rgba(13, 148, 136, 0.45);
       transition: color 0.2s ease, border-color 0.2s ease;
     }
 
     .privacy-mini-link:hover {
-      color: #34d399;
-      border-color: #34d399;
+      color: var(--brand-turquoise);
+      border-color: var(--brand-turquoise);
     }
 
     .tags {
@@ -420,23 +434,23 @@
       font-family: var(--font-mono);
       font-size: 11.5px;
       padding: 4px 9px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.03);
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.25s ease, color 0.25s ease;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.04);
+      color: #334155;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .card:hover .tag {
-      border-color: rgba(var(--card-rgb, 56, 189, 248), 0.3);
-      color: #f1f5f9;
+      border-color: rgba(13, 148, 136, 0.26);
+      background: rgba(13, 148, 136, 0.05);
     }
 
     /* Подвал — сохраняет все действующие ссылки и контакты */
     footer {
       margin-top: 56px;
       padding-top: 24px;
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      border-top: 1px solid var(--border-subtle);
       font-size: 13.5px;
       color: var(--text-secondary);
       display: flex;
@@ -451,32 +465,35 @@
     }
 
     footer a {
-      color: var(--brand-green);
+      color: var(--teal-accent);
+      font-weight: 500;
       text-decoration: none;
-      transition: opacity 0.2s ease;
+      transition: color 0.2s ease;
     }
 
     footer a:hover {
+      color: var(--brand-turquoise);
       text-decoration: underline;
-      opacity: 0.9;
     }
 
     .copyright {
       font-family: var(--font-mono);
       font-size: 12px;
-      opacity: 0.75;
+      color: #64748b;
     }
   </style>
 </head>
 <body>
 
   <div class="cyber-grid"></div>
-  <div class="ambient-glow" id="ambient-glow"></div>
+  <div class="ambient-glow"></div>
   <canvas id="neural-canvas"></canvas>
 
   <div class="container">
     <header>
-      <a href="/" class="brand">Сибир<span>Ум</span></a>
+      <a href="/" class="brand">
+        <span class="logo-sibir">Сибир</span><span class="logo-um">Ум</span>
+      </a>
       <nav class="nav-links" aria-label="Навигация по разделам">
         <a href="#directions" class="nav-link">Направления</a>
         <a href="#rustore-apps" class="nav-link">Приложения RuStore</a>
@@ -497,7 +514,7 @@
 
     <main class="grid" id="directions">
       <!-- 01. Заказная разработка -->
-      <article class="card" style="--card-color: #38bdf8; --card-rgb: 56, 189, 248;" data-rgb="56, 189, 248">
+      <article class="card" style="--card-color: #0891b2;">
         <div>
           <div class="card-meta">
             <span>Delivery &amp; Web</span>
@@ -517,7 +534,7 @@
       </article>
 
       <!-- 02. Приложения на RuStore с двумя боковыми вкладками -->
-      <article class="card" id="rustore-apps" style="--card-color: #34d399; --card-rgb: 52, 211, 153;" data-rgb="52, 211, 153">
+      <article class="card" id="rustore-apps" style="--card-color: #16a34a;">
         <div>
           <div class="card-meta">
             <span>Mobile &amp; RuStore</span>
@@ -575,7 +592,7 @@
       </article>
 
       <!-- 03. Технологии умного дома -->
-      <article class="card" style="--card-color: #fbbf24; --card-rgb: 251, 191, 36;" data-rgb="251, 191, 36">
+      <article class="card" style="--card-color: #0d9488;">
         <div>
           <div class="card-meta">
             <span>Edge &amp; IoT</span>
@@ -595,7 +612,7 @@
       </article>
 
       <!-- 04. Внедрение ИИ в бизнес-процессы -->
-      <article class="card" style="--card-color: #a78bfa; --card-rgb: 167, 139, 250;" data-rgb="167, 139, 250">
+      <article class="card" style="--card-color: #0284c7;">
         <div>
           <div class="card-meta">
             <span>AI Automation</span>
@@ -649,10 +666,9 @@
         });
       });
 
-      // 2. Футуристичная нейросеть за курсором
+      // 2. Нейросеть за курсором: единый цвет, свечение и выраженная кривизна с 3 отклонениями
       const canvas = document.getElementById('neural-canvas');
       const ctx = canvas.getContext('2d');
-      const ambientGlow = document.getElementById('ambient-glow');
 
       const isTouch = window.matchMedia('(pointer: coarse)').matches;
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -662,14 +678,15 @@
       let height = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      const DEFAULT_RGB = { r: 56, g: 189, b: 248 };
-      let activeRGB = { ...DEFAULT_RGB };
+      // Единая постоянная палитра нейронов и синапсов (бирюза + изумруд)
+      const NODE_RGB = { r: 13, g: 148, b: 136 };   // #0d9488
+      const GLOW_RGB = { r: 6, g: 182, b: 212 };    // #06b6d4
 
       const nodes = [];
       const pulses = [];
 
-      const MAX_NODES = 48;
-      const CONNECTION_DIST = 115;
+      const MAX_NODES = 44;
+      const CONNECTION_DIST = 135;
       const MAX_LINKS_PER_NODE = 2;
 
       function resize() {
@@ -684,45 +701,29 @@
       window.addEventListener('resize', resize);
       resize();
 
-      document.querySelectorAll('.card').forEach((card) => {
-        card.addEventListener('mouseenter', () => {
-          const parts = (card.dataset.rgb || '56, 189, 248').split(',').map(Number);
-          activeRGB = { r: parts[0], g: parts[1], b: parts[2] };
-          ambientGlow.style.setProperty(
-            '--glow-color',
-            `rgba(${parts[0]}, ${parts[1]}, ${parts[2]}, 0.16)`
-          );
-        });
-
-        card.addEventListener('mouseleave', () => {
-          activeRGB = { ...DEFAULT_RGB };
-          ambientGlow.style.setProperty('--glow-color', 'rgba(56, 189, 248, 0.14)');
-        });
-      });
-
       function spawnNode(x, y, boost = false) {
         if (nodes.length >= MAX_NODES) nodes.shift();
         const angle = Math.random() * Math.PI * 2;
-        const speed = (boost ? 0.55 : 0.18) + Math.random() * 0.35;
+        const speed = (boost ? 0.52 : 0.16) + Math.random() * 0.32;
 
         nodes.push({
-          x: x + (Math.random() - 0.5) * 16,
-          y: y + (Math.random() - 0.5) * 16,
+          x: x + (Math.random() - 0.5) * 18,
+          y: y + (Math.random() - 0.5) * 18,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          radius: 1.5 + Math.random() * 1.1,
+          radius: 1.7 + Math.random() * 1.1,
           life: 1.0,
-          decay: 0.007 + Math.random() * 0.004,
-          color: { ...activeRGB },
+          decay: 0.0065 + Math.random() * 0.004,
           curveSign: Math.random() > 0.5 ? 1 : -1,
-          curvePhase: Math.random() * Math.PI * 2
+          curvePhase: Math.random() * Math.PI * 2,
+          ampScale: 0.85 + Math.random() * 0.45
         });
       }
 
       let lastSpawn = 0;
       window.addEventListener('mousemove', (e) => {
         const now = performance.now();
-        if (now - lastSpawn < 42) return;
+        if (now - lastSpawn < 44) return;
         lastSpawn = now;
         spawnNode(e.clientX, e.clientY, false);
       });
@@ -733,13 +734,53 @@
           y: e.clientY,
           radius: 6,
           maxRadius: 95,
-          alpha: 0.45,
-          color: { ...activeRGB }
+          alpha: 0.5
         });
         for (let i = 0; i < 4; i++) {
           spawnNode(e.clientX, e.clientY, true);
         }
       });
+
+      // Рисует плавную кривую синапса с 3 чередующимися отклонениями
+      function drawMultiBendSynapse(a, b, dist, timeSec) {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const nx = -dy / dist; // Нормаль к отрезку AB
+        const ny = dx / dist;
+
+        const baseAmp = dist * 0.22 * a.ampScale;
+        const wave = Math.sin(timeSec * 2.4 + a.curvePhase) * 5;
+        const sign = a.curveSign;
+
+        // 3 точки отклонения вдоль линии: + / - / +
+        const d1 = (baseAmp + wave) * sign;
+        const d2 = (baseAmp * 1.08 - wave) * -sign;
+        const d3 = (baseAmp * 0.82 + wave * 0.7) * sign;
+
+        const p1 = {
+          x: a.x + dx * 0.24 + nx * d1,
+          y: a.y + dy * 0.24 + ny * d1
+        };
+        const p2 = {
+          x: a.x + dx * 0.50 + nx * d2,
+          y: a.y + dy * 0.50 + ny * d2
+        };
+        const p3 = {
+          x: a.x + dx * 0.76 + nx * d3,
+          y: a.y + dy * 0.76 + ny * d3
+        };
+
+        // Плавный сплайн через середины опорных точек
+        const m12 = { x: (p1.x + p2.x) * 0.5, y: (p1.y + p2.y) * 0.5 };
+        const m23 = { x: (p2.x + p3.x) * 0.5, y: (p2.y + p3.y) * 0.5 };
+
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.quadraticCurveTo(p1.x, p1.y, m12.x, m12.y);
+        ctx.quadraticCurveTo(p2.x, p2.y, m23.x, m23.y);
+        ctx.quadraticCurveTo(p3.x, p3.y, b.x, b.y);
+        ctx.stroke();
+      }
 
       function animate(time) {
         if (document.hidden) {
@@ -748,8 +789,9 @@
         }
 
         ctx.clearRect(0, 0, width, height);
-        const t = time * 0.002;
+        const timeSec = time * 0.001;
 
+        // 1. Импульсы от клика
         for (let i = pulses.length - 1; i >= 0; i--) {
           const p = pulses[i];
           p.radius += 2.4;
@@ -758,13 +800,14 @@
             pulses.splice(i, 1);
             continue;
           }
-          ctx.strokeStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${p.alpha.toFixed(3)})`;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(${GLOW_RGB.r}, ${GLOW_RGB.g}, ${GLOW_RGB.b}, ${p.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.stroke();
         }
 
+        // 2. Обновление узлов-нейронов
         for (let i = nodes.length - 1; i >= 0; i--) {
           const n = nodes[i];
           n.x += n.vx;
@@ -778,7 +821,13 @@
           }
         }
 
-        ctx.lineWidth = 1.05;
+        // 3. Светящиеся искривлённые синапсы
+        ctx.save();
+        ctx.lineWidth = 1.35;
+        ctx.lineCap = 'round';
+        ctx.shadowBlur = 11;
+        ctx.shadowColor = `rgba(${GLOW_RGB.r}, ${GLOW_RGB.g}, ${GLOW_RGB.b}, 0.72)`;
+
         for (let i = 0; i < nodes.length; i++) {
           const a = nodes[i];
           if (a.links >= MAX_LINKS_PER_NODE) continue;
@@ -792,57 +841,44 @@
             const dy = b.y - a.y;
             const dist = Math.hypot(dx, dy);
 
-            if (dist > 18 && dist < CONNECTION_DIST) {
+            if (dist > 22 && dist < CONNECTION_DIST) {
               a.links++;
               b.links++;
 
               const distFactor = 1 - dist / CONNECTION_DIST;
-              const alpha = Math.min(a.life, b.life) * distFactor * 0.58;
+              const alpha = Math.min(a.life, b.life) * distFactor * 0.68;
 
-              if (alpha > 0.015) {
-                const midX = (a.x + b.x) * 0.5;
-                const midY = (a.y + b.y) * 0.5;
-                const nx = -dy / dist;
-                const ny = dx / dist;
-                const wave = Math.sin(t + a.curvePhase) * 6;
-                const bend = (dist * 0.16 + wave) * a.curveSign;
-
-                const cpX = midX + nx * bend;
-                const cpY = midY + ny * bend;
-
-                const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
-                grad.addColorStop(0, `rgba(${a.color.r}, ${a.color.g}, ${a.color.b}, ${alpha.toFixed(3)})`);
-                grad.addColorStop(1, `rgba(${b.color.r}, ${b.color.g}, ${b.color.b}, ${alpha.toFixed(3)})`);
-
-                ctx.strokeStyle = grad;
-                ctx.beginPath();
-                ctx.moveTo(a.x, a.y);
-                ctx.quadraticCurveTo(cpX, cpY, b.x, b.y);
-                ctx.stroke();
+              if (alpha > 0.02) {
+                ctx.strokeStyle = `rgba(${NODE_RGB.r}, ${NODE_RGB.g}, ${NODE_RGB.b}, ${alpha.toFixed(3)})`;
+                drawMultiBendSynapse(a, b, dist, timeSec);
               }
             }
           }
         }
+        ctx.restore();
 
+        // 4. Нейроны-узелки (гало + мембранное кольцо + яркое ядро)
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
-          const { r, g, b } = n.color;
           const life = n.life;
 
-          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(life * 0.16).toFixed(3)})`;
+          // Внешнее свечение узелка
+          ctx.fillStyle = `rgba(${GLOW_RGB.r}, ${GLOW_RGB.g}, ${GLOW_RGB.b}, ${(life * 0.22).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.radius * 3.4, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, n.radius * 3.6, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(life * 0.72).toFixed(3)})`;
-          ctx.lineWidth = 1;
+          // Контурное кольцо-мембрана
+          ctx.strokeStyle = `rgba(${NODE_RGB.r}, ${NODE_RGB.g}, ${NODE_RGB.b}, ${(life * 0.85).toFixed(3)})`;
+          ctx.lineWidth = 1.15;
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.radius * 2.05, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, n.radius * 2.0, 0, Math.PI * 2);
           ctx.stroke();
 
-          ctx.fillStyle = `rgba(255, 255, 255, ${(life * 0.92).toFixed(3)})`;
+          // Яркое ядро в центре узелка
+          ctx.fillStyle = `rgba(255, 255, 255, ${(life * 0.95).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.radius * 0.95, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, n.radius * 0.9, 0, Math.PI * 2);
           ctx.fill();
         }
 
