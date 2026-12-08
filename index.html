@@ -1276,9 +1276,9 @@
       });
 
       // 6. Органическая нейросеть:
-      // - Размер нейронов уменьшен вдвое
-      // - Связи рисуются строго между внешними границами нейронов (не за ними)
-      // - Общая пульсация всей отрисовки при затухании
+      // - Прозрачность связей 50%
+      // - До 3 связей с соседними нейронами в активном окне (5 последних узлов)
+      // - Синапс приходит строго в кончик одного из 4 лучей (концов) нейрона
       const canvas = document.getElementById('neural-canvas');
       const ctx = canvas.getContext('2d');
 
@@ -1300,7 +1300,7 @@
       const MAX_NODES = isTouch ? 5 : 32;
       const ACTIVE_CURSOR_WINDOW = 5;
       const CONNECTION_DIST = isTouch ? 195 : 165;
-      const MAX_LINKS_PER_NODE = 2;
+      const MAX_LINKS_PER_NODE = 3;
 
       function resize() {
         width = window.innerWidth;
@@ -1323,6 +1323,46 @@
       function hsla(hue, alpha, lightBoost = 0, sat = 84) {
         const l = Math.min(92, getLightness(hue) + lightBoost);
         return `hsla(${Math.round(hue)}, ${sat}%, ${l}%, ${Math.max(0, alpha).toFixed(3)})`;
+      }
+
+      // Возвращает точные текущие мировые координаты кончика заданного луча (0..3) нейрона
+      function getArmTipPoint(node, armIndex, timeSec, globalPulse) {
+        const fadePulse = 1 - (1 - node.life) * 0.42 * (1 - globalPulse);
+        const pulseScale = 1 + (1 - node.life) * 0.16 * (globalPulse - 0.5);
+        const rBase = node.baseRadius * pulseScale;
+
+        const arm = node.starArms[armIndex];
+        const breathe = 1 + Math.sin(timeSec * 1.9 + arm.phase) * 0.09;
+        const sway = Math.sin(timeSec * 1.3 + arm.phase) * 0.05;
+
+        const rTip = rBase * arm.rayScale * breathe;
+        const aTip = arm.rayAngle + sway;
+
+        return {
+          x: node.x + Math.cos(aTip) * rTip,
+          y: node.y + Math.sin(aTip) * rTip,
+          angle: aTip,
+          effectiveAlpha: node.life * fadePulse
+        };
+      }
+
+      // Находит пару кончиков лучей (по одному у каждого нейрона), обращённых навстречу друг другу
+      function pickClosestTipPair(nodeA, nodeB) {
+        const nowSec = performance.now() * 0.001;
+        const gPulse = 0.5 + 0.5 * Math.sin(nowSec * 4.2);
+
+        let bestPair = { armA: 0, armB: 0, dist: Infinity };
+        for (let i = 0; i < 4; i++) {
+          const pA = getArmTipPoint(nodeA, i, nowSec, gPulse);
+          for (let j = 0; j < 4; j++) {
+            const pB = getArmTipPoint(nodeB, j, nowSec, gPulse);
+            const d = Math.hypot(pB.x - pA.x, pB.y - pA.y);
+            if (d < bestPair.dist) {
+              bestPair = { armA: i, armB: j, dist: d };
+            }
+          }
+        }
+        return bestPair;
       }
 
       function hasSynapseBetween(n1, n2) {
@@ -1357,12 +1397,16 @@
           const partner = candidates[i].node;
           if (partner.links >= MAX_LINKS_PER_NODE) continue;
 
+          const pair = pickClosestTipPair(partner, targetNode);
+
           targetNode.links++;
           partner.links++;
 
           synapses.push({
             a: partner,
             b: targetNode,
+            armA: pair.armA,
+            armB: pair.armB,
             curveSign: Math.random() > 0.5 ? 1 : -1,
             curvePhase: Math.random() * Math.PI * 2,
             pulseOffset: Math.random()
@@ -1396,7 +1440,6 @@
             rayScale: 1.85 + Math.random() * 0.85,
             valleyAngle,
             valleyScale: 0.38 + Math.random() * 0.24,
-            // Уменьшенная в 2 раза длина концевых отростков
             tipLength: 2.2 + Math.random() * 2.8,
             tipBend: (Math.random() - 0.5) * 0.55,
             phase: Math.random() * Math.PI * 2
@@ -1408,7 +1451,6 @@
           y: y + (Math.random() - 0.5) * 14,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          // Размер нейрона уменьшен в 2 раза (было 3.1 + 1.1)
           baseRadius: 1.55 + Math.random() * 0.55,
           hue: lockedHue,
           life: persistent ? 0.88 : 1.0,
@@ -1459,28 +1501,6 @@
         });
       }
 
-      // Вычисляет радиус границы звезды в направлении заданного угла,
-      // чтобы синапс начинался ровно от края нейрона, а не изнутри
-      function getNeuronBoundaryOffset(node, dirAngle, timeSec) {
-        let bestAlignment = -Infinity;
-        let boundaryR = node.baseRadius * 1.1;
-
-        for (let i = 0; i < 4; i++) {
-          const arm = node.starArms[i];
-          const breathe = 1 + Math.sin(timeSec * 1.9 + arm.phase) * 0.09;
-          const sway = Math.sin(timeSec * 1.3 + arm.phase) * 0.05;
-          const rTip = node.baseRadius * arm.rayScale * breathe;
-          const align = Math.cos(dirAngle - (arm.rayAngle + sway));
-          if (align > bestAlignment) {
-            bestAlignment = align;
-            // Интерполяция между впадиной и лучом звезды
-            const factor = Math.max(0, align);
-            boundaryR = node.baseRadius * (0.65 + (arm.rayScale * breathe - 0.65) * factor);
-          }
-        }
-        return boundaryR + 0.8;
-      }
-
       function cubicPoint(t, p0, p1, p2, p3) {
         const u = 1 - t;
         const tt = t * t;
@@ -1493,43 +1513,28 @@
         };
       }
 
-      // Отрисовка синапса строго от границы нейрона A до границы нейрона B + общая пульсация затухания
+      // Отрисовка синапса строго между кончиком луча armA нейрона A и кончиком луча armB нейрона B
       function drawOrganicSynapse(syn, timeSec, globalPulse) {
-        const { a, b } = syn;
-        const rawDx = b.x - a.x;
-        const rawDy = b.y - a.y;
-        const rawDist = Math.hypot(rawDx, rawDy);
-        if (rawDist < 12) return;
+        const { a, b, armA, armB } = syn;
+        const rawDist = Math.hypot(b.x - a.x, b.y - a.y);
+        if (rawDist < 10) return;
 
-        const angleAB = Math.atan2(rawDy, rawDx);
-        const startPad = getNeuronBoundaryOffset(a, angleAB, timeSec);
-        const endPad = getNeuronBoundaryOffset(b, angleAB + Math.PI, timeSec);
-
-        if (rawDist <= startPad + endPad + 4) return;
-
-        // Точки старта и финиша на внешних краях нейронов (связи не заходят за нейроны)
-        const startPt = {
-          x: a.x + Math.cos(angleAB) * startPad,
-          y: a.y + Math.sin(angleAB) * startPad
-        };
-        const endPt = {
-          x: b.x - Math.cos(angleAB) * endPad,
-          y: b.y - Math.sin(angleAB) * endPad
-        };
+        const startPt = getArmTipPoint(a, armA, timeSec, globalPulse);
+        const endPt = getArmTipPoint(b, armB, timeSec, globalPulse);
 
         const dx = endPt.x - startPt.x;
         const dy = endPt.y - startPt.y;
         const dist = Math.hypot(dx, dy);
+        if (dist < 4) return;
 
         const stretchFade = rawDist > CONNECTION_DIST * 1.45
           ? Math.max(0, 1 - (rawDist - CONNECTION_DIST * 1.45) / 90)
           : 1;
 
         const baseLife = Math.min(a.life, b.life);
-        // Усиливаем пульсацию по мере затухания связи
         const fadePulse = 1 - (1 - baseLife) * 0.42 * (1 - globalPulse);
-        const alpha = baseLife * stretchFade * 0.72 * fadePulse;
-        if (alpha <= 0.02) return;
+        const alpha = baseLife * stretchFade * 0.36 * fadePulse;
+        if (alpha <= 0.015) return;
 
         const nx = -dy / dist;
         const ny = dx / dist;
@@ -1557,7 +1562,7 @@
         ctx.strokeStyle = grad;
         ctx.lineCap = 'round';
         ctx.lineWidth = 2.6 + globalPulse * 0.8;
-        ctx.globalAlpha = 0.2 * (0.7 + 0.3 * globalPulse);
+        ctx.globalAlpha = 0.14 * (0.7 + 0.3 * globalPulse);
         ctx.beginPath();
         ctx.moveTo(startPt.x, startPt.y);
         ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, endPt.x, endPt.y);
@@ -1580,10 +1585,8 @@
         ctx.restore();
       }
 
-      // Отрисовка компактного нейрона-звезды с пульсацией при затухании
       function drawStarNeuron(n, timeSec, globalPulse) {
         const life = n.life;
-        // Пульсация интенсивности и лёгкое расширение на фазе затухания
         const fadePulse = 1 - (1 - life) * 0.42 * (1 - globalPulse);
         const effectiveAlpha = life * fadePulse;
         const pulseScale = 1 + (1 - life) * 0.16 * (globalPulse - 0.5);
@@ -1594,7 +1597,6 @@
         ctx.save();
         ctx.translate(n.x, n.y);
 
-        // 1. Внешнее био-свечение
         const haloRadius = rBase * (3.8 + globalPulse * 0.7);
         const halo = ctx.createRadialGradient(0, 0, 0.5, 0, 0, haloRadius);
         halo.addColorStop(0, hsla(hue, effectiveAlpha * 0.28, 10));
@@ -1629,7 +1631,6 @@
           });
         }
 
-        // 2. Тонкие отростки на вершинах звезды
         ctx.strokeStyle = hsla(hue, effectiveAlpha * 0.58);
         ctx.lineWidth = 0.8;
         ctx.lineCap = 'round';
@@ -1647,7 +1648,6 @@
           ctx.stroke();
         }
 
-        // 3. Контур тела нейрона (неправильная 4-конечная звезда)
         ctx.beginPath();
         ctx.moveTo(tips[0].x, tips[0].y);
         for (let i = 0; i < 4; i++) {
@@ -1657,7 +1657,6 @@
         }
         ctx.closePath();
 
-        // Непрозрачная светлая подложка тела клетки перекрывает любые линии позади неё
         ctx.fillStyle = `rgba(244, 247, 246, ${(effectiveAlpha * 0.96).toFixed(3)})`;
         ctx.fill();
 
@@ -1669,7 +1668,6 @@
         ctx.lineWidth = 1.05;
         ctx.stroke();
 
-        // 4. Светящееся ядро в центре звезды
         const nucX = Math.cos(n.nucleusAngle) * (rBase * 0.14);
         const nucY = Math.sin(n.nucleusAngle) * (rBase * 0.14);
         ctx.fillStyle = hsla(hue, effectiveAlpha * 0.96, 26, 95);
@@ -1689,12 +1687,10 @@
         ctx.clearRect(0, 0, width, height);
         const timeSec = time * 0.001;
 
-        // Единая волна пульсации всей отрисовки (0..1)
         const globalPulse = 0.5 + 0.5 * Math.sin(timeSec * 4.2);
 
         rainbowHue = (rainbowHue + 0.18) % 360;
 
-        // 1. Импульсы от клика
         for (let i = pulses.length - 1; i >= 0; i--) {
           const p = pulses[i];
           p.radius += 2.0;
@@ -1710,7 +1706,6 @@
           ctx.stroke();
         }
 
-        // 2. Обновление координат и жизни нейронов
         for (let i = nodes.length - 1; i >= 0; i--) {
           const n = nodes[i];
           n.x += n.vx;
@@ -1729,7 +1724,6 @@
           }
         }
 
-        // 3. Очистка синапсов исчезнувших нейронов
         for (let i = synapses.length - 1; i >= 0; i--) {
           const s = synapses[i];
           if (s.a.life <= 0 || s.b.life <= 0) {
@@ -1737,12 +1731,10 @@
           }
         }
 
-        // 4. Отрисовка связей (строго между границами нейронов)
         for (let i = 0; i < synapses.length; i++) {
           drawOrganicSynapse(synapses[i], timeSec, globalPulse);
         }
 
-        // 5. Отрисовка нейронов поверх концов связей
         for (let i = 0; i < nodes.length; i++) {
           drawStarNeuron(nodes[i], timeSec, globalPulse);
         }
