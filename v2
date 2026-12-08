@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СибирУм — мобильные приложения и IT-решения</title>
+  <meta name="description" content="СибирУм — разработка простых и полезных мобильных приложений для Android, внедрение ИИ и IT-решений." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f4f7f6;
+      --bg-surface: rgba(255, 255, 255, 0.86);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --brand-green: #16a34a;
+      --brand-turquoise: #0891b2;
+      --teal-accent: #0d9488;
+      --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* Инженерная сетка на светлом фоне */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(13, 148, 136, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 148, 136, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 45%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 45%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Мягкое фоновое свечение */
+    .ambient-glow {
+      position: fixed;
+      top: -16%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 880px;
+      height: 460px;
+      background: radial-gradient(
+        circle,
+        rgba(8, 145, 178, 0.1) 0%,
+        rgba(22, 163, 74, 0.06) 45%,
+        transparent 72%
+      );
+      filter: blur(42px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Слой нейронных связей */
+    #neural-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    /* Шапка */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .logo-sibir {
+      color: var(--brand-green);
+    }
+
+    .logo-um {
+      color: var(--brand-turquoise);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 7px 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(8px);
+      transition: all 0.22s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--teal-accent);
+      border-color: rgba(13, 148, 136, 0.4);
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.12);
+    }
+
+    /* Главный блок */
+    .hero {
+      max-width: 820px;
+      margin-bottom: 48px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--teal-accent);
+      margin-bottom: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(13, 148, 136, 0.08);
+      border: 1px solid rgba(13, 148, 136, 0.18);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--brand-green);
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.65);
+      animation: pulse-dot 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.1vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+
+    .hero p {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      max-width: 720px;
+    }
+
+    /* Bento-сетка (12 колонок) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+
+    @media (max-width: 900px) {
+      .span-12, .span-7, .span-5 {
+        grid-column: span 12;
+      }
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 26px -12px rgba(15, 23, 42, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease,
+                  background-color 0.3s ease;
+      overflow: hidden;
+    }
+
+    /* Spotlight-эффект при наведении курсора на карточку */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(13, 148, 136, 0.085),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    /* Угловой HUD-маркер */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 10px;
+      height: 10px;
+      border-top: 1.5px solid var(--card-color, #0d9488);
+      border-right: 1.5px solid var(--card-color, #0d9488);
+      opacity: 0.45;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(13, 148, 136, 0.32);
+      box-shadow:
+        0 18px 36px -14px rgba(15, 23, 42, 0.12),
+        0 0 22px -6px rgba(13, 148, 136, 0.15);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover::after {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    /* Подсветка всей карточки при наведении на связанный тег */
+    .card.tech-highlight {
+      border-color: rgba(8, 145, 178, 0.5);
+      box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.14), 0 16px 32px -12px rgba(8, 145, 178, 0.18);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--card-color, #0d9488);
+    }
+
+    .card-index {
+      opacity: 0.65;
+    }
+
+    .card h2 {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.28;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* Широкая карточка RuStore с боковыми вкладками и мини-превью */
+    .rustore-layout {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+      background: rgba(241, 245, 249, 0.78);
+      border: 1px solid rgba(13, 148, 136, 0.2);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .rustore-layout {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+    }
+
+    .side-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-right: 1px solid rgba(15, 23, 42, 0.08);
+      padding-right: 14px;
+    }
+
+    /* На мобильных — компактный Segmented Control */
+    @media (max-width: 720px) {
+      .side-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        border-right: none;
+        padding-right: 0;
+        background: rgba(15, 23, 42, 0.05);
+        padding: 4px;
+        border-radius: 10px;
+      }
+    }
+
+    .side-tab-btn {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 720px) {
+      .side-tab-btn {
+        text-align: center;
+        padding: 9px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    .side-tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .side-tab-btn.active {
+      color: var(--teal-accent);
+      font-weight: 600;
+      background: #ffffff;
+      border-color: rgba(13, 148, 136, 0.34);
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.1);
+    }
+
+    .tab-panel {
+      display: none;
+      grid-template-columns: 1fr 220px;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .tab-panel.active {
+      display: grid;
+    }
+
+    @media (max-width: 860px) {
+      .tab-panel.active {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .tab-panel-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .tab-panel-desc {
+      font-size: 14px !important;
+      color: var(--text-secondary);
+      margin-bottom: 0 !important;
+      line-height: 1.55 !important;
+    }
+
+    .tab-footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand-green);
+      background: #dcfce7;
+      border: 1px solid rgba(22, 163, 74, 0.25);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .privacy-mini-link {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--teal-accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(13, 148, 136, 0.45);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .privacy-mini-link:hover {
+      color: var(--brand-turquoise);
+      border-color: var(--brand-turquoise);
+    }
+
+    /* Мини-мокап экрана приложения внутри вкладки RuStore */
+    .phone-preview {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .phone-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      color: #64748b;
+      font-size: 10px;
+    }
+
+    .phone-pill {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(13, 148, 136, 0.1);
+      color: var(--teal-accent);
+      font-weight: 600;
+    }
+
+    .phone-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: #f8fafc;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .phone-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .phone-val {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* Внутренняя схема контура для карточки AI */
+    .ai-split {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .ai-split {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    .ai-split p {
+      margin-bottom: 0;
+    }
+
+    .pipeline-box {
+      background: rgba(241, 245, 249, 0.8);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pipe-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: #1e293b;
+    }
+
+    .pipe-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(2, 132, 199, 0.1);
+      color: #0284c7;
+      font-weight: 600;
+    }
+
+    /* Нижняя панель карточки: теги + кнопка открытия шторки */
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.04);
+      color: #334155;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      cursor: default;
+      transition: all 0.2s ease;
+    }
+
+    .tag:hover,
+    .tag.active-tag {
+      border-color: rgba(8, 145, 178, 0.45);
+      background: rgba(8, 145, 178, 0.1);
+      color: #0f172a;
+    }
+
+    .drawer-trigger {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal-accent);
+      background: transparent;
+      border: 1px solid rgba(13, 148, 136, 0.3);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .drawer-trigger:hover {
+      background: rgba(13, 148, 136, 0.09);
+      border-color: var(--teal-accent);
+    }
+
+    /* Выдвижная боковая панель (Slide-over Drawer) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.32);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      z-index: 40;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 92vw);
+      background: #ffffff;
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: -20px 0 50px rgba(15, 23, 42, 0.14);
+      padding: 28px 26px;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-accent);
+      font-weight: 600;
+    }
+
+    .drawer-close {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: #f1f5f9;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 6px 11px;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: background 0.2s ease;
+    }
+
+    .drawer-close:hover {
+      background: #e2e8f0;
+    }
+
+    .drawer h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .drawer-lead {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .drawer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .drawer-list li {
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .drawer-list strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .drawer-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Подвал с кнопкой копирования email и сохранением всех ссылок */
+    footer {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--brand-green), var(--brand-turquoise));
+      padding: 9px 16px;
+      border-radius: 9px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px -6px rgba(13, 148, 136, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mail-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -6px rgba(13, 148, 136, 0.55);
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--teal-accent);
+      color: var(--teal-accent);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--brand-green);
+      color: var(--brand-green);
+      background: #f0fdf4;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    footer .links a {
+      color: var(--teal-accent);
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer .links a:hover {
+      color: var(--brand-turquoise);
+      text-decoration: underline;
+    }
+
+    .copyright {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cyber-grid"></div>
+  <div class="ambient-glow"></div>
+  <canvas id="neural-canvas"></canvas>
+
+  <div class="container">
+    <header>
+      <a href="/" class="brand">
+        <span class="logo-sibir">Сибир</span><span class="logo-um">Ум</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация по разделам">
+        <a href="#rustore-apps" class="nav-link">Приложения RuStore</a>
+        <a href="#directions" class="nav-link">Направления</a>
+        <a href="#contacts" class="nav-link">Поддержка и документы</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-kicker">
+        <span class="status-dot"></span>
+        <span>IT-решения · Мобильная разработка · Прикладной AI</span>
+      </div>
+      <h1>Умные технологии простыми словами</h1>
+      <p>
+        Полезные приложения для дома и повседневных задач, управление ИТ-проектами полного цикла, локальные решения умного дома и внедрение ИИ в бизнес-процессы.
+      </p>
+    </section>
+
+    <main class="bento-grid" id="directions">
+      <!-- 01. Широкий Bento-блок: Приложения на RuStore -->
+      <article class="card span-12" id="rustore-apps" style="--card-color: #16a34a;">
+        <div>
+          <div class="card-meta">
+            <span>Mobile &amp; RuStore</span>
+            <span class="card-index">01</span>
+          </div>
+          <h2>Приложения на RuStore</h2>
+
+          <div class="rustore-layout">
+            <div class="side-tabs" role="tablist" aria-label="Приложения для RuStore">
+              <button type="button" class="side-tab-btn active" role="tab" aria-selected="true" data-tab="tab-calc">
+                01 // Калькулятор ремонта
+              </button>
+              <button type="button" class="side-tab-btn" role="tab" aria-selected="false" data-tab="tab-simplechat">
+                02 // SimpleChat
+              </button>
+            </div>
+
+            <!-- Вкладка 1: Калькулятор ремонта -->
+            <div class="tab-panel active" id="tab-calc" role="tabpanel">
+              <div class="tab-content">
+                <div>
+                  <div class="tab-panel-title">Калькулятор ремонта</div>
+                  <p class="tab-panel-desc">
+                    Точный расчёт обоев по полотнам с учётом раппорта, напольных покрытий и расхода материалов без лишних обрезков.
+                  </p>
+                </div>
+                <div class="tab-footer">
+                  <span class="badge">Скоро в RuStore</span>
+                  <a href="/privacy-calc" class="privacy-mini-link">Политика конфиденциальности →</a>
+                </div>
+              </div>
+
+              <div class="phone-preview" aria-hidden="true">
+                <div class="phone-bar">
+                  <span>ОБОИ · РАППОРТ</span>
+                  <span class="phone-pill">БЕЗ ОБРЕЗКОВ</span>
+                </div>
+                <div class="phone-row">
+                  <span>Полотна</span>
+                  <span class="phone-val">14 шт.</span>
+                </div>
+                <div class="phone-row">
+                  <span>Сдвиг рисунка</span>
+                  <span class="phone-val">32 см</span>
+                </div>
+                <div class="phone-row">
+                  <span>К заказу</span>
+                  <span class="phone-val" style="color: #16a34a;">5 рулонов</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Вкладка 2: SimpleChat -->
+            <div class="tab-panel" id="tab-simplechat" role="tabpanel">
+              <div class="tab-content">
+                <div>
+                  <div class="tab-panel-title">SimpleChat</div>
+                  <p class="tab-panel-desc">
+                    Приватный мессенджер со сквозным шифрованием AES-256 и хранением переписки в личном облаке пользователя.
+                  </p>
+                </div>
+                <div class="tab-footer">
+                  <span class="badge">Скоро в RuStore</span>
+                  <a href="/privacy-simplechat" class="privacy-mini-link">Политика конфиденциальности →</a>
+                </div>
+              </div>
+
+              <div class="phone-preview" aria-hidden="true">
+                <div class="phone-bar">
+                  <span>E2EE · CLOUD</span>
+                  <span class="phone-pill">AES-256</span>
+                </div>
+                <div class="phone-row">
+                  <span>Шифрование</span>
+                  <span class="phone-val" style="color: #0891b2;">Активно</span>
+                </div>
+                <div class="phone-row">
+                  <span>Хранилище</span>
+                  <span class="phone-val">Личное облако</span>
+                </div>
+                <div class="phone-row">
+                  <span>Видеозвонки</span>
+                  <span class="phone-val">P2P / WebRTC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-bottom">
+          <div class="tags">
+            <span class="tag" data-tech="android">Android Studio</span>
+            <span class="tag" data-tech="kotlin">Kotlin / Compose</span>
+            <span class="tag" data-tech="git">Git</span>
+            <span class="tag" data-tech="docker">Docker AI-Test</span>
+            <span class="tag" data-tech="rustore">RuStore</span>
+          </div>
+          <button type="button" class="drawer-trigger" data-drawer="rustore">Архитектура и детали →</button>
+        </div>
+      </article>
+
+      <!-- 02. Заказная разработка (7 колонок) -->
+      <article class="card span-7" style="--card-color: #0891b2;">
+        <div>
+          <div class="card-meta">
+            <span>Delivery &amp; Web</span>
+            <span class="card-index">02</span>
+          </div>
+          <h2>Заказная разработка и управление проектами</h2>
+          <p>
+            Ведение ИТ-проектов полного цикла: обследование бизнес-процессов, формализация требований (BPMN, Use Case), декомпозиция задач, координация разработки и тестирования, проведение демо и приёмка. Сборка рабочих веб-прототипов.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <div class="tags">
+            <span class="tag" data-tech="pm">Project Management</span>
+            <span class="tag" data-tech="bpmn">BPMN / Use Case</span>
+            <span class="tag" data-tech="web">JS / HTML5</span>
+            <span class="tag" data-tech="webrtc">WebRTC / Socket.IO</span>
+          </div>
+          <button type="button" class="drawer-trigger" data-drawer="delivery">Как это устроено →</button>
+        </div>
+      </article>
+
+      <!-- 03. Технологии умного дома (5 колонок) -->
+      <article class="card span-5" style="--card-color: #0d9488;">
+        <div>
+          <div class="card-meta">
+            <span>Edge &amp; IoT</span>
+            <span class="card-index">03</span>
+          </div>
+          <h2>Технологии умного дома</h2>
+          <p>
+            Проектирование локальных контуров домашней автоматизации с голосовым управлением и обработкой сценариев внутри периметра без передачи данных во внешние облака — на базе open-source платформ и локальных нейросетей.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <div class="tags">
+            <span class="tag" data-tech="ha">Home Assistant</span>
+            <span class="tag" data-tech="docker">Docker</span>
+            <span class="tag" data-tech="llm">Local LLM</span>
+            <span class="tag" data-tech="voice">Voice / STT / TTS</span>
+          </div>
+          <button type="button" class="drawer-trigger" data-drawer="smarthome">Схема контура →</button>
+        </div>
+      </article>
+
+      <!-- 04. Широкий Bento-блок: Внедрение ИИ в бизнес-процессы -->
+      <article class="card span-12" style="--card-color: #0284c7;">
+        <div>
+          <div class="card-meta">
+            <span>AI Automation</span>
+            <span class="card-index">04</span>
+          </div>
+          <h2>Внедрение ИИ в бизнес-процессы</h2>
+
+          <div class="ai-split">
+            <p>
+              Создание локальных и гибридных AI-конвейеров для приёма, векторного поиска (RAG) и скоринга заявок в бэклог, интеграция чат-ботов с учётными и кассовыми системами, контуры защиты чувствительных данных.
+            </p>
+            <div class="pipeline-box" aria-hidden="true">
+              <div class="pipe-step">
+                <span>01. Входящий поток (Telegram / 1С / АТОЛ)</span>
+                <span class="pipe-tag">INTAKE</span>
+              </div>
+              <div class="pipe-step">
+                <span>02. Векторный поиск дублей и базы знаний</span>
+                <span class="pipe-tag">PGVECTOR RAG</span>
+              </div>
+              <div class="pipe-step">
+                <span>03. Локальный скоринг и карточка бэклога</span>
+                <span class="pipe-tag">OLLAMA / N8N</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-bottom">
+          <div class="tags">
+            <span class="tag" data-tech="n8n">n8n</span>
+            <span class="tag" data-tech="llm">Ollama / Qwen</span>
+            <span class="tag" data-tech="docker">Docker</span>
+            <span class="tag" data-tech="rag">PostgreSQL + pgvector</span>
+            <span class="tag" data-tech="erp">1С / АТОЛ</span>
+          </div>
+          <button type="button" class="drawer-trigger" data-drawer="ai">Архитектура и детали →</button>
+        </div>
+      </article>
+    </main>
+
+    <footer id="contacts">
+      <div class="contact-bar">
+        <a href="mailto:m-it-simple@yandex.ru" class="mail-btn">Написать на m-it-simple@yandex.ru</a>
+        <button type="button" class="copy-btn" id="copy-email-btn" data-email="m-it-simple@yandex.ru">
+          Скопировать email
+        </button>
+      </div>
+      <div class="links">
+        <a href="/privacy-calc">Политика конфиденциальности (Калькулятор)</a>
+        <a href="/privacy-simplechat">Политика конфиденциальности (SimpleChat)</a>
+        <a href="/terms">Пользовательское соглашение</a>
+      </div>
+      <div class="copyright">© 2026 СибирУм · Омск</div>
+    </footer>
+  </div>
+
+  <!-- Выдвижная панель подробностей -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="detail-drawer" aria-hidden="true" aria-labelledby="drawer-title">
+    <div>
+      <div class="drawer-header">
+        <span class="drawer-kicker" id="drawer-kicker">ARCHITECTURE</span>
+        <button type="button" class="drawer-close" id="drawer-close">Закрыть ✕</button>
+      </div>
+      <h3 id="drawer-title">Заголовок</h3>
+      <p class="drawer-lead" id="drawer-lead">Описание</p>
+      <ul class="drawer-list" id="drawer-list"></ul>
+    </div>
+    <div class="drawer-footer">
+      <span class="copyright">СибирУм · Практический стек</span>
+      <a href="mailto:m-it-simple@yandex.ru" class="privacy-mini-link">Обсудить задачу →</a>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      // 1. Переключение боковых вкладок в карточке RuStore
+      const tabButtons = document.querySelectorAll('.side-tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          tabPanels.forEach((p) => p.classList.remove('active'));
+
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          const activePanel = document.getElementById(targetId);
+          if (activePanel) activePanel.classList.add('active');
+        });
+      });
+
+      // 2. Spotlight-подсветка на карточках
+      document.querySelectorAll('.card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 3. Кросс-подсветка одинаковых технологий при наведении на теги
+      const allTags = document.querySelectorAll('.tag[data-tech]');
+      allTags.forEach((tag) => {
+        tag.addEventListener('mouseenter', () => {
+          const tech = tag.dataset.tech;
+          document.querySelectorAll(`.tag[data-tech="${tech}"]`).forEach((match) => {
+            match.classList.add('active-tag');
+            const parentCard = match.closest('.card');
+            if (parentCard) parentCard.classList.add('tech-highlight');
+          });
+        });
+
+        tag.addEventListener('mouseleave', () => {
+          document.querySelectorAll('.tag.active-tag').forEach((el) => el.classList.remove('active-tag'));
+          document.querySelectorAll('.card.tech-highlight').forEach((el) => el.classList.remove('tech-highlight'));
+        });
+      });
+
+      // 4. Копирование email в буфер обмена
+      const copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.dataset.email;
+          try {
+            await navigator.clipboard.writeText(email);
+            copyBtn.textContent = 'Скопировано!';
+            copyBtn.classList.add('copied');
+            setTimeout(() => {
+              copyBtn.textContent = 'Скопировать email';
+              copyBtn.classList.remove('copied');
+            }, 2200);
+          } catch (_) {
+            copyBtn.textContent = email;
+          }
+        });
+      }
+
+      // 5. Данные и управление выдвижной панелью подробностей
+      const DRAWER_DATA = {
+        rustore: {
+          kicker: '01 // MOBILE & RUSTORE',
+          title: 'Приложения на RuStore',
+          lead: 'Практическая разработка нативных Android-приложений с акцентом на автономность, защиту данных и автоматизированную проверку сборок.',
+          items: [
+            {
+              head: 'Калькулятор ремонта',
+              text: 'Алгоритм расчёта полотен обоев с учётом раппорта, подбора рисунка и минимизации остатков при раскрое.'
+            },
+            {
+              head: 'SimpleChat',
+              text: 'Мессенджер со сквозным шифрованием AES-256, аудио/видеозвонками и хранением данных в личном облаке пользователя.'
+            },
+            {
+              head: 'Контроль качества релизов',
+              text: 'Автоматизированное прохождение пользовательских сценариев в Docker с применением локальной LLM перед публикацией в RuStore.'
+            }
+          ]
+        },
+        delivery: {
+          kicker: '02 // DELIVERY & WEB',
+          title: 'Управление проектами и веб-решения',
+          lead: 'Опыт ведения сложных информационных систем от формализации требований до ввода в промышленную эксплуатацию.',
+          items: [
+            {
+              head: 'Требования и процессы',
+              text: 'Моделирование бизнес-процессов в BPMN, описание сценариев Use Case, согласование объёма работ и управление изменениями.'
+            },
+            {
+              head: 'Поставка и качество',
+              text: 'Координация разработки и тестирования, организация тестовых стендов, проведение пилотов, демо и приёмка решений.'
+            },
+            {
+              head: 'Веб-прототипирование',
+              text: 'Сборка рабочих прототипов веб-сервисов, включая браузерную видеосвязь (WebRTC, Socket.IO) для закрытых контуров.'
+            }
+          ]
+        },
+        smarthome: {
+          kicker: '03 // EDGE & IOT',
+          title: 'Локальный контур умного дома',
+          lead: 'Автоматизация инженерных и бытовых сценариев без зависимости от внешних облачных провайдеров.',
+          items: [
+            {
+              head: 'Единый центр управления',
+              text: 'Развёртывание Home Assistant в контейнерах Docker с объединением датчиков, реле и сценариев в локальной сети.'
+            },
+            {
+              head: 'Локальный голосовой интерфейс',
+              text: 'Распознавание и синтез речи (STT/TTS) в связке с локальной языковой моделью для управления голосом внутри периметра.'
+            }
+          ]
+        },
+        ai: {
+          kicker: '04 // AI AUTOMATION',
+          title: 'Внедрение ИИ в бизнес-процессы',
+          lead: 'Прикладные инструменты, которые снимают рутину с аналитиков, поддержки и операционных команд.',
+          items: [
+            {
+              head: 'AI-конвейер обработки бэклога',
+              text: 'Сбор обращений через Telegram, поиск дублей и ответов по базе знаний (PostgreSQL + pgvector) и скоринг приоритета на Ollama + n8n.'
+            },
+            {
+              head: 'Интеграция с учётными системами',
+              text: 'Внедрение прикладных чат-ботов с выгрузками из 1С и взаимодействием с кассовым оборудованием АТОЛ.'
+            },
+            {
+              head: 'Периметр безопасности',
+              text: 'Обработка чувствительных данных на локальных моделях и разделение детерминированной бизнес-логики и генерации LLM.'
+            }
+          ]
+        }
+      };
+
+      const drawer = document.getElementById('detail-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawerClose = document.getElementById('drawer-close');
+      const drawerKicker = document.getElementById('drawer-kicker');
+      const drawerTitle = document.getElementById('drawer-title');
+      const drawerLead = document.getElementById('drawer-lead');
+      const drawerList = document.getElementById('drawer-list');
+
+      function openDrawer(key) {
+        const data = DRAWER_DATA[key];
+        if (!data) return;
+        drawerKicker.textContent = data.kicker;
+        drawerTitle.textContent = data.title;
+        drawerLead.textContent = data.lead;
+        drawerList.innerHTML = data.items
+          .map((item) => `<li><strong>${item.head}</strong>${item.text}</li>`)
+          .join('');
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('.drawer-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => openDrawer(btn.dataset.drawer));
+      });
+      drawerClose.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDrawer();
+      });
+
+      // 6. Нейросеть: постоянный цвет, свечение, кривизна с 3 отклонениями + автономный режим на мобильных
+      const canvas = document.getElementById('neural-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const NODE_RGB = { r: 13, g: 148, b: 136 };
+      const GLOW_RGB = { r: 6, g: 182, b: 212 };
+
+      const nodes = [];
+      const pulses = [];
+
+      const MAX_NODES = isTouch ? 6 : 44;
+      const CONNECTION_DIST = isTouch ? 180 : 135;
+      const MAX_LINKS_PER_NODE = 2;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      function spawnNode(x, y, boost = false, persistent = false) {
+        if (nodes.length >= MAX_NODES) nodes.shift();
+        const angle = Math.random() * Math.PI * 2;
+        const speed = persistent
+          ? 0.22 + Math.random() * 0.25
+          : (boost ? 0.52 : 0.16) + Math.random() * 0.32;
+
+        nodes.push({
+          x: x + (Math.random() - 0.5) * 18,
+          y: y + (Math.random() - 0.5) * 18,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: 1.7 + Math.random() * 1.1,
+          life: persistent ? 0.85 : 1.0,
+          decay: persistent ? 0 : 0.0065 + Math.random() * 0.004,
+          persistent,
+          curveSign: Math.random() > 0.5 ? 1 : -1,
+          curvePhase: Math.random() * Math.PI * 2,
+          ampScale: 0.85 + Math.random() * 0.45
+        });
+      }
+
+      // Для мобильных устройств запускаем 6 плавно дрейфующих узлов
+      if (isTouch) {
+        for (let i = 0; i < 6; i++) {
+          spawnNode(Math.random() * width, Math.random() * height, false, true);
+        }
+      } else {
+        let lastSpawn = 0;
+        window.addEventListener('mousemove', (e) => {
+          const now = performance.now();
+          if (now - lastSpawn < 44) return;
+          lastSpawn = now;
+          spawnNode(e.clientX, e.clientY, false, false);
+        });
+
+        window.addEventListener('click', (e) => {
+          pulses.push({
+            x: e.clientX,
+            y: e.clientY,
+            radius: 6,
+            maxRadius: 95,
+            alpha: 0.5
+          });
+          for (let i = 0; i < 4; i++) {
+            spawnNode(e.clientX, e.clientY, true, false);
+          }
+        });
+      }
+
+      function drawMultiBendSynapse(a, b, dist, timeSec) {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const nx = -dy / dist;
+        const ny = dx / dist;
+
+        const baseAmp = dist * 0.22 * a.ampScale;
+        const wave = Math.sin(timeSec * 2.4 + a.curvePhase) * 5;
+        const sign = a.curveSign;
+
+        const d1 = (baseAmp + wave) * sign;
+        const d2 = (baseAmp * 1.08 - wave) * -sign;
+        const d3 = (baseAmp * 0.82 + wave * 0.7) * sign;
+
+        const p1 = { x: a.x + dx * 0.24 + nx * d1, y: a.y + dy * 0.24 + ny * d1 };
+        const p2 = { x: a.x + dx * 0.50 + nx * d2, y: a.y + dy * 0.50 + ny * d2 };
+        const p3 = { x: a.x + dx * 0.76 + nx * d3, y: a.y + dy * 0.76 + ny * d3 };
+
+        const m12 = { x: (p1.x + p2.x) * 0.5, y: (p1.y + p2.y) * 0.5 };
+        const m23 = { x: (p2.x + p3.x) * 0.5, y: (p2.y + p3.y) * 0.5 };
+
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.quadraticCurveTo(p1.x, p1.y, m12.x, m12.y);
+        ctx.quadraticCurveTo(p2.x, p2.y, m23.x, m23.y);
+        ctx.quadraticCurveTo(p3.x, p3.y, b.x, b.y);
+        ctx.stroke();
+      }
+
+      function animate(time) {
+        if (document.hidden) {
+          requestAnimationFrame(animate);
+          return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        const timeSec = time * 0.001;
+
+        for (let i = pulses.length - 1; i >= 0; i--) {
+          const p = pulses[i];
+          p.radius += 2.4;
+          p.alpha *= 0.94;
+          if (p.alpha < 0.015 || p.radius > p.maxRadius) {
+            pulses.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(${GLOW_RGB.r}, ${GLOW_RGB.g}, ${GLOW_RGB.b}, ${p.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        for (let i = nodes.length - 1; i >= 0; i--) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.persistent) {
+            if (n.x < 20 || n.x > width - 20) n.vx *= -1;
+            if (n.y < 20 || n.y > height - 20) n.vy *= -1;
+          } else {
+            n.vx *= 0.992;
+            n.vy *= 0.992;
+            n.life -= n.decay;
+            if (n.life <= 0) {
+              nodes.splice(i, 1);
+              continue;
+            }
+          }
+          n.links = 0;
+        }
+
+        ctx.save();
+        ctx.lineWidth = 1.35;
+        ctx.lineCap = 'round';
+        ctx.shadowBlur = 11;
+        ctx.shadowColor = `rgba(${GLOW_RGB.r}, ${GLOW_RGB.g}, ${GLOW_RGB.b}, 0.72)`;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          if (a.links >= MAX_LINKS_PER_NODE) continue;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            if (a.links >= MAX_LINKS_PER_NODE) break;
+            const b = nodes[j];
+            if (b.links >= MAX_LINKS_PER_NODE) continue;
+
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist > 22 && dist < CONNECTION_DIST) {
+              a.links++;
+              b.links++;
+
+              const distFactor = 1 - dist / CONNECTION_DIST;
+              const alpha = Math.min(a.life, b.life) * distFactor * 0.68;
+
+              if (alpha > 0.02) {
+                ctx.strokeStyle = `rgba(${NODE_RGB.r}, ${NODE_RGB.g}, ${NODE_RGB.b}, ${alpha.toFixed(3)})`;
+                drawMultiBendSynapse(a, b, dist, timeSec);
+              }
+            }
+          }
+        }
+        ctx.restore();
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const life = n.life;
+
+          ctx.fillStyle = `rgba(${GLOW_RGB.r}, ${GLOW_RGB.g}, ${GLOW_RGB.b}, ${(life * 0.22).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius * 3.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = `rgba(${NODE_RGB.r}, ${NODE_RGB.g}, ${NODE_RGB.b}, ${(life * 0.85).toFixed(3)})`;
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius * 2.0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${(life * 0.95).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius * 0.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
