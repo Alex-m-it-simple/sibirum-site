@@ -73,12 +73,19 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
     }
 
     .page-shell {
       position: relative;
-      z-index: 1;
+      z-index: 2;
+    }
+
+    .hero-kicker,
+    .footer-links,
+    .footer-legal {
+      position: relative;
+      z-index: 3;
     }
 
     /* Sticky Header & Progress Track */
@@ -107,12 +114,12 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       text-decoration: none;
-      color: var(--text);
+      color: #16a34a;
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 0;
     }
-    .brand span { color: var(--accent); }
+    .brand span { color: #0891b2; }
 
     .nav-links {
       display: flex;
@@ -1096,7 +1103,7 @@
               <div class="app-info">
                 <h3>SkyMonitor — для Mazda</h3>
                 <p>
-                  Вывод живых параметров Mazda Skyactiv (АКПП, ОЖ, заряд АКБ SOC / i-Stop, давление и температура шин TPMS) на штатный экран Android Auto через ELM327 — без прошивки ГУ, рута и Google Play.
+                  Вывод живых параметров Mazda Skyactiv (АКПП, ОЖ, заряд АКБ SOC / i-Stop, давление и температура шин TPMS) на штатный экран Android Auto через ELM327 + чтение и расшифровка ошибок Check Engine (DTC) — без прошивки ГУ, рута и Google Play.
                 </p>
                 <div class="app-meta-row">
                   <span class="badge">Готовится к релизу в RuStore</span>
@@ -1635,7 +1642,7 @@
           inDev: false,
           lead: "Собственные Android-продукты на Kotlin + Jetpack Compose с упором на автономность, прозрачную приватность (152-ФЗ) и честную разовую модель Pro без навязчивых подписок.",
           points: [
-            "SkyMonitor — для Mazda (Релиз №1): работа в Android Auto через Jetpack Media3 без прошивки ГУ и Google Play; расширенные PID Skyactiv (АКПП, SOC/i-Stop, TPMS), тестер ELM327 и голосовые предупреждения.",
+            "SkyMonitor — для Mazda (Релиз №1): работа в Android Auto через Jetpack Media3 без прошивки ГУ и Google Play; расширенные PID Skyactiv (АКПП, SOC/i-Stop, TPMS), встроенная офлайн-база расшифровки ошибок Check Engine (DTC) и голосовые предупреждения.",
             "SimpleChat (Релиз №2): сквозное шифрование AES-256-GCM и подписи ECDSA P-256 поверх личного Яндекс.Диска пользователя (BYOS) без серверов хранения переписки.",
             "Калькулятор ремонта (Релиз №3): автономный расчёт обоев с раппортом, ламината и линолеума, сохранение комнат и экспорт сводной сметы в PDF.",
             "Автоматизированный конвейер проверки перед публикацией (RuStore Quality Gate: подпись V2/V3, R8, UI-сценарии Maestro и визуальный аудит)."
@@ -1751,15 +1758,35 @@
         if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
       });
 
-      // 13. Optimized Neural Network Canvas (auto-pause when idle, curved Bezier synapses)
+      // 13. Original Organic Neural Network Canvas (4-pointed stars + arm-tip De Casteljau synapses)
       const canvas = document.getElementById("neural-canvas");
       const ctx = canvas.getContext("2d");
       const isTouch = window.matchMedia("(pointer: coarse)").matches;
-      let width = 0, height = 0, rafId = null, lastTs = 0;
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let width = 0;
+      let height = 0;
+      let rafId = null;
+      let lastTs = 0;
+      let elapsedTime = 0;
+
+      const MAX_NODES = isTouch ? 6 : 42;
+      const MAX_LINKS_PER_NODE = 4;
+      const ACTIVE_CURSOR_WINDOW = 7;
+      const LINK_DISTANCE = 175;
+      const SPAWN_INTERVAL_MS = 95;
+      const SPAWN_MIN_DIST = 26;
+      const HUE_MIN = 140; // emerald green
+      const HUE_MAX = 272; // violet-purple
+
       const nodes = [];
+      const synapses = [];
       const pulses = [];
-      const MAX_NODES = isTouch ? 10 : 28;
-      const COLORS = ["#197652", "#0d9488", "#0284c7", "#059669"];
+      let nextNodeId = 1;
+      let colorPhase = 0;
+      let lastSpawnTime = 0;
+      let lastSpawnX = -9999;
+      let lastSpawnY = -9999;
 
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1772,125 +1799,432 @@
       resize();
       window.addEventListener("resize", resize);
 
-      const spawnNode = (x, y, vx, vy, ttl) => {
-        if (nodes.length >= MAX_NODES) nodes.shift();
-        nodes.push({
-          x, y, vx, vy,
-          r: 2.6 + Math.random() * 1.6,
-          color: COLORS[Math.floor(Math.random() * COLORS.length)],
-          life: 1,
-          decay: ttl
+      const hslStr = (h, s, l, a) => `hsla(${h.toFixed(1)}, ${s}%, ${l}%, ${a.toFixed(3)})`;
+
+      const nextSpectrumHue = () => {
+        colorPhase += 0.24;
+        const t = (Math.sin(colorPhase) + 1) * 0.5;
+        return HUE_MIN + t * (HUE_MAX - HUE_MIN);
+      };
+
+      const createNeuron = (x, y, vx, vy, isAmbient = false) => {
+        const hue = nextSpectrumHue();
+        const baseRadius = 1.55 + Math.random() * 0.55; // 1.55..2.1 px (half-size stars)
+        const baseRot = Math.random() * Math.PI * 2;
+        const arms = [];
+        for (let i = 0; i < 4; i++) {
+          const jitter = (Math.random() - 0.5) * 0.42;
+          arms.push({
+            angle: baseRot + i * (Math.PI / 2) + jitter,
+            length: baseRadius * (2.25 + Math.random() * 1.15),
+            tipLength: 2.2 + Math.random() * 2.8, // 2.2..5.0 px fine dendrite tip
+            tipBend: (Math.random() - 0.5) * 0.55,
+            phase: Math.random() * Math.PI * 2,
+            speed: 1.4 + Math.random() * 1.1,
+            valleyScale: 0.48 + Math.random() * 0.24
+          });
+        }
+
+        const node = {
+          id: nextNodeId++,
+          x,
+          y,
+          vx,
+          vy,
+          hue,
+          baseRadius,
+          arms,
+          usedArms: new Set(),
+          linkCount: 0,
+          life: 1.0,
+          maxLife: isAmbient ? 9999 : (4.2 + Math.random() * 1.4),
+          age: 0,
+          isAmbient,
+          pulseOffset: Math.random() * Math.PI * 2,
+          nucleusDx: (Math.random() - 0.5) * 0.55,
+          nucleusDy: (Math.random() - 0.5) * 0.55
+        };
+
+        if (nodes.length >= MAX_NODES) {
+          const removed = nodes.shift();
+          for (let i = synapses.length - 1; i >= 0; i--) {
+            const s = synapses[i];
+            if (s.a === removed || s.b === removed) {
+              if (s.a !== removed) {
+                s.a.linkCount = Math.max(0, s.a.linkCount - 1);
+                s.a.usedArms.delete(s.armA);
+              }
+              if (s.b !== removed) {
+                s.b.linkCount = Math.max(0, s.b.linkCount - 1);
+                s.b.usedArms.delete(s.armB);
+              }
+              synapses.splice(i, 1);
+            }
+          }
+        }
+
+        nodes.push(node);
+        connectInsideActiveWindow(node);
+        return node;
+      };
+
+      // Exact tip coordinates of arm `armIdx` (0..3), tracking live breathing
+      const getArmTipPoint = (node, armIdx, t) => {
+        const arm = node.arms[armIdx];
+        const breath = 1 + Math.sin(t * arm.speed + arm.phase) * 0.14;
+        const sway = Math.sin(t * (arm.speed * 0.75) + arm.phase) * 0.08;
+        const ang = arm.angle + sway;
+        const starTipX = node.x + Math.cos(ang) * arm.length * breath;
+        const starTipY = node.y + Math.sin(ang) * arm.length * breath;
+        const tipAng = ang + arm.tipBend;
+        return {
+          x: starTipX + Math.cos(tipAng) * arm.tipLength,
+          y: starTipY + Math.sin(tipAng) * arm.tipLength,
+          starX: starTipX,
+          starY: starTipY,
+          ang
+        };
+      };
+
+      // Choose facing arm tips (prioritizing unoccupied arms)
+      const pickBestArms = (a, b, t) => {
+        let best = null;
+        let bestScore = Infinity;
+        for (let i = 0; i < 4; i++) {
+          const pa = getArmTipPoint(a, i, t);
+          const usedA = a.usedArms.has(i) ? 1 : 0;
+          for (let j = 0; j < 4; j++) {
+            const pb = getArmTipPoint(b, j, t);
+            const usedB = b.usedArms.has(j) ? 1 : 0;
+            const d = Math.hypot(pb.x - pa.x, pb.y - pa.y);
+            // Strong preference for free arms so up to 4 links distribute over all 4 points
+            const penalty = (usedA + usedB) * 140;
+            const score = d + penalty;
+            if (score < bestScore) {
+              bestScore = score;
+              best = { armA: i, armB: j };
+            }
+          }
+        }
+        return best;
+      };
+
+      const connectInsideActiveWindow = (newNode) => {
+        // Strictly connect only inside the last ACTIVE_CURSOR_WINDOW (7) neurons
+        const startIdx = Math.max(0, nodes.length - ACTIVE_CURSOR_WINDOW);
+        const candidates = [];
+        for (let i = startIdx; i < nodes.length - 1; i++) {
+          const other = nodes[i];
+          if (other.linkCount >= MAX_LINKS_PER_NODE) continue;
+          const dist = Math.hypot(other.x - newNode.x, other.y - newNode.y);
+          if (dist <= LINK_DISTANCE && dist > 14) {
+            candidates.push({ other, dist });
+          }
+        }
+        candidates.sort((u, v) => u.dist - v.dist);
+
+        for (const item of candidates) {
+          if (newNode.linkCount >= MAX_LINKS_PER_NODE) break;
+          const other = item.other;
+          if (other.linkCount >= MAX_LINKS_PER_NODE) continue;
+          const exists = synapses.some(
+            (s) => (s.a === newNode && s.b === other) || (s.a === other && s.b === newNode)
+          );
+          if (exists) continue;
+
+          const pair = pickBestArms(newNode, other, elapsedTime);
+          if (!pair) continue;
+
+          newNode.linkCount++;
+          other.linkCount++;
+          newNode.usedArms.add(pair.armA);
+          other.usedArms.add(pair.armB);
+
+          synapses.push({
+            a: newNode,
+            b: other,
+            armA: pair.armA,
+            armB: pair.armB,
+            growth: 0.001,
+            // Individual asynchronous grow speed: ~0.7s to ~2.4s
+            growRate: 0.42 + Math.random() * 0.98,
+            sparkT: 0,
+            sparkSpeed: 0.28 + Math.random() * 0.16, // slowed calm spark
+            pulseFired: false,
+            waveAmp1: (0.14 + Math.random() * 0.14) * (Math.random() < 0.5 ? 1 : -1),
+            waveAmp2: (0.14 + Math.random() * 0.14) * (Math.random() < 0.5 ? 1 : -1),
+            wavePhase: Math.random() * Math.PI * 2
+          });
+        }
+      };
+
+      const spawnPulse = (x, y, hue) => {
+        pulses.push({
+          x,
+          y,
+          radius: 4,
+          maxRadius: 72,
+          hue
         });
       };
 
-      if (isTouch) {
-        for (let i = 0; i < 6; i++) {
-          spawnNode(Math.random() * width, Math.random() * height, (Math.random() - 0.5) * 14, (Math.random() - 0.5) * 14, 0);
+      // De Casteljau subdivision of cubic Bezier at t in [0, 1]
+      const splitCubicBezier = (p0, p1, p2, p3, t) => {
+        const lerp = (u, v, k) => ({ x: u.x + (v.x - u.x) * k, y: u.y + (v.y - u.y) * k });
+        const q0 = lerp(p0, p1, t);
+        const q1 = lerp(p1, p2, t);
+        const q2 = lerp(p2, p3, t);
+        const r0 = lerp(q0, q1, t);
+        const r1 = lerp(q1, q2, t);
+        const s0 = lerp(r0, r1, t);
+        return { p0, c1: q0, c2: r0, end: s0 };
+      };
+
+      const evalCubicPoint = (p0, p1, p2, p3, t) => {
+        const mt = 1 - t;
+        const mt2 = mt * mt;
+        const t2 = t * t;
+        return {
+          x: mt2 * mt * p0.x + 3 * mt2 * t * p1.x + 3 * mt * t2 * p2.x + t2 * t * p3.x,
+          y: mt2 * mt * p0.y + 3 * mt2 * t * p1.y + 3 * mt * t2 * p2.y + t2 * t * p3.y
+        };
+      };
+
+      const drawNeuronStar = (node, t, globalPulse) => {
+        const alpha = Math.max(0, Math.min(1, node.life * globalPulse));
+        if (alpha <= 0.01) return;
+
+        const tips = [];
+        const valleys = [];
+        for (let i = 0; i < 4; i++) {
+          const tip = getArmTipPoint(node, i, t);
+          tips.push(tip);
+        }
+        for (let i = 0; i < 4; i++) {
+          const a1 = node.arms[i].angle;
+          const a2 = node.arms[(i + 1) % 4].angle;
+          let diff = a2 - a1;
+          while (diff < 0) diff += Math.PI * 2;
+          while (diff > Math.PI * 2) diff -= Math.PI * 2;
+          const midAng = a1 + diff * 0.5;
+          const vDist = node.baseRadius * node.arms[i].valleyScale;
+          valleys.push({
+            x: node.x + Math.cos(midAng) * vDist,
+            y: node.y + Math.sin(midAng) * vDist
+          });
+        }
+
+        // Soft outer halo (cheap filled circle, no createRadialGradient per frame)
+        ctx.fillStyle = hslStr(node.hue, 72, 46, alpha * 0.13);
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.baseRadius * 3.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fine terminal dendritic tips extending from the 4 star points
+        ctx.strokeStyle = hslStr(node.hue, 70, 40, alpha * 0.58);
+        ctx.lineWidth = 0.85;
+        ctx.lineCap = "round";
+        for (let i = 0; i < 4; i++) {
+          const tip = tips[i];
+          ctx.beginPath();
+          ctx.moveTo(tip.starX, tip.starY);
+          ctx.lineTo(tip.x, tip.y);
+          ctx.stroke();
+        }
+
+        // Build 4-pointed irregular star path with concave quadratic edges
+        const traceStarPath = () => {
+          ctx.beginPath();
+          ctx.moveTo(tips[0].starX, tips[0].starY);
+          for (let i = 0; i < 4; i++) {
+            const nextTip = tips[(i + 1) % 4];
+            ctx.quadraticCurveTo(valleys[i].x, valleys[i].y, nextTip.starX, nextTip.starY);
+          }
+          ctx.closePath();
+        };
+
+        // Opaque background mask so synapses never show behind/through the neuron body
+        traceStarPath();
+        ctx.fillStyle = `rgba(246, 249, 248, ${(alpha * 0.96).toFixed(3)})`;
+        ctx.fill();
+
+        // Translucent colored cytoplasm + membrane stroke
+        traceStarPath();
+        ctx.fillStyle = hslStr(node.hue, 75, 52, alpha * 0.26);
+        ctx.fill();
+        ctx.strokeStyle = hslStr(node.hue, 76, 38, alpha * 0.82);
+        ctx.lineWidth = 1.05;
+        ctx.stroke();
+
+        // Shifted glowing nucleus
+        ctx.fillStyle = hslStr(node.hue, 88, 66, alpha * 0.9);
+        ctx.beginPath();
+        ctx.arc(node.x + node.nucleusDx, node.y + node.nucleusDy, node.baseRadius * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      if (isTouch && !prefersReduced) {
+        for (let i = 0; i < 5; i++) {
+          createNeuron(
+            width * (0.15 + Math.random() * 0.7),
+            height * (0.15 + Math.random() * 0.7),
+            (Math.random() - 0.5) * 14,
+            (Math.random() - 0.5) * 14,
+            true
+          );
         }
       }
 
       const startLoop = () => {
-        if (rafId !== null) return;
+        if (rafId !== null || prefersReduced) return;
         lastTs = performance.now();
         rafId = requestAnimationFrame(tick);
       };
 
       const tick = (now) => {
-        const dt = Math.min((now - lastTs) / 1000, 0.05);
         if (isTouch && now - lastTs < 33) {
           rafId = requestAnimationFrame(tick);
           return;
         }
+        const dt = Math.min((now - lastTs) / 1000, 0.05);
         lastTs = now;
+        elapsedTime += dt;
+
         ctx.clearRect(0, 0, width, height);
 
+        // Update neurons
         for (let i = nodes.length - 1; i >= 0; i--) {
           const n = nodes[i];
           n.x += n.vx * dt;
           n.y += n.vy * dt;
-          if (isTouch) {
-            if (n.x < 0 || n.x > width) n.vx *= -1;
-            if (n.y < 0 || n.y > height) n.vy *= -1;
+          if (n.isAmbient) {
+            if (n.x < 24 || n.x > width - 24) n.vx *= -1;
+            if (n.y < 24 || n.y > height - 24) n.vy *= -1;
           } else {
-            n.life -= n.decay * dt;
+            n.vx *= Math.pow(0.96, dt * 60);
+            n.vy *= Math.pow(0.96, dt * 60);
+            n.age += dt;
+            n.life = Math.max(0, 1 - n.age / n.maxLife);
             if (n.life <= 0) {
+              for (let sIdx = synapses.length - 1; sIdx >= 0; sIdx--) {
+                const s = synapses[sIdx];
+                if (s.a === n || s.b === n) {
+                  if (s.a !== n) {
+                    s.a.linkCount = Math.max(0, s.a.linkCount - 1);
+                    s.a.usedArms.delete(s.armA);
+                  }
+                  if (s.b !== n) {
+                    s.b.linkCount = Math.max(0, s.b.linkCount - 1);
+                    s.b.usedArms.delete(s.armB);
+                  }
+                  synapses.splice(sIdx, 1);
+                }
+              }
               nodes.splice(i, 1);
-              continue;
             }
           }
         }
 
-        // Curved synapses (max 2 links per node)
-        for (let i = 0; i < nodes.length; i++) {
-          const a = nodes[i];
-          let links = 0;
-          for (let j = i + 1; j < nodes.length && links < 2; j++) {
-            const b = nodes[j];
-            const dx = b.x - a.x;
-            const dy = b.y - a.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 155) {
-              links++;
-              const alpha = Math.min(a.life, b.life) * (1 - dist / 155) * 0.28;
-              const mx = (a.x + b.x) / 2 - dy * 0.12;
-              const my = (a.y + b.y) / 2 + dx * 0.12;
-              const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
-              grad.addColorStop(0, a.color);
-              grad.addColorStop(1, b.color);
-              ctx.save();
-              ctx.globalAlpha = alpha;
-              ctx.strokeStyle = grad;
-              ctx.lineWidth = 1.25;
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.quadraticCurveTo(mx, my, b.x, b.y);
-              ctx.stroke();
-              ctx.restore();
-            }
+        // Global smooth breathing pulsation during fade-out
+        const globalPulse = 0.8 + 0.2 * Math.sin(elapsedTime * 2.6);
+
+        // 1) Draw synapses first (strictly locked to arm tips, never behind stars)
+        for (let i = synapses.length - 1; i >= 0; i--) {
+          const syn = synapses[i];
+          const pairLife = Math.min(syn.a.life, syn.b.life);
+          if (pairLife <= 0.01) {
+            synapses.splice(i, 1);
+            continue;
           }
-        }
 
-        // Three-layer knot neurons (no radial gradient allocation)
-        for (const n of nodes) {
-          ctx.save();
-          ctx.globalAlpha = n.life * 0.14;
-          ctx.fillStyle = n.color;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r * 2.5, 0, Math.PI * 2);
-          ctx.fill();
+          const startPt = getArmTipPoint(syn.a, syn.armA, elapsedTime);
+          const endPt = getArmTipPoint(syn.b, syn.armB, elapsedTime);
+          const dx = endPt.x - startPt.x;
+          const dy = endPt.y - startPt.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const nx = -dy / dist;
+          const ny = dx / dist;
 
-          ctx.globalAlpha = n.life * 0.55;
-          ctx.strokeStyle = n.color;
-          ctx.lineWidth = 1.2;
+          const sway = Math.sin(elapsedTime * 1.6 + syn.wavePhase) * 0.25;
+          const c1 = {
+            x: startPt.x + dx * 0.33 + nx * dist * (syn.waveAmp1 + sway * 0.08),
+            y: startPt.y + dy * 0.33 + ny * dist * (syn.waveAmp1 + sway * 0.08)
+          };
+          const c2 = {
+            x: startPt.x + dx * 0.67 + nx * dist * (syn.waveAmp2 - sway * 0.08),
+            y: startPt.y + dy * 0.67 + ny * dist * (syn.waveAmp2 - sway * 0.08)
+          };
+
+          if (syn.growth < 1) {
+            syn.growth = Math.min(1, syn.growth + syn.growRate * dt);
+            if (syn.growth >= 1 && !syn.pulseFired) {
+              syn.pulseFired = true;
+              spawnPulse(endPt.x, endPt.y, syn.b.hue);
+            }
+          } else {
+            syn.sparkT = (syn.sparkT + syn.sparkSpeed * dt) % 1;
+          }
+
+          const seg = syn.growth < 1
+            ? splitCubicBezier(startPt, c1, c2, endPt, syn.growth)
+            : { p0: startPt, c1, c2, end: endPt };
+
+          const fadePulse = pairLife * (0.76 + 0.24 * Math.sin(elapsedTime * 3.0 + syn.wavePhase));
+          const grad = ctx.createLinearGradient(startPt.x, startPt.y, endPt.x, endPt.y);
+          grad.addColorStop(0, hslStr(syn.a.hue, 74, 40, fadePulse * 0.36));
+          grad.addColorStop(1, hslStr(syn.b.hue, 74, 40, fadePulse * 0.36));
+
+          // Soft glow halo along synapse (50% reduced transparency)
+          ctx.strokeStyle = hslStr((syn.a.hue + syn.b.hue) * 0.5, 80, 48, fadePulse * 0.11);
+          ctx.lineWidth = 3.2 * (0.85 + 0.15 * globalPulse);
+          ctx.lineCap = "round";
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.moveTo(seg.p0.x, seg.p0.y);
+          ctx.bezierCurveTo(seg.c1.x, seg.c1.y, seg.c2.x, seg.c2.y, seg.end.x, seg.end.y);
           ctx.stroke();
 
-          ctx.globalAlpha = n.life * 0.85;
-          ctx.fillStyle = "#ffffff";
+          // Crisp core fiber (alpha 0.36)
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.15 * (0.88 + 0.12 * globalPulse);
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r * 0.48, 0, Math.PI * 2);
+          ctx.moveTo(seg.p0.x, seg.p0.y);
+          ctx.bezierCurveTo(seg.c1.x, seg.c1.y, seg.c2.x, seg.c2.y, seg.end.x, seg.end.y);
+          ctx.stroke();
+
+          // Tip spark while growing OR calm travelling spark once connected
+          const sparkPos = syn.growth < 1
+            ? seg.end
+            : evalCubicPoint(startPt, c1, c2, endPt, syn.sparkT);
+          const sparkHue = syn.growth < 1
+            ? syn.a.hue + (syn.b.hue - syn.a.hue) * syn.growth
+            : syn.a.hue + (syn.b.hue - syn.a.hue) * syn.sparkT;
+
+          ctx.fillStyle = hslStr(sparkHue, 88, 52, fadePulse * 0.50);
+          ctx.beginPath();
+          ctx.arc(sparkPos.x, sparkPos.y, syn.growth < 1 ? 2.1 : 1.55, 0, Math.PI * 2);
           ctx.fill();
-          ctx.restore();
         }
 
-        // Click pulses
+        // 2) Draw 4-pointed star neurons on top so bodies cleanly mask synapse endpoints
+        for (const n of nodes) {
+          drawNeuronStar(n, elapsedTime, globalPulse);
+        }
+
+        // 3) Expanding arrival & click ripple pulses (radius 4 -> 72)
         for (let i = pulses.length - 1; i >= 0; i--) {
           const p = pulses[i];
-          p.r += 110 * dt;
-          p.alpha -= 1.3 * dt;
-          if (p.alpha <= 0) {
+          p.radius += 96 * dt;
+          if (p.radius >= p.maxRadius) {
             pulses.splice(i, 1);
             continue;
           }
-          ctx.save();
-          ctx.globalAlpha = p.alpha * 0.35;
-          ctx.strokeStyle = "#0d9488";
-          ctx.lineWidth = 1.5;
+          const progress = (p.radius - 4) / (p.maxRadius - 4);
+          const alpha = (1 - progress) * 0.34;
+          ctx.strokeStyle = hslStr(p.hue, 78, 44, alpha);
+          ctx.lineWidth = 1.4 * (1 - progress * 0.5);
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.restore();
         }
 
         if (!isTouch && nodes.length === 0 && pulses.length === 0) {
@@ -1900,21 +2234,30 @@
         rafId = requestAnimationFrame(tick);
       };
 
-      if (!isTouch) {
-        let lastMove = 0;
+      if (!isTouch && !prefersReduced) {
         window.addEventListener("mousemove", (e) => {
           const now = performance.now();
-          if (now - lastMove < 75) return;
-          lastMove = now;
-          spawnNode(e.clientX, e.clientY, (Math.random() - 0.5) * 18, (Math.random() - 0.5) * 18, 0.38);
+          const moved = Math.hypot(e.clientX - lastSpawnX, e.clientY - lastSpawnY);
+          if (now - lastSpawnTime < SPAWN_INTERVAL_MS || moved < SPAWN_MIN_DIST) return;
+          lastSpawnTime = now;
+          lastSpawnX = e.clientX;
+          lastSpawnY = e.clientY;
+          createNeuron(
+            e.clientX + (Math.random() - 0.5) * 10,
+            e.clientY + (Math.random() - 0.5) * 10,
+            (Math.random() - 0.5) * 16,
+            (Math.random() - 0.5) * 16,
+            false
+          );
           startLoop();
         }, { passive: true });
 
         window.addEventListener("click", (e) => {
-          pulses.push({ x: e.clientX, y: e.clientY, r: 6, alpha: 1 });
+          const hue = nextSpectrumHue();
+          spawnPulse(e.clientX, e.clientY, hue);
           startLoop();
         });
-      } else {
+      } else if (isTouch && !prefersReduced) {
         startLoop();
       }
 
@@ -1922,7 +2265,7 @@
         if (document.hidden && rafId !== null) {
           cancelAnimationFrame(rafId);
           rafId = null;
-        } else if (!document.hidden && (isTouch || nodes.length > 0 || pulses.length > 0)) {
+        } else if (!document.hidden && !prefersReduced && (isTouch || nodes.length > 0 || pulses.length > 0)) {
           startLoop();
         }
       });
