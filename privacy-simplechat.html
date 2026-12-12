@@ -1,50 +1,48 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Политика конфиденциальности (SimpleChat) — СибирУм</title>
-  <link rel="canonical" href="https://sibirum.ru/privacy-simplechat">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23197652%27/%3E%3Cpath d=%27M20 42L32 18L44 42H36.5L32 32.5L27.5 42H20Z%27 fill=%27%23ffffff%27/%3E%3Ccircle cx=%2732%27 cy=%2746%27 r=%274%27 fill=%27%235eead4%27/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/fonts/fonts.css">
+  <meta name="theme-color" content="#f4f7f6" />
+  <link rel="canonical" href="https://sibirum.ru/privacy-simplechat" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f4f7f6'/%3E%3Ctext x='9' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='32' fill='%2316a34a'%3E%D0%A1%3C/text%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='32' fill='%230891b2'%3E%D0%A3%3C/text%3E%3C/svg%3E" />
   <style>
-    :root { --bg: #f6f9f8; --card: #ffffff; --text: #111827; --muted: #4b5563; --border: #dfe7e4; --accent: #197652; --accent-soft: #edf6f2; }
+    :root { --bg: #f4f7f6; --card: #ffffff; --text: #0f172a; --body: #1e293b; --muted: #475569; --border: #e2e8f0; --accent: #0f766e; --logo-sibir: #16a34a; --logo-um: #0891b2; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
     .wrap { max-width: 840px; margin: 0 auto; padding: 32px 20px 56px; }
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
-    .brand { font-size: 26px; font-weight: 800; text-decoration: none; color: var(--text); letter-spacing: -0.02em; }
-    .brand span { color: var(--accent); }
+    .brand { font-size: 28px; font-weight: 800; text-decoration: none; letter-spacing: -0.025em; }
+    .logo-sibir { color: var(--logo-sibir); }
+    .logo-um { color: var(--logo-um); }
     .back { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
-    .back:hover { text-decoration: underline; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04); }
-    h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; letter-spacing: -0.015em; }
+    .back:hover, .back:focus-visible { text-decoration: underline; outline: none; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08); }
+    h1 { margin: 0 0 8px; font-size: 25px; line-height: 1.3; }
     .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-    h2 { margin: 26px 0 10px; font-size: 18px; color: #0f172a; }
-    p, li { color: #1f2937; font-size: 15px; }
+    h2 { margin: 26px 0 10px; font-size: 18px; color: var(--text); }
+    p, li { color: var(--body); font-size: 15px; }
     ul { padding-left: 20px; }
     li { margin-bottom: 6px; }
-    code { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: var(--accent-soft); color: #115e43; padding: 2px 6px; border-radius: 5px; }
-    .note { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 12px 16px; border-radius: 8px; margin: 16px 0; font-size: 14.5px; }
     a { color: var(--accent); }
-    .footer { margin-top: 28px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
+    .footer { margin-top: 28px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px 18px; }
     .footer a { text-decoration: none; font-weight: 500; }
-    .footer a:hover { text-decoration: underline; }
-    .legal-id { width: 100%; font-size: 12.5px; color: #64748b; }
+    .footer a:hover, .footer a:focus-visible { text-decoration: underline; outline: none; }
     @media (max-width: 600px) { .card { padding: 20px; } h1 { font-size: 21px; } }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="topbar">
-      <a class="brand" href="/">Сибир<span>Ум</span></a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="СибирУм — на главную"><span class="logo-sibir">Сибир</span><span class="logo-um">Ум</span></a>
       <a class="back" href="/">← На главную</a>
-    </div>
-
+    </header>
     <main class="card">
       <h1>Политика конфиденциальности приложения SimpleChat</h1>
       <div class="meta">
-        Дата вступления в силу: 10.12.2026 · Приложение: SimpleChat (<code>ru.sibirum.simplechat</code>)
+        Редакция от 11.12.2026 · Приложение: SimpleChat (<code>ru.sibirum.simplechat</code>)
       </div>
 
       <h2>1. Общие положения</h2>
@@ -58,8 +56,8 @@
       <p>2.3. Ключи шифрования, локальный кэш сообщений, имя профиля (никнейм) и токены доступа к облачному хранилищу хранятся исключительно на устройстве Пользователя с применением системного защищённого хранилища (Android Keystore) и не передаются Правообладателю. Системное облачное резервное копирование Android для Приложения отключено (<code>allowBackup="false"</code>).</p>
 
       <h2>3. Какие данные могут обрабатываться</h2>
-      <p>3.1. <strong>Обращения в службу поддержки.</strong> При направлении Пользователем обращения на <a href="mailto:m-it-simple@yandex.ru">m-it-simple@yandex.ru</a> или через российский мессенджер MAX Правообладатель получает контактные данные отправителя, текст обращения и технические параметры устройства (модель, версия ОС и Приложения, состояние сети), если Пользователь добровольно включил их в обращение. Содержимое переписки, ключи шифрования и OAuth-токены в диагностический отчёт не включаются.</p>
-      <p>3.2. <strong>Встроенные покупки (RuStore Pay).</strong> Оплата расширенной версии <strong>SimpleChat Pro</strong> обрабатывается платёжной инфраструктурой RuStore (ООО «ВК»). Правообладатель не получает и не хранит данные банковских карт Пользователя; Приложение получает от RuStore Pay SDK только статус покупки для активации функций Pro.</p>
+      <p>3.1. <strong>Обращения в службу поддержки.</strong> При направлении Пользователем письма на <a href="mailto:m-it-simple@yandex.ru">m-it-simple@yandex.ru</a> Правообладатель получает адрес электронной почты отправителя, текст обращения и технические параметры устройства (модель, версия ОС и Приложения, состояние сети), если Пользователь добровольно включил их в письмо. Содержимое переписки, ключи шифрования и OAuth-токены в диагностический отчёт не включаются.</p>
+      <p>3.2. <strong>Встроенные покупки (RuStore Pay).</strong> Оплата расширенной версии <strong>SimpleChat Pro</strong> обрабатывается платёжной инфраструктурой магазина приложений RuStore, оператором которой является <strong>ООО «Много приложений» (ОГРН 1237700094752, 125047, г. Москва, ул. 1-я Тверская-Ямская, д. 21)</strong> (поручение на обработку платёжных данных в рамках агентского договора RuStore). Авторизация в учётной записи RuStore обеспечивается сервисом VK ID (ООО «ВК»). Правообладатель не получает и не хранит данные банковских карт Пользователя; Приложение получает от RuStore Pay SDK только статус покупки для активации функций Pro.</p>
       <p>3.3. <strong>Аудио- и видеозвонки P2P (WebRTC).</strong> При совершении звонка Приложение обменивается зашифрованными служебными сигналами через выбранное Пользователем облачное хранилище и обращается к STUN-серверам (или выделенному TURN-серверу при использовании соответствующей функции) исключительно для определения сетевых адресов (IP/порт) и установления соединения. Медиапоток передаётся в зашифрованном виде (DTLS-SRTP) и не записывается Правообладателем.</p>
       <p>3.4. <strong>Отсутствие рекламы.</strong> Приложение <strong>не содержит рекламных SDK</strong> и не передаёт данные Пользователя рекламным сетям.</p>
 
@@ -68,14 +66,14 @@
       <ul>
         <li><strong>Камера (<code>CAMERA</code>)</strong> — для сканирования QR-кодов приглашений, съёмки фото для отправки в чат и передачи видео во время звонков.</li>
         <li><strong>Микрофон (<code>RECORD_AUDIO</code>) и настройки аудио (<code>MODIFY_AUDIO_SETTINGS</code>)</strong> — для записи голосовых сообщений, аудио- и видеозвонков, а также переключения динамика.</li>
-        <li><strong>Уведомления и фоновый приём звонков (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE_REMOTE_MESSAGING</code>, <code>USE_FULL_SCREEN_INTENT</code>, <code>VIBRATE</code>)</strong> — для показа оповещений о новых сообщениях и входящих звонках (при включённом пользователем дежурном режиме).</li>
+        <li><strong>Уведомления (<code>POST_NOTIFICATIONS</code>)</strong> — для показа оповещений о новых сообщениях и входящих звонках.</li>
         <li><strong>Доступ к сети (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</strong> — для обмена зашифрованными файлами с облачным хранилищем, входа через Яндекс ID (OAuth), проверки покупок RuStore и установки звонков.</li>
       </ul>
       <p>Приложение <strong>не запрашивает</strong> доступ к телефонной книге (контактам), SMS, журналу звонков и геолокации.</p>
 
       <h2>5. Сторонние облачные провайдеры и хранение данных</h2>
       <p>5.1. При подключении облачного хранилища (например, Яндекс.Диска через Яндекс ID / OAuth) взаимодействие с сервисом регулируется также условиями и политикой конфиденциальности выбранного облачного провайдера.</p>
-      <p>5.2. Персональные данные, полученные Правообладателем через обращения в поддержку, хранятся локализованно на территории Российской Федерации (в российских ЦОД ООО «Яндекс» и ООО «Коммуникационная платформа») и обрабатываются исключительно для ответа на обращение и урегулирования вопросов по оплате или возвратам в течение 1 года после закрытия обращения.</p>
+      <p>5.2. Персональные данные, полученные Правообладателем через обращения на почту поддержки, хранятся на территории Российской Федерации (ООО «Яндекс») и обрабатываются исключительно для ответа на обращение и урегулирования вопросов по оплате или возвратам в течение срока рассмотрения обращения и 1 года после его завершения.</p>
 
       <h2>6. Права Пользователя и удаление данных</h2>
       <p>6.1. Пользователь вправе в любой момент удалить все локальные данные, ключи и кэш переписки в настройках Приложения либо удалив Приложение с устройства, а также отозвать доступ Приложения к Яндекс.Диску в настройках своего аккаунта Яндекс ID.</p>
@@ -83,10 +81,10 @@
 
       <h2>7. Контакты Оператора</h2>
       <p>
-        ИП Смирнов Александр Сергеевич (студия «СибирУм»)<br>
-        ИНН: 550313837956 · ОГРНИП: 326554300118131<br>
-        Регион: Российская Федерация, Омская область<br>
-        Электронная почта: <a href="mailto:m-it-simple@yandex.ru">m-it-simple@yandex.ru</a><br>
+        ИП Смирнов Александр Сергеевич (студия «СибирУм»)<br />
+        ИНН: 550313837956 · ОГРНИП: 326554300118131<br />
+        Регион: Российская Федерация, Омская область<br />
+        Электронная почта: <a href="mailto:m-it-simple@yandex.ru">m-it-simple@yandex.ru</a><br />
         Сайт: <a href="https://sibirum.ru">https://sibirum.ru</a>
       </p>
     </main>
@@ -96,7 +94,6 @@
       <a href="/privacy-skymonitor">Политика SkyMonitor</a>
       <a href="/privacy-calc">Политика Калькулятора</a>
       <a href="/terms">Пользовательское соглашение</a>
-      <div class="legal-id">ИП Смирнов Александр Сергеевич · ИНН 550313837956 · ОГРНИП 326554300118131</div>
     </footer>
   </div>
 </body>

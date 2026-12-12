@@ -4,5 +4,7 @@ Disallow: /404.html
 Disallow: /v2.html
 Disallow: /preview.html
 Disallow: /index-backup.html
+Disallow: /simplechat-config.json
+Disallow: /app/
 
 Sitemap: https://sibirum.ru/sitemap.xml
