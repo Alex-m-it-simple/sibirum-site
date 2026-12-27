@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>СибирУм — собственные мобильные приложения и цифровые продукты</title>
-  <meta name="description" content="Разработка собственных мобильных приложений, автотелеметрии и локальных ИИ-продуктов: SkyMonitor для Mazda в RuStore, SimpleChat и прикладные утилиты." />
+  <title>СибирУм — SkyMonitor для Mazda (v1.1.0), мобильные приложения и ИИ-продукты</title>
+  <meta name="description" content="Собственные мобильные приложения от студии СибирУм: SkyMonitor v1.1.0 для Mazda в Android Auto (АКПП 7E1, 3D-шины TPMS, масло ДВС, AWD %, i-Stop, пропуски Ц1–Ц4 в RuStore), технические гайды Mazda Skyactiv, SimpleChat и локальные ИИ-продукты." />
   <meta name="theme-color" content="#f4f7f6" />
   <link rel="canonical" href="https://sibirum.ru/" />
 
@@ -15,8 +15,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="СибирУм" />
-  <meta property="og:title" content="СибирУм — собственные мобильные приложения и цифровые продукты" />
-  <meta property="og:description" content="Разработка собственных мобильных приложений, автотелеметрии и локальных ИИ-продуктов: SkyMonitor для Mazda в RuStore, SimpleChat и прикладные утилиты." />
+  <meta property="og:title" content="СибирУм — SkyMonitor для Mazda (v1.1.0), мобильные приложения и ИИ-продукты" />
+  <meta property="og:description" content="SkyMonitor v1.1.0 для Mazda в Android Auto (АКПП 7E1, 3D-шины TPMS, i-Stop, AWD %, пропуски Ц1–Ц4), гайды Mazda Skyactiv, SimpleChat и локальные ИИ-продукты от студии СибирУм." />
   <meta property="og:url" content="https://sibirum.ru/" />
   <meta property="og:image" content="https://sibirum.ru/og-preview.png" />
   <meta property="og:image:width" content="1200" />
@@ -25,8 +25,8 @@
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="СибирУм — собственные мобильные приложения и цифровые продукты" />
-  <meta name="twitter:description" content="Разработка собственных мобильных приложений, автотелеметрии и локальных ИИ-продуктов: SkyMonitor для Mazda в RuStore, SimpleChat и прикладные утилиты." />
+  <meta name="twitter:title" content="СибирУм — SkyMonitor для Mazda (v1.1.0), мобильные приложения и ИИ-продукты" />
+  <meta name="twitter:description" content="SkyMonitor v1.1.0 для Mazda в Android Auto (АКПП 7E1, 3D-шины TPMS, i-Stop, AWD %, пропуски Ц1–Ц4), гайды Mazda Skyactiv, SimpleChat и локальные ИИ-продукты." />
   <meta name="twitter:image" content="https://sibirum.ru/og-preview.png" />
 
   <!-- Предзагрузка локальных кириллических шрифтов первого экрана -->
@@ -64,17 +64,40 @@
       {
         "@type": "SoftwareApplication",
         "name": "SkyMonitor — для Mazda",
+        "softwareVersion": "1.1.0",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Android 8.0+",
-        "description": "Приборная панель и диагностика Mazda Skyactiv в Android Auto (ELM327 / Vgate): бесплатные шины TPMS, ОЖ, топливо в литрах и скорость; в Pro — АКПП 7E1, i-Stop/АКБ, «До полного», профили ID шин и 2-сек подкачка, ТНВД/DPF, Check Engine и запись поездок в CSV для аналитики.",
+        "operatingSystem": "Android 8.0+, Android Auto",
+        "description": "Приборная панель и диагностика Mazda Skyactiv в Android Auto и в режиме «Приборка» (ELM327 v1.5 / Vgate BLE / vLinker / Wi-Fi): стеклянные темы «Кодо» и «Светлый Кодо», АКПП 7E1, масло ДВС (EOT), муфта i-Activ AWD %, 3D-шины TPMS, пропуски зажигания Ц1–Ц4 (Mode 06), диагностика i-Stop, экспресс-проверка авто перед покупкой, ОДО, Check Engine и офлайн-анализатор CSV. Базовая версия бесплатна навсегда, Pro — 449 ₽ разово в RuStore.",
         "publisher": {
           "@id": "https://sibirum.ru/#organization"
         },
-        "url": "https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "RUB"
+        "url": "https://sibirum.ru/skymonitor/",
+        "downloadUrl": "https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Бесплатная база (Free)",
+            "price": "0",
+            "priceCurrency": "RUB",
+            "url": "https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor"
+          },
+          {
+            "@type": "Offer",
+            "name": "Полная версия Pro (навсегда)",
+            "price": "449",
+            "priceCurrency": "RUB",
+            "url": "https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor"
+          }
+        ]
+      },
+      {
+        "@type": "Blog",
+        "name": "Технические гайды Mazda Skyactiv — СибирУм",
+        "url": "https://sibirum.ru/blog/",
+        "inLanguage": "ru-RU",
+        "description": "Практические руководства для владельцев Mazda CX-5, Mazda 6, Mazda 3, CX-30 и CX-9: температура АКПП 7E1 в Android Auto, причины блокировки i-Stop зимой, выбор ELM327 v1.5 / BLE и датчики TPMS.",
+        "publisher": {
+          "@id": "https://sibirum.ru/#organization"
         }
       },
       {
@@ -1788,10 +1811,11 @@
         <span class="logo-sibir">Сибир</span><span class="logo-um">Ум</span>
       </a>
       <nav class="nav-links" aria-label="Навигация по разделам">
+        <a href="/skymonitor/" class="nav-link">SkyMonitor v1.1</a>
+        <a href="/blog/" class="nav-link">Гайды Mazda</a>
         <a href="#rustore-apps" class="nav-link">Приложения RuStore</a>
         <a href="#ai-section" class="nav-link">AI-продукт</a>
-        <a href="#directions" class="nav-link">Продукты</a>
-        <a href="#contacts" class="nav-link">Контакты и документы</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
       </nav>
       <button
         type="button"
@@ -1824,6 +1848,14 @@
         <button type="button" class="drawer-close" id="mobile-menu-close" aria-label="Закрыть меню">✕</button>
       </div>
       <nav class="mobile-nav-list" aria-label="Мобильная навигация">
+        <a href="/skymonitor/" class="mobile-nav-link has-arrow">
+          <span>SkyMonitor v1.1 — для Mazda</span>
+          <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a href="/blog/" class="mobile-nav-link has-arrow">
+          <span>Технические гайды Mazda</span>
+          <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
         <a href="#rustore-apps" class="mobile-nav-link has-arrow">
           <span>Приложения RuStore</span>
           <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
@@ -1858,16 +1890,21 @@
       </div>
       <h1>Цифровые продукты для людей и бизнеса — просто, технологично, надёжно</h1>
       <p>
-        Разрабатываем собственные тиражируемые приложения и сервисы: автотелеметрию SkyMonitor для Mazda в RuStore, приватный мессенджер SimpleChat и прикладные инструменты с локальным ИИ.
+        Разрабатываем собственные тиражируемые приложения и сервисы: автотелеметрию <strong>SkyMonitor v1.1.0 для Mazda</strong> в RuStore (Android Auto, АКПП 7E1, 3D-шины TPMS, AWD %, i-Stop и Mode 06), приватный мессенджер SimpleChat и прикладные инструменты с локальным ИИ.
       </p>
       <div class="hero-actions">
-        <a href="#rustore-apps" class="cta-primary has-arrow">
-          <span>Приложения в RuStore</span>
+        <a href="/skymonitor/" class="cta-primary has-arrow">
+          <span>SkyMonitor v1.1 — для Mazda</span>
+          <span class="cta-chip">v1.1.0</span>
           <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
         </a>
-        <a href="#contacts" class="cta-secondary">Поддержка и контакты</a>
+        <a href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener noreferrer" class="cta-secondary has-arrow">
+          <span>Скачать в RuStore</span>
+          <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a href="/blog/" class="cta-secondary">Гайды Mazda</a>
       </div>
-      <div class="hero-note">Собственная разработка · публикация в RuStore · фокус на приватность и 152-ФЗ</div>
+      <div class="hero-note">Вышло крупное обновление SkyMonitor v1.1.0 · публикация в RuStore · фокус на приватность и 152-ФЗ</div>
     </section>
 
     <main class="bento-grid" id="directions">
@@ -1925,77 +1962,85 @@
             <div class="tab-panel active" id="tab-skymonitor" role="tabpanel" aria-labelledby="tab-btn-skymonitor">
               <div class="tab-content">
                 <div>
-                  <div class="tab-panel-title">SkyMonitor — для Mazda</div>
+                  <div class="tab-panel-title">SkyMonitor — для Mazda <span style="font-family:var(--font-mono);font-size:12px;color:var(--brand-turquoise);font-weight:600;">v1.1.0</span></div>
                   <p class="tab-panel-desc">
-                    Приборка Mazda Skyactiv на штатном экране Android Auto без прошивки ГУ и рекламы. Бесплатно: шины TPMS со сменой осей, температура ОЖ, топливо в литрах, скорость и тест адаптера. В разовой версии Pro: АКПП 7E1 и передача, разбор i-Stop и АКБ (SOC), подсказка «До полного», профили ID шин с 2-сек подкачкой, ТНВД/DPF, сброс Check Engine и запись поездок в CSV для аналитики.
+                    Приборка Mazda Skyactiv в Android Auto и полноэкранном режиме «Приборка» (WIZCAR / смартфон) без прошивки ГУ и рекламы. Бесплатно навсегда: 4 экрана, шины TPMS со сменой осей, ОЖ, топливо, скорость и тест ELM327/BLE. В Pro (<strong>449 ₽ навсегда</strong>): стеклянные темы «Кодо» и «Светлый Кодо», АКПП 7E1 и Lock-Up, масло ДВС, муфта AWD %, пропуски Ц1–Ц4 (Mode 06), диагностика i-Stop, экспресс-проверка авто, ОДО, конструктор «Мой экран» и анализатор CSV.
                   </p>
                 </div>
                 <div class="tab-footer">
-                  <span class="badge">Доступно в RuStore</span>
-                  <a href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener noreferrer" class="mini-cta has-arrow">
+                  <span class="badge">v1.1.0 · В RuStore</span>
+                  <a href="/skymonitor/" class="mini-cta has-arrow">
+                    <span>Подробнее и FAQ</span>
+                    <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </a>
+                  <a href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener noreferrer" class="mini-cta has-arrow" style="background: var(--brand-green);">
                     <span>Скачать в RuStore</span>
                     <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
                   </a>
+                  <a href="/blog/" class="privacy-mini-link has-arrow">
+                    <span>Гайды Mazda</span>
+                    <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </a>
                   <a href="/privacy-skymonitor" class="privacy-mini-link has-arrow">
-                    <span>Политика конфиденциальности</span>
+                    <span>Политика</span>
                     <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
                   </a>
                 </div>
               </div>
 
-              <!-- Живое превью экрана Mazda Android Auto -->
-              <section class="phone-preview phone-preview-dark" aria-label="Интерактивное превью экранов SkyMonitor">
+              <!-- Живое превью экрана Mazda Android Auto v1.1.0 -->
+              <section class="phone-preview phone-preview-dark" aria-label="Интерактивное превью экранов SkyMonitor v1.1.0">
                 <div class="phone-bar">
-                  <span>ANDROID AUTO · ELM327</span>
-                  <span class="phone-pill">MEDIA3 · 76 DTC</span>
+                  <span>ANDROID AUTO · v1.1.0</span>
+                  <span class="phone-pill">KODO · BLE / BT</span>
                 </div>
                 <div class="sky-screen-tabs" role="group" aria-label="Экраны приборной панели">
                   <button type="button" class="sky-tab active" data-sky="summary">Сводка</button>
-                  <button type="button" class="sky-tab" data-sky="tpms">Шины TPMS</button>
-                  <button type="button" class="sky-tab" data-sky="dtc">Ошибки DTC</button>
+                  <button type="button" class="sky-tab" data-sky="tpms">3D TPMS</button>
+                  <button type="button" class="sky-tab" data-sky="dtc">Mode 06</button>
                 </div>
                 <div id="sky-view-summary" class="sky-grid">
                   <div class="sky-cell">
-                    <span>АКПП Skyactiv</span>
-                    <strong class="sky-ok">84 °C · Норма</strong>
+                    <span>АКПП 7E1 · Lock-Up</span>
+                    <strong class="sky-ok">76 °C · D4</strong>
                   </div>
                   <div class="sky-cell">
-                    <span>Двигатель (ОЖ)</span>
-                    <strong class="sky-cyan">88 °C</strong>
+                    <span>ОЖ / Масло ДВС</span>
+                    <strong class="sky-cyan">88 °C · 84 °C</strong>
                   </div>
                   <div class="sky-cell">
                     <span>АКБ / i-Stop</span>
                     <strong class="sky-ok">14.2 В · 82%</strong>
                   </div>
                   <div class="sky-cell">
-                    <span>Топливо · до полн. 19л</span>
-                    <strong>39 л · 68%</strong>
+                    <span>Муфта i-Activ AWD</span>
+                    <strong class="sky-cyan">38% · тяга</strong>
                   </div>
                 </div>
                 <div id="sky-view-tpms" class="sky-grid" hidden>
                   <div class="sky-cell">
                     <span>Переднее левое</span>
-                    <strong class="sky-ok">2.30 бар · 24°</strong>
+                    <strong class="sky-ok">2.50 бар · −2°</strong>
                   </div>
                   <div class="sky-cell">
                     <span>Переднее правое</span>
-                    <strong class="sky-ok">2.30 бар · 25°</strong>
+                    <strong class="sky-ok">2.50 бар · −3°</strong>
                   </div>
                   <div class="sky-cell">
                     <span>Заднее левое</span>
-                    <strong class="sky-cyan">2.25 бар · 23°</strong>
+                    <strong class="sky-cyan">2.45 бар · −2°</strong>
                   </div>
                   <div class="sky-cell">
                     <span>Заднее правое</span>
-                    <strong class="sky-warn">2.05 бар · 24°</strong>
+                    <strong class="sky-warn">2.10 бар · −3°</strong>
                   </div>
                 </div>
                 <div id="sky-view-dtc" class="sky-dtc-box" hidden>
                   <div class="sky-dtc-code">
-                    <span>P0420 · ЭБУ 7E0</span>
-                    <span>База: 76 кодов</span>
+                    <span>Ц1–Ц4: 0·0·0·0</span>
+                    <span>Mode 06 + DTC</span>
                   </div>
-                  <div>Низкая эффективность катализатора (Банк 1). Офлайн-расшифровка на русском и сброс Check Engine в Pro.</div>
+                  <div>Счётчик пропусков по 4 цилиндрам, экспресс-проверка авто (ОДО и сброс ошибок) и расшифровка Check Engine на русском.</div>
                 </div>
               </section>
             </div>
@@ -2239,6 +2284,14 @@
         </button>
       </div>
       <div class="links">
+        <a href="/skymonitor/" class="has-arrow">
+          <span>SkyMonitor v1.1 — для Mazda</span>
+          <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a href="/blog/" class="has-arrow">
+          <span>Технические гайды Mazda</span>
+          <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
         <a href="/privacy-skymonitor" class="has-arrow">
           <span>Политика (SkyMonitor)</span>
           <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
@@ -2780,8 +2833,8 @@
           lead: 'Собственная продуктовая разработка нативных приложений с акцентом на автономность, защиту данных и автоматизированную проверку сборок.',
           items: [
             {
-              head: 'SkyMonitor — для Mazda (ru.sibirum.skymonitor)',
-              text: 'Приборная панель Mazda Skyactiv в Android Auto (Jetpack Media3 + ELM327/BLE) без прошивки ГУ и рекламы: бесплатный базовый TPMS, ОЖ, топливо в литрах и скорость; в разовой версии Pro — АКПП 7E1, диагностика i-Stop/АКБ, «До полного», профили ID шин и 2-сек подкачка, ТНВД/DPF, офлайн-база 76 кодов Check Engine, запись поездок в CSV и развитие облачной аналитики.'
+              head: 'SkyMonitor v1.1.0 — для Mazda (sibirum.ru/skymonitor)',
+              text: 'Приборная панель Mazda Skyactiv в Android Auto (Jetpack Media3) и полноэкранном режиме «Приборка» (WIZCAR / смартфон) через ELM327 v1.5 / BLE / Wi-Fi: 4 бесплатных экрана, базовый TPMS и 3-сек тест адаптера; в разовой версии Pro (449 ₽ навсегда) — стеклянные темы «Кодо» и «Светлый Кодо», АКПП 7E1 и Lock-Up, масло ДВС, муфта AWD %, пропуски Ц1–Ц4 (Mode 06), i-Stop/АКБ, экспресс-проверка авто, ОДО, Check Engine и офлайн-анализатор CSV.'
             },
             {
               head: 'SimpleChat (ru.sibirum.simplechat)',
