@@ -1,0 +1,35 @@
+# СибирУм (sibirum.ru) — мобильные приложения и телеметрия для автомобилей
+
+> Официальный сайт студии «СибирУм» (ИП Смирнов Александр Сергеевич, Омская область, РФ). Главный опубликованный продукт — Android-приложение «SkyMonitor — для Mazda» в каталоге RuStore.
+
+## Основной продукт: SkyMonitor — для Mazda (v1.1.0)
+- Страница продукта: https://sibirum.ru/skymonitor/
+- Скачать в RuStore: https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor
+- Package ID: `ru.sibirum.skymonitor`
+- Платформа: Android 8.0+, Android Auto (через Jetpack Media3, без прошивки ГУ и без root), а также полноэкранный режим «Приборка» для смартфонов, WIZCAR, Carlinkit и Android-магнитол.
+- Поддерживаемые автомобили: Mazda CX-5 (KE/KF), Mazda 6 (GJ/GL), Mazda 3 (BM/BN/BP), CX-30, CX-9, CX-3 (Skyactiv-G и Skyactiv-D).
+- Поддерживаемые OBD-II адаптеры: Classic Bluetooth ELM327 v1.5 (чип PIC18F25K80), BLE 4.0/5.0 (Vgate iCar Pro BLE, vLinker MC+/FD+, OBDLink), Wi-Fi ELM327 v1.5.
+- Ключевые возможности v1.1.0:
+  - Температура масла АКПП Skyactiv-Drive (блок 7E1), текущая передача (P/R/N/D1–D6) и блокировка гидротрансформатора (Lock-Up).
+  - Температура ОЖ и масла двигателя (EOT), нагрузка муфты i-Activ AWD (%), реальный пробег ОДО.
+  - 3D-шины TPMS (давление и температура 4 колёс 433 МГц, смена осей, профили ID лето/зима, 2-сек подкачка).
+  - Схема пропусков зажигания по цилиндрам Ц1–Ц4 (Mode 06).
+  - Диагностика блокировки i-Stop (заряд АКБ SOC %, просадка min В при пуске, ток/t° АКБ, ОЖ, АКПП).
+  - ТНВД, топливные коррекции STFT/LTFT, откаты УОЗ, катализатор и сажевый фильтр DPF.
+  - Экспресс-проверка авто перед покупкой (мониторы готовности ЭБУ, пробег с последнего сброса ошибок).
+  - Новые стеклянные темы «Кодо» и «Светлый Кодо» (6 тем всего), конструктор «Мой экран», голосовой помощник, запись и офлайн-анализ поездок в CSV.
+- Модель распространения и цена:
+  - Бесплатно навсегда (Free): 4 базовых экрана, базовый TPMS, скорость, 3-сек тест адаптера, поиск Check Engine, Демо-режим.
+  - Полная версия Pro (`skymonitor_pro_lifetime`): 449 ₽ разово навсегда в RuStore, без подписок и рекламы.
+- Приватность: все данные авто обрабатываются локально; VIN-номер и GPS-координаты не собираются.
+
+## Технические гайды Mazda Skyactiv (блог sibirum.ru)
+- [Все гайды Mazda](https://sibirum.ru/blog/): база знаний по диагностике и Android Auto.
+- [Температура АКПП Mazda в Android Auto без прошивки ГУ](https://sibirum.ru/blog/temperatura-akpp-mazda-android-auto/): прогрев ATF зимой, CAN-блок 7E1 и сравнение способов вывода.
+- [Почему не работает i-Stop на Mazda зимой](https://sibirum.ru/blog/pochemu-ne-rabotaet-istop-mazda-zimoj/): 4 датчика ЭБУ, порог SOC 75% и диагностика просадки АКБ EFB.
+- [Выбор ELM327 для Mazda Skyactiv, TPMS 433 МГц и Mode 06](https://sibirum.ru/blog/vybor-elm327-i-tpms-mazda-skyactiv/): сравнение PIC18F25K80, Vgate BLE, vLinker и клонов v2.1.
+
+## Юридические страницы и контакты
+- [Политика конфиденциальности SkyMonitor](https://sibirum.ru/privacy-skymonitor)
+- [Пользовательское соглашение](https://sibirum.ru/terms)
+- Поддержка: m-it-simple@yandex.ru

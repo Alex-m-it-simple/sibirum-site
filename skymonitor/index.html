@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyMonitor — для Mazda v1.1.0: приборы и диагностика в Android Auto (АКПП, TPMS, i-Stop, AWD)</title>
+  <meta name="description" content="SkyMonitor v1.1.0 — приборная панель и диагностика Mazda Skyactiv (CX-5, Mazda 6, Mazda 3, CX-30, CX-9) в Android Auto и на смартфоне. Температура АКПП 7E1, 3D-шины TPMS, масло ДВС, AWD %, пропуски Ц1–Ц4, i-Stop. Бесплатный старт, Pro 449 ₽ навсегда в RuStore." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://sibirum.ru/skymonitor/" />
+
+  <!-- Open Graph / VK / Telegram / DRIVE2 -->
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="СибирУм — SkyMonitor" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SkyMonitor — для Mazda v1.1.0: приборы и диагностика в Android Auto (АКПП, TPMS, i-Stop, AWD)" />
+  <meta property="og:description" content="SkyMonitor v1.1.0 — приборная панель и диагностика Mazda Skyactiv (CX-5, Mazda 6, Mazda 3, CX-30, CX-9) в Android Auto и на смартфоне. Температура АКПП 7E1, 3D-шины TPMS, масло ДВС, AWD %, пропуски Ц1–Ц4, i-Stop. Бесплатный старт, Pro 449 ₽ навсегда в RuStore." />
+  <meta property="og:url" content="https://sibirum.ru/skymonitor/" />
+  <meta property="og:image" content="https://sibirum.ru/assets/img/og-skymonitor-ny.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SkyMonitor — для Mazda v1.1.0: приборы и диагностика в Android Auto (АКПП, TPMS, i-Stop, AWD)" />
+  <meta name="twitter:description" content="SkyMonitor v1.1.0 — приборная панель и диагностика Mazda Skyactiv (CX-5, Mazda 6, Mazda 3, CX-30, CX-9) в Android Auto и на смартфоне. Температура АКПП 7E1, 3D-шины TPMS, масло ДВС, AWD %, пропуски Ц1–Ц4, i-Stop. Бесплатный старт, Pro 449 ₽ навсегда в RuStore." />
+  <meta name="twitter:image" content="https://sibirum.ru/assets/img/og-skymonitor-ny.jpg" />
+
+  <link rel="stylesheet" href="/assets/css/skymonitor.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "SkyMonitor — для Mazda",
+      "alternateName": [
+        "SkyMonitor",
+        "СкайМонитор для Mazda",
+        "SkyMonitor OBD Mazda"
+      ],
+      "softwareVersion": "1.1.0",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android 8.0+, Android Auto",
+      "inLanguage": "ru",
+      "url": "https://sibirum.ru/skymonitor/",
+      "downloadUrl": "https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor",
+      "installUrl": "https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor",
+      "image": "https://sibirum.ru/assets/img/og-skymonitor-ny.jpg",
+      "description": "Приборная панель и диагностика автомобилей Mazda Skyactiv (CX-5, Mazda 6, Mazda 3, CX-30, CX-9, CX-3) в Android Auto и на смартфоне через OBD-II (ELM327 v1.5, Vgate BLE, vLinker, Wi-Fi). Температура АКПП 7E1, масло ДВС, 3D-шины TPMS, муфта AWD %, пропуски Ц1–Ц4 Mode 06, диагностика i-Stop, Check Engine и логи CSV.",
+      "featureList": [
+        "Температура АКПП Skyactiv-Drive (блок 7E1), передача D1–D6 и блокировка гидротрансформатора Lock-Up",
+        "Температура ОЖ и масла двигателя (EOT), нагрузка муфты i-Activ AWD (%)",
+        "3D-шины TPMS: давление и температура 4 колёс, смена осей, профили ID лето/зима",
+        "Схема пропусков зажигания по цилиндрам Ц1–Ц4 (Mode 06)",
+        "Диагностика блокировки i-Stop и здоровья АКБ (SOC %, просадка min В, ток и t°)",
+        "Новые стеклянные темы «Кодо» и «Светлый Кодо» + конструктор «Мой экран»",
+        "Экспресс-проверка авто перед покупкой и реальный пробег ОДО",
+        "Чтение и сброс ошибок Check Engine (DTC) на русском языке",
+        "Полноэкранная «Приборка» для смартфона, WIZCAR, Carlinkit и Android-магнитол",
+        "Запись поездок в Excel (CSV) и встроенный офлайн-анализатор"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Базовая версия (Free)",
+          "price": "0",
+          "priceCurrency": "RUB",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor"
+        },
+        {
+          "@type": "Offer",
+          "name": "Полная версия Pro (навсегда, без подписок)",
+          "price": "449",
+          "priceCurrency": "RUB",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor"
+        }
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Смирнов Александр Сергеевич (СибирУм)",
+        "url": "https://sibirum.ru"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "СибирУм",
+        "url": "https://sibirum.ru"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "СибирУм",
+          "item": "https://sibirum.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SkyMonitor — для Mazda",
+          "item": "https://sibirum.ru/skymonitor/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Нужна ли прошивка штатной магнитолы Mazda Connect или root-права на смартфоне?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. SkyMonitor работает через стандартный Android Auto (архитектура Jetpack Media3) и обычный OBD-II адаптер. Прошивка магнитолы, разблокировка ГУ и root-права на телефоне не требуются."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как вывести SkyMonitor на экран автомобиля в Android Auto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Установите приложение из RuStore, подключите OBD-II адаптер, затем один раз откройте на смартфоне: Настройки → Android Auto → нажмите 10 раз на пункт «Версия» → откройте меню «Для разработчиков» и включите «Неизвестные источники», после чего отметьте «SkyMonitor — для Mazda» в «Настройке панели запуска». Внутри приложения есть кнопка быстрого перехода к этому меню."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какой OBD-II адаптер нужен для чтения АКПП (7E1) и шин TPMS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Подходит любой честный ELM327 v1.5 на чипе PIC18F25K80 (Classic Bluetooth), BLE-адаптеры Vgate iCar Pro BLE 4.0/5.0, vLinker MC+/FD+, OBDLink или Wi-Fi ELM327 v1.5. Урезанные китайские клоны с прошивкой v2.1 часто не поддерживают команду ATSH 7E1 — проверить свой адаптер можно за 3 секунды бесплатно прямо в SkyMonitor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему после запуска двигателя на экране шин TPMS стоят прочерки «--»?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Прямые датчики давления 433 МГц в колёсах Mazda переходят в спящий режим на стоянке ради экономии батареек. Чтобы они проснулись и передали давление и температуру, нужно проехать 1–2 минуты со скоростью выше 25–30 км/ч. Если в вашей комплектации установлен косвенный TPMS (через датчики ABS без датчиков в колёсах), данные давления шин ЭБУ не передаёт."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Работает ли SkyMonitor без Android Auto — на смартфоне, WIZCAR, Carlinkit или Android-магнитоле?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. В приложении встроен полноэкранный режим «Приборка» с поддержкой альбомной и портретной ориентации и ручного поворота экрана. Он идеально подходит для Android-магнитол (Teyes, FYT), приставок WIZCAR / Carlinkit и обычного смартфона на держателе."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько стоит полная версия Pro и есть ли подписка?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Базовая версия с 4 экранами, базовым TPMS, тестером адаптера и Демо-режимом бесплатна навсегда. Полная версия Pro в релизе v1.1.0 стоит 449 ₽ разово навсегда — без ежемесячных подписок и рекламы. Пользователи, купившие Pro ранее, получают v1.1.0 и все последующие обновления бесплатно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как оплатить и восстановить покупку Pro в RuStore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Оплата проходит через официальный платёжный модуль RuStore Pay (СБП, SberPay, карты российских банков), в том числе без входа в VK ID. Если вы переустановили приложение или сменили телефон, нажмите кнопку «Восстановить покупки» на экране Pro. При оплате без VK ID рекомендуем указать email для чека."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как настроить смартфон Samsung (One UI), чтобы Bluetooth и Android Auto не засыпали?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На смартфонах Samsung зайдите в Настройки → Приложения → SkyMonitor → Батарея и выберите режим «Не ограничено». Это предотвращает принудительную заморозку фонового опроса OBD-II системой One UI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Есть ли версия SkyMonitor для iPhone (iOS / Apple CarPlay)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На текущий момент SkyMonitor доступен только на Android (RuStore). Apple ограничивает вывод пользовательской графики OBD-телеметрии в CarPlay и работу с Classic Bluetooth ELM327, поэтому выпуск iOS-версии отложен до набора достаточного числа запросов от владельцев Mazda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Собирает ли приложение VIN-номер или геолокацию GPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Телеметрия, коды ошибок Check Engine, профили датчиков TPMS и CSV-логи поездок обрабатываются и хранятся исключительно локально на смартфоне. VIN-номер и GPS-координаты не собираются и никуда не передаются."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="ny-mode">
+  <canvas id="ny-snow" aria-hidden="true"></canvas>
+
+  <div class="ny-ribbon">
+    ❄️ <strong>С наступающим Новым годом и Рождеством!</strong> Вышло крупное обновление <strong>SkyMonitor v1.1.0</strong> — стеклянные темы «Кодо», масло ДВС, муфта AWD %, пропуски Ц1–Ц4 и экспресс-проверка авто.
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span><span class="brand-sibir">Сибир</span><span class="brand-um">Ум</span></span>
+        <span class="brand-tag">SkyMonitor v1.1.0</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/skymonitor/" class="active">SkyMonitor</a>
+        <a href="/blog/">Гайды Mazda</a>
+        <a href="/skymonitor/#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Скачать в RuStore</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">СибирУм</a> <span>/</span> <span>SkyMonitor — для Mazda</span>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-media">
+        <img src="/assets/img/skymonitor-hero-ny.jpg"
+             data-regular-src="/assets/img/skymonitor-hero.jpg"
+             alt="SkyMonitor — для Mazda v1.1.0: приборы и диагностика в Android Auto"
+             width="1280" height="720" fetchpriority="high" />
+      </div>
+      <div class="hero-body">
+        <div class="pill-row">
+          <span class="pill pill-gold">Обновление v1.1.0</span>
+          <span class="pill">Android Auto + 2 экрана</span>
+          <span class="pill">ELM327 / BLE / Wi-Fi</span>
+          <span class="pill pill-green">Без прошивки ГУ и без рекламы</span>
+        </div>
+        <h1>SkyMonitor — для Mazda: скрытые датчики Skyactiv на штатном экране Android Auto</h1>
+        <p class="lead">
+          Температура АКПП (7E1) и передача D1–D6, масло двигателя, 3D-шины TPMS, нагрузка муфты i-Activ AWD %, схема пропусков зажигания Ц1–Ц4, точная причина блокировки i-Stop и расшифровка Check Engine — прямо в Android Auto или в режиме полноэкранной «Приборки» без ручной настройки PID.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener" data-cta="rustore-download">Скачать в RuStore — Бесплатный старт</a>
+          <a class="btn btn-secondary" href="#setup">Инструкция за 3 минуты</a>
+          <a class="btn btn-secondary" href="#pricing">Бесплатно vs Pro (449 ₽)</a>
+        </div>
+        <div class="cta-note">
+          Подходит для Mazda CX-5 (KE/KF), Mazda 6 (GJ/GL), Mazda 3 (BM/BN/BP), CX-30, CX-9 и CX-3 · Внутри есть Демо-режим всех экранов и тест адаптера за 3 секунды.
+        </div>
+      </div>
+    </section>
+
+    <section class="geo-box" aria-label="Краткая справка">
+      <div class="geo-box-title">Коротко о приложении</div>
+      <p>
+        <strong>SkyMonitor — для Mazda (версия 1.1.0)</strong> — специализированное Android-приложение от студии «СибирУм» для мониторинга и диагностики автомобилей Mazda семейства Skyactiv через OBD-II адаптер (Classic Bluetooth ELM327 v1.5, Vgate iCar Pro BLE, vLinker, Wi-Fi). Выводит приборы в штатный Android Auto (рядом с навигатором или на весь экран) и на смартфон / Android-магнитолу без прошивки ГУ и рута. Базовые экраны и TPMS бесплатны навсегда; полная версия Pro стоит <strong>449 ₽ разово навсегда</strong> в RuStore без подписок и рекламы.
+      </p>
+    </section>
+
+    <section id="whats-new">
+      <h2>Что появилось в крупном обновлении SkyMonitor v1.1.0</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Новые стеклянные темы «Кодо»</h3>
+          <p>Переработанная графика приборных панелей в тёмном стиле <strong>«Кодо»</strong> и дневном <strong>«Светлый Кодо»</strong>, а также поддержка тёмной и авто-темы самого интерфейса приложения.</p>
+        </article>
+        <article class="card">
+          <h3>Масло ДВС, муфта AWD % и Lock-Up</h3>
+          <p>Полноценный контроль трансмиссии и двигателя: температура масла ДВС (EOT), процент блокировки муфты полного привода <strong>i-Activ AWD</strong>, блокировка гидротрансформатора АКПП и реальный пробег ОДО.</p>
+        </article>
+        <article class="card">
+          <h3>3D-шины TPMS + кардан AWD</h3>
+          <p>Обновлённый объёмный силуэт автомобиля с давлением и температурой каждого колеса, визуализацией полного привода, сменой осей и автопривязкой ID комплектов «лето / зима».</p>
+        </article>
+        <article class="card">
+          <h3>Пропуски Ц1–Ц4 (Mode 06)</h3>
+          <p>Отдельный диагностический экран пропусков зажигания по каждому из 4 цилиндров (текущие и статистика за последние 10 поездок) — помогает заранее поймать свечи и катушки.</p>
+        </article>
+        <article class="card">
+          <h3>Конструктор «Мой экран» и проверка авто</h3>
+          <p>Собирайте собственную приборку до 6 нужных параметров и запускайте <strong>Экспресс-проверку авто перед покупкой</strong> (мониторы готовности ЭБУ и пробег с последнего сброса ошибок).</p>
+        </article>
+        <article class="card">
+          <h3>Голос за рулём и анализатор CSV</h3>
+          <p>Голосовая сводка по кнопке с мягким приглушением музыки, двойное нажатие <code>▶▶</code>, запись поездок в Excel (CSV) и встроенный офлайн-анализатор прогрева и расхода прямо на смартфоне.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="visuals">
+      <h2>Три режима работы: Android Auto, 3D-телеметрия и «Приборка»</h2>
+      <div class="grid-3">
+        <figure class="visual-card" style="margin:0">
+          <img src="/assets/img/skymonitor-cabin-kodo.jpg" alt="SkyMonitor на экране Android Auto в ночном салоне" width="640" height="1138" loading="lazy" />
+          <figcaption class="visual-card-body">
+            <h3>Android Auto (2 окна и полный экран)</h3>
+            <p>Навигатор слева, температура АКПП, ОЖ и передача справа. Управление штатной шайбой и кнопками на руле.</p>
+          </figcaption>
+        </figure>
+        <figure class="visual-card" style="margin:0">
+          <img src="/assets/img/skymonitor-awd-tpms.jpg" alt="3D-схема полного привода AWD и шин TPMS в SkyMonitor" width="640" height="1138" loading="lazy" />
+          <figcaption class="visual-card-body">
+            <h3>3D-шины TPMS и полный привод AWD</h3>
+            <p>Живое давление и температура 4 колёс зимой, предупреждение о проколе и реальная тяга муфты AWD.</p>
+          </figcaption>
+        </figure>
+        <figure class="visual-card" style="margin:0">
+          <img src="/assets/img/skymonitor-light-kodo.jpg" alt="Светлая тема Светлый Кодо для дневной езды и Приборки" width="640" height="1138" loading="lazy" />
+          <figcaption class="visual-card-body">
+            <h3>«Светлый Кодо» и «Приборка»</h3>
+            <p>Контрастная дневная графика и полноэкранный режим для смартфона, WIZCAR, Carlinkit и Android-магнитол.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Бесплатная база и полная версия Pro (449 ₽ навсегда)</h2>
+      <div class="grid-2">
+        <div class="price-card">
+          <div>
+            <span class="pill pill-green">Бесплатно навсегда</span>
+            <div class="price-amount" style="margin-top:10px">0 ₽</div>
+            <div class="price-sub">Без рекламы, без регистрации, без скрытых списаний</div>
+          </div>
+          <ul>
+            <li><strong>4 цельных экрана</strong> в Android Auto без замков внутри карточек (Крупно, Шины TPMS, Сводка 2×2, ДВС)</li>
+            <li><strong>Базовый экран TPMS:</strong> давление, температура 4 колёс, смена осей и голосовой сигнал при падении давления</li>
+            <li>Текущая скорость, ОЖ, обороты, напряжение АКБ и остаток топлива в литрах</li>
+            <li><strong>Тестер адаптера за 3 секунды</strong> — сразу проверяет блоки 7E1 и TPMS вашей Mazda</li>
+            <li>Поиск кодов Check Engine (Mode 03 / 07) и полный <strong>Демо-режим</strong> всех экранов дома без авто</li>
+            <li>Базовый режим полноэкранной «Приборки» на смартфоне и Android-боксах</li>
+          </ul>
+          <a class="btn btn-secondary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Попробовать бесплатно</a>
+        </div>
+
+        <div class="price-card pro">
+          <div>
+            <span class="pill">Выбор владельцев Mazda · v1.1.0</span>
+            <div class="price-amount" style="margin-top:10px">449 ₽</div>
+            <div class="price-sub">Разовая покупка навсегда в RuStore · Все обновления включены</div>
+          </div>
+          <ul>
+            <li><strong>АКПП Skyactiv-Drive (7E1):</strong> температура масла ATF, передача D1–D6, Lock-Up и голосовые сигналы прогрева 40 °C / перегрева</li>
+            <li><strong>Масло ДВС (EOT), муфта AWD % и ОДО:</strong> полный контроль двигателя и полного привода</li>
+            <li><strong>Диагностика i-Stop и АКБ:</strong> светофор 4 условий ЭБУ (SOC %, просадка min В при старте, ток и t° батареи)</li>
+            <li><strong>Пропуски Ц1–Ц4 (Mode 06)</strong> + ТНВД, STFT/LTFT, откаты УОЗ, катализатор и сажевый DPF</li>
+            <li><strong>Расширенный TPMS Pro:</strong> перестановка любых колёс, профили ID лето/зима и 2-сек опрос подкачки</li>
+            <li><strong>Экспресс-проверка авто</strong>, расшифровка и сброс Check Engine (Mode 04), запись и анализ поездок CSV</li>
+            <li><strong>Все 6 тем оформления</strong> (включая «Кодо» и «Светлый Кодо»), конструктор «Мой экран» и автолистание</li>
+          </ul>
+          <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Скачать и открыть Pro в RuStore</a>
+        </div>
+      </div>
+      <p class="cta-note">
+        Примечание: пользователи, которые приобрели SkyMonitor Pro по стартовой цене 299 ₽ в декабре, получают v1.1.0 и все будущие обновления бесплатно — достаточно обновить приложение в RuStore.
+      </p>
+    </section>
+
+    <section id="compatibility">
+      <h2>Совместимость: модели Mazda и OBD-II адаптеры</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Модель Mazda</th>
+              <th>Поколения / моторы</th>
+              <th>АКПП (7E1), ОЖ, АКБ, i-Stop</th>
+              <th>TPMS (433 МГц) и AWD %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mazda CX-5</strong></td>
+              <td>KE / KF (Skyactiv-G 2.0/2.5, 2.5T, 2.2D)</td>
+              <td>Полная поддержка (вкл. EOT, Mode 06, ОДО)</td>
+              <td>Прямой TPMS на KF (где есть датчики) + AWD %</td>
+            </tr>
+            <tr>
+              <td><strong>Mazda 6</strong></td>
+              <td>GJ / GL (Skyactiv-G 2.0/2.5, 2.5T)</td>
+              <td>Полная поддержка (вкл. авто-формат 24% для ГУ)</td>
+              <td>Прямой TPMS (GL/рестайлинг с датчиками)</td>
+            </tr>
+            <tr>
+              <td><strong>Mazda 3 / CX-30 / CX-3</strong></td>
+              <td>BM / BN / BP / DM (Skyactiv-G)</td>
+              <td>Полная поддержка по CAN-шине</td>
+              <td>Зависит от типа TPMS в комплектации</td>
+            </tr>
+            <tr>
+              <td><strong>Mazda CX-9</strong></td>
+              <td>TC (2.5 Turbo Skyactiv-G)</td>
+              <td>Полная поддержка (АКПП, буст, ТНВД, ОЖ)</td>
+              <td>Прямой TPMS + муфта i-Activ AWD %</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Адаптер OBD-II</th>
+              <th>Интерфейс</th>
+              <th>Работа с Mazda (7E1 / TPMS)</th>
+              <th>Совместимость с Android Auto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ELM327 v1.5 (PIC18F25K80)</strong></td>
+              <td>Classic Bluetooth</td>
+              <td>Отлично (проверенный бюджетный вариант)</td>
+              <td>Работает с проводным и беспроводным AA</td>
+            </tr>
+            <tr>
+              <td><strong>Vgate iCar Pro BLE 4.0 / 5.0</strong></td>
+              <td>BLE (Bluetooth Low Energy)</td>
+              <td>Отлично, автосон, низкое потребление АКБ</td>
+              <td>Работает с проводным и беспроводным AA</td>
+            </tr>
+            <tr>
+              <td><strong>vLinker MC+ / FD+ / OBDLink</strong></td>
+              <td>Classic BT / BLE (STN)</td>
+              <td>Максимальная скорость + автоскан шины</td>
+              <td>Работает с проводным и беспроводным AA</td>
+            </tr>
+            <tr>
+              <td><strong>Wi-Fi ELM327 v1.5</strong></td>
+              <td>Wi-Fi</td>
+              <td>Хорошо</td>
+              <td>Только проводной AA или «Приборка» на смартфоне</td>
+            </tr>
+            <tr>
+              <td><strong>Клоны ELM327 v2.1</strong></td>
+              <td>Classic BT</td>
+              <td>Не рекомендуются (часто режут ATSH 7E1)</td>
+              <td>Определяются бесплатным тестером за 3 сек</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2>Инструкция: запуск SkyMonitor в Android Auto за 3 минуты</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Установите из RuStore</h3>
+          <p>Скачайте <strong>SkyMonitor — для Mazda</strong> и пройдите короткий Мастер первого запуска (или проверьте всё дома в Демо-режиме).</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Подключите адаптер</h3>
+          <p>Вставьте ELM327 v1.5 / Vgate BLE в разъём OBD-II, включите зажигание, выберите адаптер в приложении и нажмите «Тест (3 сек)».</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Откройте доступ в AA</h3>
+          <p>В телефоне: <em>Настройки → Android Auto → 10 раз на «Версия» → Для разработчиков → включите «Неизвестные источники»</em>.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Добавьте на панель</h3>
+          <p>В меню <em>«Настройка панели запуска»</em> отметьте SkyMonitor. Для смартфонов Samsung дополнительно поставьте Батарея → «Не ограничено».</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guides">
+      <h2>Полезные технические гайды для владельцев Mazda</h2>
+      <div class="grid-3">
+        <article class="card">
+          <span class="pill" style="margin-bottom:10px;display:inline-block">АКПП и Android Auto</span>
+          <h3><a href="/blog/temperatura-akpp-mazda-android-auto/">Температура АКПП Mazda (7E1) в Android Auto без прошивки</a></h3>
+          <p>Как реально греется коробка Skyactiv-Drive зимой по сравнению с ОЖ, рабочие пороги температуры и сравнение 3 способов вывода на штатный экран.</p>
+        </article>
+        <article class="card">
+          <span class="pill" style="margin-bottom:10px;display:inline-block">Зима, i-Stop и АКБ</span>
+          <h3><a href="/blog/pochemu-ne-rabotaet-istop-mazda-zimoj/">Почему не работает i-Stop на Mazda зимой: 4 датчика ЭБУ</a></h3>
+          <p>Разбор всех условий блокировки системы i-Stop, норма просадки батареи EFB при запуске в мороз и как увидеть точную причину за 10 секунд.</p>
+        </article>
+        <article class="card">
+          <span class="pill" style="margin-bottom:10px;display:inline-block">OBD-II, TPMS и Mode 06</span>
+          <h3><a href="/blog/vybor-elm327-i-tpms-mazda-skyactiv/">Какой ELM327 выбрать для Mazda, шины TPMS и пропуски Mode 06</a></h3>
+          <p>Сравнение PIC18F25K80, Vgate BLE и vLinker, почему датчики шин спят на стоянке и как проверить реальный пробег перед покупкой.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Частые вопросы (FAQ)</h2>
+      <div class="faq-list">
+      <details class="faq">
+        <summary>Нужна ли прошивка штатной магнитолы Mazda Connect или root-права на смартфоне?</summary>
+        <div class="faq-body">Нет. SkyMonitor работает через стандартный Android Auto (архитектура Jetpack Media3) и обычный OBD-II адаптер. Прошивка магнитолы, разблокировка ГУ и root-права на телефоне не требуются.</div>
+      </details>
+      <details class="faq">
+        <summary>Как вывести SkyMonitor на экран автомобиля в Android Auto?</summary>
+        <div class="faq-body">Установите приложение из RuStore, подключите OBD-II адаптер, затем один раз откройте на смартфоне: Настройки → Android Auto → нажмите 10 раз на пункт «Версия» → откройте меню «Для разработчиков» и включите «Неизвестные источники», после чего отметьте «SkyMonitor — для Mazda» в «Настройке панели запуска». Внутри приложения есть кнопка быстрого перехода к этому меню.</div>
+      </details>
+      <details class="faq">
+        <summary>Какой OBD-II адаптер нужен для чтения АКПП (7E1) и шин TPMS?</summary>
+        <div class="faq-body">Подходит любой честный ELM327 v1.5 на чипе PIC18F25K80 (Classic Bluetooth), BLE-адаптеры Vgate iCar Pro BLE 4.0/5.0, vLinker MC+/FD+, OBDLink или Wi-Fi ELM327 v1.5. Урезанные китайские клоны с прошивкой v2.1 часто не поддерживают команду ATSH 7E1 — проверить свой адаптер можно за 3 секунды бесплатно прямо в SkyMonitor.</div>
+      </details>
+      <details class="faq">
+        <summary>Почему после запуска двигателя на экране шин TPMS стоят прочерки «--»?</summary>
+        <div class="faq-body">Прямые датчики давления 433 МГц в колёсах Mazda переходят в спящий режим на стоянке ради экономии батареек. Чтобы они проснулись и передали давление и температуру, нужно проехать 1–2 минуты со скоростью выше 25–30 км/ч. Если в вашей комплектации установлен косвенный TPMS (через датчики ABS без датчиков в колёсах), данные давления шин ЭБУ не передаёт.</div>
+      </details>
+      <details class="faq">
+        <summary>Работает ли SkyMonitor без Android Auto — на смартфоне, WIZCAR, Carlinkit или Android-магнитоле?</summary>
+        <div class="faq-body">Да. В приложении встроен полноэкранный режим «Приборка» с поддержкой альбомной и портретной ориентации и ручного поворота экрана. Он идеально подходит для Android-магнитол (Teyes, FYT), приставок WIZCAR / Carlinkit и обычного смартфона на держателе.</div>
+      </details>
+      <details class="faq">
+        <summary>Сколько стоит полная версия Pro и есть ли подписка?</summary>
+        <div class="faq-body">Базовая версия с 4 экранами, базовым TPMS, тестером адаптера и Демо-режимом бесплатна навсегда. Полная версия Pro в релизе v1.1.0 стоит 449 ₽ разово навсегда — без ежемесячных подписок и рекламы. Пользователи, купившие Pro ранее, получают v1.1.0 и все последующие обновления бесплатно.</div>
+      </details>
+      <details class="faq">
+        <summary>Как оплатить и восстановить покупку Pro в RuStore?</summary>
+        <div class="faq-body">Оплата проходит через официальный платёжный модуль RuStore Pay (СБП, SberPay, карты российских банков), в том числе без входа в VK ID. Если вы переустановили приложение или сменили телефон, нажмите кнопку «Восстановить покупки» на экране Pro. При оплате без VK ID рекомендуем указать email для чека.</div>
+      </details>
+      <details class="faq">
+        <summary>Как настроить смартфон Samsung (One UI), чтобы Bluetooth и Android Auto не засыпали?</summary>
+        <div class="faq-body">На смартфонах Samsung зайдите в Настройки → Приложения → SkyMonitor → Батарея и выберите режим «Не ограничено». Это предотвращает принудительную заморозку фонового опроса OBD-II системой One UI.</div>
+      </details>
+      <details class="faq">
+        <summary>Есть ли версия SkyMonitor для iPhone (iOS / Apple CarPlay)?</summary>
+        <div class="faq-body">На текущий момент SkyMonitor доступен только на Android (RuStore). Apple ограничивает вывод пользовательской графики OBD-телеметрии в CarPlay и работу с Classic Bluetooth ELM327, поэтому выпуск iOS-версии отложен до набора достаточного числа запросов от владельцев Mazda.</div>
+      </details>
+      <details class="faq">
+        <summary>Собирает ли приложение VIN-номер или геолокацию GPS?</summary>
+        <div class="faq-body">Нет. Телеметрия, коды ошибок Check Engine, профили датчиков TPMS и CSV-логи поездок обрабатываются и хранятся исключительно локально на смартфоне. VIN-номер и GPS-координаты не собираются и никуда не передаются.</div>
+      </details>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div>
+        <h3>Готовы вывести скрытые датчики вашей Mazda?</h3>
+        <p>Скачайте SkyMonitor v1.1.0 в RuStore: бесплатный старт, Демо-режим всех экранов и 3-секундная проверка вашего ELM327.</p>
+      </div>
+      <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Открыть в RuStore</a>
+    </section>
+
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Главная СибирУм</a>
+        <a href="/skymonitor/">SkyMonitor — для Mazda</a>
+        <a href="/blog/">Блог и гайды Mazda</a>
+        <a href="/privacy-skymonitor">Политика конфиденциальности</a>
+        <a href="/terms">Пользовательское соглашение</a>
+        <a href="mailto:m-it-simple@yandex.ru">Поддержка: m-it-simple@yandex.ru</a>
+      </div>
+      <div>© 2026 СибирУм · ИП Смирнов Александр Сергеевич · ИНН 550313837956 · ОГРНИП 326554300118131 · Омская область</div>
+      <div class="disclaimer">SkyMonitor — неофициальное программное обеспечение для диагностики через OBD-II. Не связано с Mazda Motor Corporation. Все упомянутые товарные знаки принадлежат их правообладателям.</div>
+    </footer>
+  </main>
+
+  <script src="/assets/js/holiday.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Температура АКПП Mazda CX-5 в Android Auto без прошивки ГУ: прогрев зимой и PID 7E1</title>
+  <meta name="description" content="Как вывести температуру масла АКПП Skyactiv-Drive (блок 7E1), передачу D1–D6 и Lock-Up на штатный экран Mazda CX-5, Mazda 6 и Mazda 3 в Android Auto без прошивки и рута." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://sibirum.ru/blog/temperatura-akpp-mazda-android-auto/" />
+
+  <!-- Open Graph / VK / Telegram / DRIVE2 -->
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="СибирУм — SkyMonitor" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Температура АКПП Mazda CX-5 в Android Auto без прошивки ГУ: прогрев зимой и PID 7E1" />
+  <meta property="og:description" content="Как вывести температуру масла АКПП Skyactiv-Drive (блок 7E1), передачу D1–D6 и Lock-Up на штатный экран Mazda CX-5, Mazda 6 и Mazda 3 в Android Auto без прошивки и рута." />
+  <meta property="og:url" content="https://sibirum.ru/blog/temperatura-akpp-mazda-android-auto/" />
+  <meta property="og:image" content="https://sibirum.ru/assets/img/og-skymonitor-ny.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Температура АКПП Mazda CX-5 в Android Auto без прошивки ГУ: прогрев зимой и PID 7E1" />
+  <meta name="twitter:description" content="Как вывести температуру масла АКПП Skyactiv-Drive (блок 7E1), передачу D1–D6 и Lock-Up на штатный экран Mazda CX-5, Mazda 6 и Mazda 3 в Android Auto без прошивки и рута." />
+  <meta name="twitter:image" content="https://sibirum.ru/assets/img/og-skymonitor-ny.jpg" />
+
+  <link rel="stylesheet" href="/assets/css/skymonitor.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Температура АКПП Mazda в Android Auto без прошивки ГУ: прогрев зимой, блок 7E1 и сравнение способов",
+      "description": "Как вывести температуру масла АКПП Skyactiv-Drive (блок 7E1), передачу D1–D6 и Lock-Up на штатный экран Mazda CX-5, Mazda 6 и Mazda 3 в Android Auto без прошивки и рута.",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "ru",
+      "mainEntityOfPage": "https://sibirum.ru/blog/temperatura-akpp-mazda-android-auto/",
+      "image": "https://sibirum.ru/assets/img/og-skymonitor-ny.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Александр Смирнов (СибирУм)",
+        "url": "https://sibirum.ru"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "СибирУм",
+        "url": "https://sibirum.ru"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "SkyMonitor — для Mazda",
+        "url": "https://sibirum.ru/skymonitor/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "СибирУм",
+          "item": "https://sibirum.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Гайды Mazda",
+          "item": "https://sibirum.ru/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Температура АКПП Mazda в Android Auto без прошивки ГУ: прогрев зимой, блок 7E1 и сравнение способов",
+          "item": "https://sibirum.ru/blog/temperatura-akpp-mazda-android-auto/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Какая нормальная рабочая температура АКПП Skyactiv-Drive на Mazda CX-5?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Рабочий диапазон жидкости ATF FZ в коробке Skyactiv-Drive — от 70 до 95 °C. Выходить на активные обгоны и высокие нагрузки безопасно после прогрева масла АКПП минимум до 40 °C. Длительная езда выше 105–110 °C ускоряет старение ATF и соленоидов."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему температура антифриза уже 85 °C, а АКПП всего 35 °C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Двигатель прогревается камерами сгорания быстро, а жидкость в АКПП зимой прогревается в основном через теплообменник и работу гидротрансформатора в движении. При −10…−15 °C коробка отстаёт от охлаждающей жидкости на 25–45 °C и выходит на 40 °C только через 10–15 минут спокойной езды."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли вывести температуру АКПП Mazda в Android Auto без прошивки магнитолы и без root?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Приложение SkyMonitor — для Mazda выводит обновляемую панель приборов (в том числе температуру АКПП из блока 7E1, передачу D1–D6 и блокировку Lock-Up) через официальный механизм Android Auto (Jetpack Media3). Прошивать Mazda Connect или получать root-права не нужно — достаточно включить «Неизвестные источники» в настройках Android Auto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему мой ELM327 показывает двигатель, но не показывает температуру АКПП Mazda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Коробка Skyactiv-Drive отвечает по расширенному CAN-адресу блока управления трансмиссией (7E1), а не по стандартному адресу двигателя (7E0). Дешёвые поддельные клоны ELM327 v2.1 не поддерживают команду переключения заголовка ATSH 7E1. Нужен полноценный ELM327 v1.5 на чипе PIC18F25K80 либо Vgate iCar Pro BLE / vLinker."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="ny-mode">
+  <canvas id="ny-snow" aria-hidden="true"></canvas>
+
+  <div class="ny-ribbon">
+    ❄️ <strong>С наступающим Новым годом и Рождеством!</strong> Вышло крупное обновление <strong>SkyMonitor v1.1.0</strong> — стеклянные темы «Кодо», масло ДВС, муфта AWD %, пропуски Ц1–Ц4 и экспресс-проверка авто.
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span><span class="brand-sibir">Сибир</span><span class="brand-um">Ум</span></span>
+        <span class="brand-tag">SkyMonitor v1.1.0</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/skymonitor/">SkyMonitor</a>
+        <a href="/blog/" class="active">Гайды Mazda</a>
+        <a href="/skymonitor/#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Скачать в RuStore</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap wrap-article">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">СибирУм</a> <span>/</span> <a href="/blog/">Гайды Mazda</a> <span>/</span> <span>АКПП и Android Auto</span>
+    </nav>
+
+    <article class="article-body">
+      <div class="pill-row">
+        <span class="pill">АКПП и Android Auto</span>
+        <span class="pill pill-green">Время чтения: ~5 мин</span>
+      </div>
+      <h1>Температура АКПП Mazda в Android Auto без прошивки ГУ: прогрев зимой, блок 7E1 и сравнение способов</h1>
+      <div class="article-meta">
+        <span>Обновлено: 27 декабря 2026</span>
+        <span>·</span>
+        <span>Автор: Александр Смирнов (СибирУм)</span>
+        <span>·</span>
+        <span>Для Mazda CX-5, Mazda 6, Mazda 3, CX-30, CX-9</span>
+      </div>
+
+      <div class="geo-box">
+        <div class="geo-box-title">Короткий ответ</div>
+        <p>
+          Штатная приборная панель Mazda не показывает температуру масла АКПП Skyactiv-Drive, хотя датчик ATF есть в блоке управления трансмиссией (CAN-адрес <code>7E1</code>). Вывести температуру АКПП, текущую передачу (<code>D1–D6</code>) и блокировку гидротрансформатора прямо на штатный экран Android Auto без прошивки ГУ и рута можно с помощью адаптера ELM327 v1.5 / Vgate BLE и приложения <a href="/skymonitor/">SkyMonitor — для Mazda</a>.
+        </p>
+      </div>
+
+      <h2>Почему зимой опасно ориентироваться только на синюю лампу ОЖ</h2>
+      <p>
+        На автомобилях Mazda CX-5 (KE/KF), Mazda 6 (GJ/GL), Mazda 3 и CX-30 синяя лампа прогрева двигателя гаснет уже при температуре охлаждающей жидкости (ОЖ) около <strong>50–55 °C</strong>. Многие водители воспринимают это как сигнал, что машина полностью прогрета.
+      </p>
+      <p>
+        На практике реальные зимние логи показывают сильное отставание коробки: при температуре за бортом около −5…−10 °C, когда антифриз уже прогрелся до <strong>65–85 °C</strong>, масло в автоматической коробке Skyactiv-Drive (ATF FZ) часто имеет температуру всего <strong>15–35 °C</strong>. В этот момент жидкость ещё густая, а ранние резкие ускорения повышают нагрузку на гидроблок и фрикционы блокировки.
+      </p>
+
+      <h2>Температурные пороги АКПП Mazda Skyactiv-Drive</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Диапазон t° ATF</th>
+              <th>Состояние коробки</th>
+              <th>Рекомендации для водителя</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ниже 0 °C</strong></td>
+              <td>Холодный пуск</td>
+              <td>Дать мотору поработать 2–4 минуты на холостом ходу, плавно перевести селектор R/D с паузой 2–3 сек и начинать движение без резкого газа.</td>
+            </tr>
+            <tr>
+              <td><strong>0 – 39 °C</strong></td>
+              <td>Режим прогрева</td>
+              <td>Спокойная езда без кикдауна и резких обгонов (до ~2500 об/мин). В SkyMonitor можно включить голосовой алерт при достижении 40 °C.</td>
+            </tr>
+            <tr>
+              <td><strong>40 – 69 °C</strong></td>
+              <td>Безопасный старт</td>
+              <td>Жидкость вышла на рабочую текучесть, можно ехать в обычном городском и трассовом темпе.</td>
+            </tr>
+            <tr>
+              <td><strong>70 – 95 °C</strong></td>
+              <td>Оптимальная рабочая зона</td>
+              <td>Нормальный режим прогретой коробки в городе и на трассе (основной диапазон работы блокировки Lock-Up).</td>
+            </tr>
+            <tr>
+              <td><strong>Выше 105–110 °C</strong></td>
+              <td>Риск перегрева</td>
+              <td>Бывает в летних пробках, при буксировке или забитом радиаторе. Повод снизить нагрузку и проверить чистоту пакета радиаторов / состояние ATF.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Какие CAN-блоки Mazda отдают скрытую телеметрию</h2>
+      <ul>
+        <li><code>7E0</code> (PCM — блок двигателя): температура ОЖ, <strong>температура масла ДВС (EOT)</strong>, давление в рампе ТНВД, топливные коррекции STFT/LTFT, откаты УОЗ, пропуски зажигания <code>Mode 06</code>, заряд АКБ SOC и условия <code>i-Stop</code>.</li>
+        <li><code>7E1</code> (TCM — блок АКПП): температура масла ATF, текущая передача (<code>P, R, N, D1–D6</code>) и статус блокировки гидротрансформатора (<code>Lock-Up</code>).</li>
+        <li><code>761 / 726</code> и смежные блоки шасси: прямые датчики давления и температуры шин <strong>TPMS 433 МГц</strong>, нагрузка муфты полного привода <strong>i-Activ AWD (%)</strong> и реальный пробег ОДО.</li>
+      </ul>
+
+      <h2>Сравнение 3 способов вывести датчики на экран Mazda в Android Auto</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Способ</th>
+              <th>Нужен ли root / прошивка ГУ</th>
+              <th>Работа в 2 окнах рядом с картой</th>
+              <th>Плюсы и ограничения</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SkyMonitor — для Mazda</strong></td>
+              <td>Нет (через Media3 + «Неизвестные источники» в AA)</td>
+              <td>Да (полный экран + 2 экрана + «Приборка»)</td>
+              <td>Готовый профиль Mazda без настройки PID, 3D-шины TPMS, АКПП 7E1, i-Stop, голосовые алерты. Минус: только для Mazda и нужен 1 раз включить «Неизвестные источники».</td>
+            </tr>
+            <tr>
+              <td><strong>Car Scanner + Android Auto</strong></td>
+              <td>Нет</td>
+              <td>Ограничено (обычно отдельный экран / настройка дашборда)</td>
+              <td>Универсальный мощный сканер для многих марок. Минус: требует ручной сборки экранов, мелкие элементы на 8" дисплее, нет 3D-силуэта Mazda и голосовых алертов прогрева 40 °C.</td>
+            </tr>
+            <tr>
+              <td><strong>Torque Pro + AA-Torque / OBD2AA</strong></td>
+              <td>Часто нужны сторонние патчи / KingInstaller</td>
+              <td>Зависит от версии AA</td>
+              <td>Гибкая настройка под энтузиастов. Минус: сложная установка, нужно вручную искать и импортировать CSV-файлы PID для Mazda Skyactiv, регулярно ломается после обновлений Android Auto.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-ok">
+        <strong>Совет для владельцев WIZCAR, Carlinkit и Android-магнитол:</strong> если вы используете Android-бокс или смартфон в держателе вместо штатного Android Auto, в SkyMonitor есть встроенный полноэкранный режим <strong>«Приборка»</strong> с темами «Кодо» и «Светлый Кодо» — он вообще не требует настроек Android Auto.
+      </div>
+
+      <h2>Пошаговый запуск за 3 минуты</h2>
+      <ol>
+        <li>Вставьте проверенный адаптер (ELM327 v1.5 на чипе PIC18F25K80 или Vgate iCar Pro BLE) в разъём OBD-II под рулевой колонкой.</li>
+        <li>Установите <a href="/skymonitor/">SkyMonitor — для Mazda</a> из RuStore и нажмите <strong>«Проверить адаптер (3 сек)»</strong> — бесплатный тест сразу покажет, отвечает ли блок <code>7E1</code>.</li>
+        <li>На смартфоне откройте <em>Настройки → Android Auto → нажмите 10 раз на «Версия» → Для разработчиков → включите «Неизвестные источники»</em> и отметьте SkyMonitor в «Настройке панели запуска».</li>
+        <li>Подключите телефон к Mazda — выберите SkyMonitor на экране автомобиля и переключитесь на экран «АКПП и ДВС» или «Сводка».</li>
+      </ol>
+
+      <p><strong>Читайте также:</strong> <a href="/blog/pochemu-ne-rabotaet-istop-mazda-zimoj/">Почему зимой не работает i-Stop на Mazda (4 датчика ЭБУ)</a> · <a href="/blog/vybor-elm327-i-tpms-mazda-skyactiv/">Как выбрать правильный ELM327 для Mazda и проверить TPMS</a>.</p>
+
+
+      <h2>Частые вопросы по теме</h2>
+      <div class="faq-list">
+      <details class="faq">
+        <summary>Какая нормальная рабочая температура АКПП Skyactiv-Drive на Mazda CX-5?</summary>
+        <div class="faq-body">Рабочий диапазон жидкости ATF FZ в коробке Skyactiv-Drive — от 70 до 95 °C. Выходить на активные обгоны и высокие нагрузки безопасно после прогрева масла АКПП минимум до 40 °C. Длительная езда выше 105–110 °C ускоряет старение ATF и соленоидов.</div>
+      </details>
+      <details class="faq">
+        <summary>Почему температура антифриза уже 85 °C, а АКПП всего 35 °C?</summary>
+        <div class="faq-body">Двигатель прогревается камерами сгорания быстро, а жидкость в АКПП зимой прогревается в основном через теплообменник и работу гидротрансформатора в движении. При −10…−15 °C коробка отстаёт от охлаждающей жидкости на 25–45 °C и выходит на 40 °C только через 10–15 минут спокойной езды.</div>
+      </details>
+      <details class="faq">
+        <summary>Можно ли вывести температуру АКПП Mazda в Android Auto без прошивки магнитолы и без root?</summary>
+        <div class="faq-body">Да. Приложение SkyMonitor — для Mazda выводит обновляемую панель приборов (в том числе температуру АКПП из блока 7E1, передачу D1–D6 и блокировку Lock-Up) через официальный механизм Android Auto (Jetpack Media3). Прошивать Mazda Connect или получать root-права не нужно — достаточно включить «Неизвестные источники» в настройках Android Auto.</div>
+      </details>
+      <details class="faq">
+        <summary>Почему мой ELM327 показывает двигатель, но не показывает температуру АКПП Mazda?</summary>
+        <div class="faq-body">Коробка Skyactiv-Drive отвечает по расширенному CAN-адресу блока управления трансмиссией (7E1), а не по стандартному адресу двигателя (7E0). Дешёвые поддельные клоны ELM327 v2.1 не поддерживают команду переключения заголовка ATSH 7E1. Нужен полноценный ELM327 v1.5 на чипе PIC18F25K80 либо Vgate iCar Pro BLE / vLinker.</div>
+      </details>
+      </div>
+
+      <section class="cta-banner">
+        <div>
+          <h3>Смотрите все датчики Mazda на штатном экране в SkyMonitor v1.1.0</h3>
+          <p>Готовый профиль Mazda Skyactiv без ручного ввода PID: бесплатная база, 3D-шины TPMS, тест адаптера за 3 секунды и Pro навсегда (449 ₽).</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/skymonitor/">Подробнее о SkyMonitor</a>
+          <a class="btn btn-secondary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Скачать в RuStore</a>
+        </div>
+      </section>
+    </article>
+
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Главная СибирУм</a>
+        <a href="/skymonitor/">SkyMonitor — для Mazda</a>
+        <a href="/blog/">Блог и гайды Mazda</a>
+        <a href="/privacy-skymonitor">Политика конфиденциальности</a>
+        <a href="/terms">Пользовательское соглашение</a>
+        <a href="mailto:m-it-simple@yandex.ru">Поддержка: m-it-simple@yandex.ru</a>
+      </div>
+      <div>© 2026 СибирУм · ИП Смирнов Александр Сергеевич · ИНН 550313837956 · ОГРНИП 326554300118131 · Омская область</div>
+      <div class="disclaimer">SkyMonitor — неофициальное программное обеспечение для диагностики через OBD-II. Не связано с Mazda Motor Corporation. Все упомянутые товарные знаки принадлежат их правообладателям.</div>
+    </footer>
+  </main>
+
+  <script src="/assets/js/holiday.js" defer></script>
+</body>
+</html>

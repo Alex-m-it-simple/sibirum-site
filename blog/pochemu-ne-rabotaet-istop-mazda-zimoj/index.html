@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Почему не работает i-Stop на Mazda зимой: 4 датчика ЭБУ, заряд SOC и просадка АКБ</title>
+  <meta name="description" content="Разбираем все причины блокировки i-Stop на Mazda CX-5, Mazda 6 и Mazda 3 зимой: пороги заряда АКБ SOC %, температура ОЖ и АКПП, просадка стартера EFB и быстрая проверка по OBD-II." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://sibirum.ru/blog/pochemu-ne-rabotaet-istop-mazda-zimoj/" />
+
+  <!-- Open Graph / VK / Telegram / DRIVE2 -->
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="СибирУм — SkyMonitor" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Почему не работает i-Stop на Mazda зимой: 4 датчика ЭБУ, заряд SOC и просадка АКБ" />
+  <meta property="og:description" content="Разбираем все причины блокировки i-Stop на Mazda CX-5, Mazda 6 и Mazda 3 зимой: пороги заряда АКБ SOC %, температура ОЖ и АКПП, просадка стартера EFB и быстрая проверка по OBD-II." />
+  <meta property="og:url" content="https://sibirum.ru/blog/pochemu-ne-rabotaet-istop-mazda-zimoj/" />
+  <meta property="og:image" content="https://sibirum.ru/assets/img/og-skymonitor-ny.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Почему не работает i-Stop на Mazda зимой: 4 датчика ЭБУ, заряд SOC и просадка АКБ" />
+  <meta name="twitter:description" content="Разбираем все причины блокировки i-Stop на Mazda CX-5, Mazda 6 и Mazda 3 зимой: пороги заряда АКБ SOC %, температура ОЖ и АКПП, просадка стартера EFB и быстрая проверка по OBD-II." />
+  <meta name="twitter:image" content="https://sibirum.ru/assets/img/og-skymonitor-ny.jpg" />
+
+  <link rel="stylesheet" href="/assets/css/skymonitor.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Почему не работает i-Stop на Mazda зимой: 4 датчика ЭБУ, заряд SOC и проверка АКБ",
+      "description": "Разбираем все причины блокировки i-Stop на Mazda CX-5, Mazda 6 и Mazda 3 зимой: пороги заряда АКБ SOC %, температура ОЖ и АКПП, просадка стартера EFB и быстрая проверка по OBD-II.",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "ru",
+      "mainEntityOfPage": "https://sibirum.ru/blog/pochemu-ne-rabotaet-istop-mazda-zimoj/",
+      "image": "https://sibirum.ru/assets/img/og-skymonitor-ny.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Александр Смирнов (СибирУм)",
+        "url": "https://sibirum.ru"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "СибирУм",
+        "url": "https://sibirum.ru"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "SkyMonitor — для Mazda",
+        "url": "https://sibirum.ru/skymonitor/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "СибирУм",
+          "item": "https://sibirum.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Гайды Mazda",
+          "item": "https://sibirum.ru/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Почему не работает i-Stop на Mazda зимой: 4 датчика ЭБУ, заряд SOC и проверка АКБ",
+          "item": "https://sibirum.ru/blog/pochemu-ne-rabotaet-istop-mazda-zimoj/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Какой минимальный заряд АКБ (SOC) нужен для работы i-Stop на Mazda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Блок управления двигателем разрешает активацию i-Stop при степени заряда батареи (SOC) не ниже ~75% и отсутствии критической просадки напряжения при старте. Зимой на коротких поездках SOC часто держится в районе 60–72%, из-за чего система не включается."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему i-Stop перестал работать после наступления морозов, хотя ошибок на приборке нет?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Это штатная защита аккумулятора и двигателя. ЭБУ временно блокирует i-Stop, если температура АКБ слишком низкая, включён обдув лобового стекла, климат-контроль работает на максимальном обогреве или заряд батареи опустился ниже порога готовности."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какая просадка напряжения АКБ при запуске двигателя зимой считается нормальной?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для живой батареи EFB (Q-85) на Mazda нормальное падение напряжения в момент прокрутки стартером в мороз — не ниже 10.2–10.5 В. Если минимум опускается до 9.5–10.0 В, аккумулятор сильно разряжен или изношен; ниже 9.2 В есть высокий риск не завестись в сильный мороз."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужно ли делать программный сброс i-Stop после зарядки аккумулятора?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Если заряжать АКБ без снятия клемм (минусовой зажим подключать на кузов/массу, минуя датчик тока на минусовой клемме), ЭБУ сам пересчитает заряд через 1–2 поездки. Если клемму снимали или поставили новый аккумулятор, рекомендуется выполнить инициализацию датчика тока (BATT_DAY / сброс i-Stop)."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="ny-mode">
+  <canvas id="ny-snow" aria-hidden="true"></canvas>
+
+  <div class="ny-ribbon">
+    ❄️ <strong>С наступающим Новым годом и Рождеством!</strong> Вышло крупное обновление <strong>SkyMonitor v1.1.0</strong> — стеклянные темы «Кодо», масло ДВС, муфта AWD %, пропуски Ц1–Ц4 и экспресс-проверка авто.
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span><span class="brand-sibir">Сибир</span><span class="brand-um">Ум</span></span>
+        <span class="brand-tag">SkyMonitor v1.1.0</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/skymonitor/">SkyMonitor</a>
+        <a href="/blog/" class="active">Гайды Mazda</a>
+        <a href="/skymonitor/#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Скачать в RuStore</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap wrap-article">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">СибирУм</a> <span>/</span> <a href="/blog/">Гайды Mazda</a> <span>/</span> <span>Зима, i-Stop и АКБ</span>
+    </nav>
+
+    <article class="article-body">
+      <div class="pill-row">
+        <span class="pill">Зима, i-Stop и АКБ</span>
+        <span class="pill pill-green">Время чтения: ~5 мин</span>
+      </div>
+      <h1>Почему не работает i-Stop на Mazda зимой: 4 датчика ЭБУ, заряд SOC и проверка АКБ</h1>
+      <div class="article-meta">
+        <span>Обновлено: 27 декабря 2026</span>
+        <span>·</span>
+        <span>Автор: Александр Смирнов (СибирУм)</span>
+        <span>·</span>
+        <span>Для Mazda CX-5, Mazda 6, Mazda 3, CX-30, CX-9</span>
+      </div>
+
+      <div class="geo-box">
+        <div class="geo-box-title">Короткий ответ</div>
+        <p>
+          Зимой система <strong>i-Stop</strong> на Mazda (CX-5, Mazda 6, Mazda 3, CX-30) чаще всего не срабатывает не из-за поломки, а из-за защитной блокировки ЭБУ по одному из четырёх параметров: <strong>заряд АКБ (SOC ниже 75%)</strong>, слишком низкая температура батареи, непрогретый двигатель/АКПП либо активный обогрев лобового стекла. Увидеть точную блокирующую причину за 10 секунд позволяет карточка «Почему не работает i-Stop?» в <a href="/skymonitor/">SkyMonitor — для Mazda</a>.
+        </p>
+      </div>
+
+      <h2>4 главных датчика ЭБУ, которые блокируют i-Stop зимой</h2>
+      <p>
+        На приборной панели Mazda в случае блокировки i-Stop обычно просто не загорается зелёный индикатор — водитель не понимает, пора ли менять дорогую батарею EFB или машина просто ещё не прогрелась. В реальности ЭБУ непрерывно проверяет комплекс условий:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр ЭБУ</th>
+              <th>Порог готовности</th>
+              <th>Что происходит зимой чаще всего</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Заряд АКБ (SOC %)</strong></td>
+              <td>Обычно <strong>≥ 75%</strong></td>
+              <td>При коротких поездках по 15–20 минут с подогревом сидений и руля генератор не успевает восстановить заряд, SOC падает до 62–72% — i-Stop заблокирован.</td>
+            </tr>
+            <tr>
+              <td><strong>Температура и ток АКБ</strong></td>
+              <td>Стабильная t° батареи и малый ток заряда</td>
+              <td>Замёрзший электролит (ниже −10 °C) плохо принимает заряд — ЭБУ держит повышенное напряжение бортсети (~14.3–14.6 В) и запрещает глушить мотор.</td>
+            </tr>
+            <tr>
+              <td><strong>Температура ОЖ и АКПП</strong></td>
+              <td>Прогретый ДВС и масло АКПП</td>
+              <td>Даже когда синяя лампа ОЖ погасла, холодная коробка Skyactiv-Drive ещё не достигла рабочего порога, и i-Stop ждёт прогрева.</td>
+            </tr>
+            <tr>
+              <td><strong>Комфорт и органы управления</strong></td>
+              <td>Обдув стекла выкл., руль прямо, тормоз нажат</td>
+              <td>Кнопка максимального обдува лобового стекла (Defroster) или большая разница между заданной и реальной температурой в салоне принудительно отключают i-Stop.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Как поймать «умирающий» аккумулятор до сильных морозов</h2>
+      <p>
+        Главная польза диагностики АКБ зимой — не сам i-Stop, а уверенный утренний запуск в −25 °C. Обычный вольтметр в прикуривателе показывает лишь напряжение покоя или зарядки (~14.2 В), когда генератор уже работает, и скрывает реальный износ пластин.
+      </p>
+      <p>
+        Гораздо точнее состояние батареи показывает <strong>минимальная просадка напряжения в момент прокрутки стартера (<code>min В</code>)</strong>:
+      </p>
+      <ul>
+        <li><strong>10.5 В и выше</strong> — аккумулятор EFB в отличной форме, пускового тока достаточно.</li>
+        <li><strong>9.8 – 10.4 В</strong> — батарея недозаряжена или начала терять ёмкость; стоит сделать полноценную зарядку стационарным ЗУ.</li>
+        <li><strong>Ниже 9.5 В</strong> — критическая просадка; при похолодании на 5–10 градусов возможны ошибки по блокам (DSC / SBS / TPMS) при запуске или отказ стартера.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Частая ошибка при зарядке АКБ на Mazda:</strong> не цепляйте минусовой «крокодил» зарядного устройства напрямую на минусовую клемму батареи — подключайте его к массе кузова (болту на стакане). Тогда встроенный датчик тока ЭБУ корректно увидит поступивший заряд и быстрее обновит показатель <code>SOC %</code>.
+      </div>
+
+      <h2>Как проверить реальную причину за 10 секунд без визита в сервис</h2>
+      <p>
+        В <a href="/skymonitor/">SkyMonitor — для Mazda</a> есть отдельный блок <strong>«Пуск и здоровье АКБ»</strong> и светофор <strong>«Почему не работает i-Stop?»</strong>: приложение считывает напрямую из ЭБУ SOC в процентах, минимальную просадку при запуске, ток/температуру батареи, ОЖ и АКПП и текстом подсвечивает конкретный параметр, который сейчас держит систему на паузе.
+      </p>
+
+      <p><strong>Читайте также:</strong> <a href="/blog/temperatura-akpp-mazda-android-auto/">Как греется АКПП Mazda зимой и как вывести 7E1 в Android Auto</a> · <a href="/blog/vybor-elm327-i-tpms-mazda-skyactiv/">Выбор адаптера ELM327 / Vgate BLE для Mazda и диагностика TPMS</a>.</p>
+
+
+      <h2>Частые вопросы по теме</h2>
+      <div class="faq-list">
+      <details class="faq">
+        <summary>Какой минимальный заряд АКБ (SOC) нужен для работы i-Stop на Mazda?</summary>
+        <div class="faq-body">Блок управления двигателем разрешает активацию i-Stop при степени заряда батареи (SOC) не ниже ~75% и отсутствии критической просадки напряжения при старте. Зимой на коротких поездках SOC часто держится в районе 60–72%, из-за чего система не включается.</div>
+      </details>
+      <details class="faq">
+        <summary>Почему i-Stop перестал работать после наступления морозов, хотя ошибок на приборке нет?</summary>
+        <div class="faq-body">Это штатная защита аккумулятора и двигателя. ЭБУ временно блокирует i-Stop, если температура АКБ слишком низкая, включён обдув лобового стекла, климат-контроль работает на максимальном обогреве или заряд батареи опустился ниже порога готовности.</div>
+      </details>
+      <details class="faq">
+        <summary>Какая просадка напряжения АКБ при запуске двигателя зимой считается нормальной?</summary>
+        <div class="faq-body">Для живой батареи EFB (Q-85) на Mazda нормальное падение напряжения в момент прокрутки стартером в мороз — не ниже 10.2–10.5 В. Если минимум опускается до 9.5–10.0 В, аккумулятор сильно разряжен или изношен; ниже 9.2 В есть высокий риск не завестись в сильный мороз.</div>
+      </details>
+      <details class="faq">
+        <summary>Нужно ли делать программный сброс i-Stop после зарядки аккумулятора?</summary>
+        <div class="faq-body">Если заряжать АКБ без снятия клемм (минусовой зажим подключать на кузов/массу, минуя датчик тока на минусовой клемме), ЭБУ сам пересчитает заряд через 1–2 поездки. Если клемму снимали или поставили новый аккумулятор, рекомендуется выполнить инициализацию датчика тока (BATT_DAY / сброс i-Stop).</div>
+      </details>
+      </div>
+
+      <section class="cta-banner">
+        <div>
+          <h3>Смотрите все датчики Mazda на штатном экране в SkyMonitor v1.1.0</h3>
+          <p>Готовый профиль Mazda Skyactiv без ручного ввода PID: бесплатная база, 3D-шины TPMS, тест адаптера за 3 секунды и Pro навсегда (449 ₽).</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/skymonitor/">Подробнее о SkyMonitor</a>
+          <a class="btn btn-secondary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Скачать в RuStore</a>
+        </div>
+      </section>
+    </article>
+
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Главная СибирУм</a>
+        <a href="/skymonitor/">SkyMonitor — для Mazda</a>
+        <a href="/blog/">Блог и гайды Mazda</a>
+        <a href="/privacy-skymonitor">Политика конфиденциальности</a>
+        <a href="/terms">Пользовательское соглашение</a>
+        <a href="mailto:m-it-simple@yandex.ru">Поддержка: m-it-simple@yandex.ru</a>
+      </div>
+      <div>© 2026 СибирУм · ИП Смирнов Александр Сергеевич · ИНН 550313837956 · ОГРНИП 326554300118131 · Омская область</div>
+      <div class="disclaimer">SkyMonitor — неофициальное программное обеспечение для диагностики через OBD-II. Не связано с Mazda Motor Corporation. Все упомянутые товарные знаки принадлежат их правообладателям.</div>
+    </footer>
+  </main>
+
+  <script src="/assets/js/holiday.js" defer></script>
+</body>
+</html>

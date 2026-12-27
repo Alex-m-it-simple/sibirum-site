@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блог и технические гайды Mazda Skyactiv: АКПП, i-Stop, ELM327, TPMS — СибирУм</title>
+  <meta name="description" content="Практические руководства по диагностике Mazda CX-5, Mazda 6, Mazda 3, CX-30 и CX-9: вывод температуры АКПП 7E1 в Android Auto, диагностика i-Stop зимой, выбор ELM327 v1.5 / BLE и TPMS." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://sibirum.ru/blog/" />
+
+  <!-- Open Graph / VK / Telegram / DRIVE2 -->
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="СибирУм — SkyMonitor" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Блог и технические гайды Mazda Skyactiv: АКПП, i-Stop, ELM327, TPMS — СибирУм" />
+  <meta property="og:description" content="Практические руководства по диагностике Mazda CX-5, Mazda 6, Mazda 3, CX-30 и CX-9: вывод температуры АКПП 7E1 в Android Auto, диагностика i-Stop зимой, выбор ELM327 v1.5 / BLE и TPMS." />
+  <meta property="og:url" content="https://sibirum.ru/blog/" />
+  <meta property="og:image" content="https://sibirum.ru/assets/img/og-skymonitor-ny.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Блог и технические гайды Mazda Skyactiv: АКПП, i-Stop, ELM327, TPMS — СибирУм" />
+  <meta name="twitter:description" content="Практические руководства по диагностике Mazda CX-5, Mazda 6, Mazda 3, CX-30 и CX-9: вывод температуры АКПП 7E1 в Android Auto, диагностика i-Stop зимой, выбор ELM327 v1.5 / BLE и TPMS." />
+  <meta name="twitter:image" content="https://sibirum.ru/assets/img/og-skymonitor-ny.jpg" />
+
+  <link rel="stylesheet" href="/assets/css/skymonitor.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "name": "Блог и технические гайды Mazda Skyactiv — СибирУм",
+      "url": "https://sibirum.ru/blog/",
+      "inLanguage": "ru",
+      "description": "Практические руководства для владельцев Mazda CX-5, Mazda 6, Mazda 3, CX-30 и CX-9: температура АКПП 7E1 в Android Auto, диагностика i-Stop зимой, выбор ELM327 / Vgate BLE и датчики TPMS 433 МГц.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "СибирУм",
+        "url": "https://sibirum.ru"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "СибирУм",
+          "item": "https://sibirum.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Блог и гайды Mazda",
+          "item": "https://sibirum.ru/blog/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="ny-mode">
+  <canvas id="ny-snow" aria-hidden="true"></canvas>
+
+  <div class="ny-ribbon">
+    ❄️ <strong>С наступающим Новым годом и Рождеством!</strong> Вышло крупное обновление <strong>SkyMonitor v1.1.0</strong> — стеклянные темы «Кодо», масло ДВС, муфта AWD %, пропуски Ц1–Ц4 и экспресс-проверка авто.
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span><span class="brand-sibir">Сибир</span><span class="brand-um">Ум</span></span>
+        <span class="brand-tag">SkyMonitor v1.1.0</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/skymonitor/">SkyMonitor</a>
+        <a href="/blog/" class="active">Гайды Mazda</a>
+        <a href="/skymonitor/#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Скачать в RuStore</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">СибирУм</a> <span>/</span> <span>Блог и гайды Mazda</span>
+    </nav>
+
+    <div class="pill-row">
+      <span class="pill">База знаний Mazda Skyactiv</span>
+      <span class="pill pill-gold">Обновлено к зиме 2026–2027</span>
+    </div>
+    <h1>Технические гайды для владельцев Mazda: Android Auto, АКПП, i-Stop и OBD-II</h1>
+    <p class="lead">
+      Практические разборы реальных параметров ЭБУ Mazda CX-5, Mazda 6, Mazda 3, CX-30 и CX-9: без домыслов, с точными адресами блоков CAN, температурными порогами и проверкой адаптеров ELM327.
+    </p>
+
+    <div class="grid-3" style="margin-top:26px">
+      <article class="card">
+        <span class="pill" style="margin-bottom:10px;display:inline-block">Гайд #1 · 5 мин</span>
+        <h3><a href="/blog/temperatura-akpp-mazda-android-auto/">Температура АКПП Mazda CX-5 в Android Auto без прошивки ГУ</a></h3>
+        <p>Почему штатная приборка скрывает перегрев и недогрев коробки Skyactiv-Drive, чем отличается прогрев ATF от ОЖ зимой и как вывести блок <code>7E1</code> на штатный экран.</p>
+        <p><a href="/blog/temperatura-akpp-mazda-android-auto/">Читать гайд →</a></p>
+      </article>
+
+      <article class="card">
+        <span class="pill" style="margin-bottom:10px;display:inline-block">Гайд #2 · 5 мин</span>
+        <h3><a href="/blog/pochemu-ne-rabotaet-istop-mazda-zimoj/">Почему не работает i-Stop на Mazda зимой: 4 главных датчика ЭБУ</a></h3>
+        <p>Точные пороги заряда батареи SOC (≥ 75%), просадки напряжения при старте EFB-аккумулятора, прогрева ОЖ/АКПП и простой чек-лист диагностики без сервиса.</p>
+        <p><a href="/blog/pochemu-ne-rabotaet-istop-mazda-zimoj/">Читать гайд →</a></p>
+      </article>
+
+      <article class="card">
+        <span class="pill" style="margin-bottom:10px;display:inline-block">Гайд #3 · 6 мин</span>
+        <h3><a href="/blog/vybor-elm327-i-tpms-mazda-skyactiv/">Какой ELM327 выбрать для Mazda Skyactiv, TPMS 433 МГц и Mode 06</a></h3>
+        <p>Разбор чипов PIC18F25K80, Vgate BLE, vLinker и подделок v2.1, работа прямых датчиков давления шин зимой и экспресс-проверка пропусков и пробега.</p>
+        <p><a href="/blog/vybor-elm327-i-tpms-mazda-skyactiv/">Читать гайд →</a></p>
+      </article>
+    </div>
+
+    <section class="cta-banner">
+      <div>
+        <h3>Все эти параметры на одном экране — в SkyMonitor v1.1.0</h3>
+        <p>Профиль Mazda уже настроен из коробки: без поиска PID-формул, с бесплатным тестером адаптера и 3D-шинами TPMS.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/skymonitor/">О приложении SkyMonitor</a>
+        <a class="btn btn-secondary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">RuStore</a>
+      </div>
+    </section>
+
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Главная СибирУм</a>
+        <a href="/skymonitor/">SkyMonitor — для Mazda</a>
+        <a href="/blog/">Блог и гайды Mazda</a>
+        <a href="/privacy-skymonitor">Политика конфиденциальности</a>
+        <a href="/terms">Пользовательское соглашение</a>
+        <a href="mailto:m-it-simple@yandex.ru">Поддержка: m-it-simple@yandex.ru</a>
+      </div>
+      <div>© 2026 СибирУм · ИП Смирнов Александр Сергеевич · ИНН 550313837956 · ОГРНИП 326554300118131 · Омская область</div>
+      <div class="disclaimer">SkyMonitor — неофициальное программное обеспечение для диагностики через OBD-II. Не связано с Mazda Motor Corporation. Все упомянутые товарные знаки принадлежат их правообладателям.</div>
+    </footer>
+  </main>
+
+  <script src="/assets/js/holiday.js" defer></script>
+</body>
+</html>
