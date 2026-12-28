@@ -24,6 +24,158 @@
   <meta name="twitter:image" content="https://sibirum.ru/assets/img/og-skymonitor-ny.jpg" />
 
   <link rel="stylesheet" href="/assets/css/skymonitor.css" />
+  <style>
+    /* Адаптация 3 широкоформатных панелей (16:10) и блока подробной инструкции #manual */
+    #visuals .visual-card img.mode-panel-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .manual-intro {
+      color: #94a3b8;
+      margin: 0 0 20px;
+      max-width: 860px;
+    }
+    .manual-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .manual-toc a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .manual-toc a:hover {
+      border-color: rgba(56, 189, 248, 0.75);
+      background: rgba(30, 58, 138, 0.45);
+    }
+    .manual-block {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .manual-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .manual-block-head h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #f8fafc;
+    }
+    .manual-diagram {
+      margin: 0 0 18px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      background: #070d1a;
+    }
+    .manual-diagram a {
+      display: block;
+    }
+    .manual-diagram img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .manual-diagram figcaption {
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .callout-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .callout-badge {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #ffffff;
+      background: #0ea5e9;
+      margin-top: 1px;
+    }
+    .callout-badge.c1 { background: #ef4444; }
+    .callout-badge.c2 { background: #0ea5e9; }
+    .callout-badge.c3 { background: #10b981; }
+    .callout-badge.c4 { background: #f59e0b; }
+    .callout-badge.c5 { background: #a855f7; }
+    .callout-badge.c6 { background: #3b82f6; }
+    .callout-badge.c7 { background: #ec4899; }
+    .callout-item strong {
+      display: block;
+      color: #f8fafc;
+      margin-bottom: 3px;
+      font-size: 0.96rem;
+    }
+    .callout-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+    }
+    .manual-tip {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.10);
+      border-left: 3px solid #38bdf8;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .manual-subdetails {
+      margin-top: 14px;
+    }
+    .manual-subdetails summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #7dd3fc;
+      padding: 8px 0;
+    }
+    @media (max-width: 640px) {
+      .manual-block { padding: 15px; }
+    }
+  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -207,6 +359,7 @@
       </a>
       <nav class="nav" aria-label="Основная навигация">
         <a href="/skymonitor/" class="active">SkyMonitor</a>
+        <a href="#manual">Инструкция</a>
         <a href="/blog/">Гайды Mazda</a>
         <a href="/skymonitor/#faq">FAQ</a>
         <a class="btn btn-primary btn-sm" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Скачать в RuStore</a>
@@ -239,7 +392,7 @@
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener" data-cta="rustore-download">Скачать в RuStore — Бесплатный старт</a>
-          <a class="btn btn-secondary" href="#setup">Инструкция за 3 минуты</a>
+          <a class="btn btn-secondary" href="#manual">Подробная инструкция</a>
           <a class="btn btn-secondary" href="#pricing">Бесплатно vs Pro (449 ₽)</a>
         </div>
         <div class="cta-note">
@@ -276,7 +429,7 @@
         </article>
         <article class="card">
           <h3>Конструктор «Мой экран» и проверка авто</h3>
-          <p>Собирайте собственную приборку до 6 нужных параметров и запускайте <strong>Экспресс-проверку авто перед покупкой</strong> (мониторы готовности ЭБУ и пробег с последнего сброса ошибок).</p>
+          <p>Собирайте собственную приборку до 6 из 28 параметров (вкл. передачу, крутящий момент, возраст АКБ и IAT2) и запускайте <strong>Экспресс-проверку авто перед покупкой</strong>.</p>
         </article>
         <article class="card">
           <h3>Голос за рулём и анализатор CSV</h3>
@@ -289,24 +442,30 @@
       <h2>Три режима работы: Android Auto, 3D-телеметрия и «Приборка»</h2>
       <div class="grid-3">
         <figure class="visual-card" style="margin:0">
-          <img src="/assets/img/skymonitor-cabin-kodo.jpg" alt="SkyMonitor на экране Android Auto в ночном салоне" width="640" height="1138" loading="lazy" />
+          <a href="/assets/img/site_mode1_android_auto.png" target="_blank" rel="noopener">
+            <img class="mode-panel-img" src="/assets/img/site_mode1_android_auto.png" alt="SkyMonitor в Android Auto: реальные экраны Mazda 6 (2 окна Coolwalk) и Mazda CX-5 (1 окно со сводкой)" width="1200" height="750" loading="lazy" />
+          </a>
           <figcaption class="visual-card-body">
             <h3>Android Auto (2 окна и полный экран)</h3>
-            <p>Навигатор слева, температура АКПП, ОЖ и передача справа. Управление штатной шайбой и кнопками на руле.</p>
+            <p>Реальные экраны Mazda 6 и CX-5: навигатор слева, телеметрия справа — либо 1 окно со сводкой. Управление шайбой и кнопками на руле без прерывания музыки.</p>
           </figcaption>
         </figure>
         <figure class="visual-card" style="margin:0">
-          <img src="/assets/img/skymonitor-awd-tpms.jpg" alt="3D-схема полного привода AWD и шин TPMS в SkyMonitor" width="640" height="1138" loading="lazy" />
+          <a href="/assets/img/site_mode2_3d_telemetry.png" target="_blank" rel="noopener">
+            <img class="mode-panel-img" src="/assets/img/site_mode2_3d_telemetry.png" alt="Реальная 3D-телеметрия Mazda в SkyMonitor: TPMS с полным приводом AWD, пропуски Ц1-Ц4 и дуговые приборы АКПП/ОЖ" width="1200" height="750" loading="lazy" />
+          </a>
           <figcaption class="visual-card-body">
-            <h3>3D-шины TPMS и полный привод AWD</h3>
-            <p>Живое давление и температура 4 колёс зимой, предупреждение о проколе и реальная тяга муфты AWD.</p>
+            <h3>3D-телеметрия: TPMS, AWD и Kodo</h3>
+            <p>Живое давление и температура 4 колёс, кардан и тяга муфты i-Activ AWD, цилиндры Ц1–Ц4 с маслом ДВС и дуговые приборы АКПП / ОЖ в стиле Kodo.</p>
           </figcaption>
         </figure>
         <figure class="visual-card" style="margin:0">
-          <img src="/assets/img/skymonitor-light-kodo.jpg" alt="Светлая тема Светлый Кодо для дневной езды и Приборки" width="640" height="1138" loading="lazy" />
+          <a href="/assets/img/site_mode3_priborka.png" target="_blank" rel="noopener">
+            <img class="mode-panel-img" src="/assets/img/site_mode3_priborka.png" alt="Режим Приборка и офлайн-диагностика SkyMonitor на смартфоне: просадка стартера, пропуски, ОДО и графики CSV" width="1200" height="750" loading="lazy" />
+          </a>
           <figcaption class="visual-card-body">
-            <h3>«Светлый Кодо» и «Приборка»</h3>
-            <p>Контрастная дневная графика и полноэкранный режим для смартфона, WIZCAR, Carlinkit и Android-магнитол.</p>
+            <h3>«Приборка» и офлайн-диагностика</h3>
+            <p>Полноэкранная приборка для смартфона, WIZCAR и Android-магнитол, плюс просадка АКБ (250 мс), i-Stop, журнал пусков и графики поездок CSV в телефоне.</p>
           </figcaption>
         </figure>
       </div>
@@ -322,7 +481,7 @@
             <div class="price-sub">Без рекламы, без регистрации, без скрытых списаний</div>
           </div>
           <ul>
-            <li><strong>4 цельных экрана</strong> в Android Auto без замков внутри карточек (Крупно, Шины TPMS, Сводка 2×2, ДВС)</li>
+            <li><strong>4 цельных экрана</strong> в Android Auto без замков внутри карточек (Крупно, Шины TPMS, Сводка 2×2, ДВС) + экран «Часы» без ELM327</li>
             <li><strong>Базовый экран TPMS:</strong> давление, температура 4 колёс, смена осей и голосовой сигнал при падении давления</li>
             <li>Текущая скорость, ОЖ, обороты, напряжение АКБ и остаток топлива в литрах</li>
             <li><strong>Тестер адаптера за 3 секунды</strong> — сразу проверяет блоки 7E1 и TPMS вашей Mazda</li>
@@ -342,10 +501,10 @@
             <li><strong>АКПП Skyactiv-Drive (7E1):</strong> температура масла ATF, передача D1–D6, Lock-Up и голосовые сигналы прогрева 40 °C / перегрева</li>
             <li><strong>Масло ДВС (EOT), муфта AWD % и ОДО:</strong> полный контроль двигателя и полного привода</li>
             <li><strong>Диагностика i-Stop и АКБ:</strong> светофор 4 условий ЭБУ (SOC %, просадка min В при старте, ток и t° батареи)</li>
-            <li><strong>Пропуски Ц1–Ц4 (Mode 06)</strong> + ТНВД, STFT/LTFT, откаты УОЗ, катализатор и сажевый DPF</li>
+            <li><strong>Пропуски Ц1–Ц4 (Mode 06)</strong> + ТНВД, STFT/LTFT, УОЗ / детонация, катализатор и сажевый DPF</li>
             <li><strong>Расширенный TPMS Pro:</strong> перестановка любых колёс, профили ID лето/зима и 2-сек опрос подкачки</li>
             <li><strong>Экспресс-проверка авто</strong>, расшифровка и сброс Check Engine (Mode 04), запись и анализ поездок CSV</li>
-            <li><strong>Все 6 тем оформления</strong> (включая «Кодо» и «Светлый Кодо»), конструктор «Мой экран» и автолистание</li>
+            <li><strong>Все 6 тем оформления</strong> (включая «Кодо» и «Светлый Кодо»), конструктор «Мой экран» (28 датчиков) и автолистание</li>
           </ul>
           <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Скачать и открыть Pro в RuStore</a>
         </div>
@@ -443,7 +602,7 @@
     </section>
 
     <section id="setup">
-      <h2>Инструкция: запуск SkyMonitor в Android Auto за 3 минуты</h2>
+      <h2>Быстрый старт в Android Auto за 3 минуты</h2>
       <div class="steps">
         <div class="step">
           <div class="step-num">1</div>
@@ -466,6 +625,284 @@
           <p>В меню <em>«Настройка панели запуска»</em> отметьте SkyMonitor. Для смартфонов Samsung дополнительно поставьте Батарея → «Не ограничено».</p>
         </div>
       </div>
+    </section>
+
+    <section id="manual">
+      <h2>Подробная инструкция: все экраны, кнопки и настройки</h2>
+      <p class="manual-intro">
+        Наглядный справочник по всем элементам интерфейса <strong>SkyMonitor v1.1</strong> — от кнопок управления на штатном экране Mazda до замера просадки АКБ, настройки геометрии Android Auto и анализа CSV-логов. Нажмите на любую схему, чтобы открыть её в полном размере.
+      </p>
+
+      <nav class="manual-toc" aria-label="Разделы инструкции">
+        <a href="#manual-aa">1. Кнопки в Android Auto</a>
+        <a href="#manual-home">2. Вкладка «Главная» и «Приборка»</a>
+        <a href="#manual-diag">3. «Диагностика» (АКБ, Ц1–Ц4, CSV)</a>
+        <a href="#manual-settings">4. «Экран AA» и «Настройки»</a>
+      </nav>
+
+      <!-- БЛОК 1: ANDROID AUTO -->
+      <article class="manual-block" id="manual-aa">
+        <div class="manual-block-head">
+          <h3>1. Управление на экране Android Auto (Mazda Connect)</h3>
+          <span class="pill">Шайба • Кнопки на руле • Голос</span>
+        </div>
+        <figure class="manual-diagram">
+          <a href="/assets/img/guide_01_android_auto_controls.png" target="_blank" rel="noopener">
+            <img src="/assets/img/guide_01_android_auto_controls.png" alt="Схема 1: назначение кнопок SkyMonitor на экране Android Auto Mazda" width="1280" height="760" loading="lazy" />
+          </a>
+          <figcaption>Схема 1. Полноэкранный режим Android Auto на Mazda CX-5. Все кнопки доступны штатной шайбой и кнопками на руле (нажмите на схему для увеличения).</figcaption>
+        </figure>
+        <ul class="callout-grid">
+          <li class="callout-item">
+            <span class="callout-badge c1">1</span>
+            <div>
+              <strong>Очередь экранов</strong>
+              <p>Открывает список всех включённых экранов телеметрии и вкладку с текстовыми показаниями датчиков для мгновенного перехода к нужному экрану.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c2">2</span>
+            <div>
+              <strong>Текстовая сводка слева (1 окно)</strong>
+              <p>В полноэкранном режиме показывает живую строку: давление всех 4 шин (или АКПП/ОЖ), вольтаж и SOC АКБ, остаток в баке «до полного» и статус <code>i-Stop</code>.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c3">3</span>
+            <div>
+              <strong>Кнопка Play (и двойной клик ▶▶)</strong>
+              <p>Одиночное нажатие зачитывает голосом сводку (или включает/ставит на паузу автолистание — настраивается в приложении). <strong>Двойное нажатие ▶▶</strong> переключает действие этой кнопки прямо на ходу. Музыка при этом не перехватывается.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c4">4</span>
+            <div>
+              <strong>Назад / Вперёд (и кнопки на руле)</strong>
+              <p>Листают экраны SkyMonitor по кругу. В режиме 2 окон (рядом с навигатором) те же кнопки переключения треков на руле Mazda листают приборы, не отвлекая от дороги.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c5">5</span>
+            <div>
+              <strong>1 окно + Текст (поля 0%)</strong>
+              <p>Переводит графику в режим 1 окна без боковых полей и включает текстовую сводку слева. Повторное нажатие скрывает или возвращает текст (удобно для чистых «Часов»).</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c6">6</span>
+            <div>
+              <strong>2 окна (поля 4% / 12% / 18% / 24%)</strong>
+              <p>Включает компактный режим для плитки Coolwalk рядом с картой и по кругу листает ширину боковых полей, чтобы карточки не обрезались краями на экранах от 7" до 10.25".</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c7">7</span>
+            <div>
+              <strong>Микрофон и Автолистание</strong>
+              <p><strong>Микрофон</strong> — озвучка сводки с мягким приглушением музыки (audio ducking). <strong>Круговые стрелки</strong> — включение/пауза автоматического листания экранов каждые 5–12 сек (Pro).</p>
+            </div>
+          </li>
+        </ul>
+        <div class="manual-tip">
+          <strong>Подсказка для широкого экрана 10.25" (CX-5 / Mazda 6):</strong> чтобы вывести SkyMonitor в правую плитку Coolwalk рядом с навигатором, перейдите шайбой в правое окно медиа и нажмите <code>…</code> в правом верхнем углу → <strong>SkyMonitor</strong>. Если используете <strong>Headswap</strong> на китайской CX-5 (ГУ KBST-669C0), оптимальные параметры: прямой проброс, <code>1728×648</code>, <code>180 dpi</code> и поля <strong>4% (10.25")</strong> в SkyMonitor.
+        </div>
+      </article>
+
+      <!-- БЛОК 2: ГЛАВНАЯ И ПРИБОРКА -->
+      <article class="manual-block" id="manual-home">
+        <div class="manual-block-head">
+          <h3>2. Вкладка «Главная» и полноэкранная «Приборка»</h3>
+          <span class="pill">Ежедневный контроль • WIZCAR • Android-ГУ</span>
+        </div>
+        <figure class="manual-diagram">
+          <a href="/assets/img/guide_02_home_tab.png" target="_blank" rel="noopener">
+            <img src="/assets/img/guide_02_home_tab.png" alt="Схема 2: элементы вкладки Главная в приложении SkyMonitor" width="1280" height="760" loading="lazy" />
+          </a>
+          <figcaption>Схема 2. Вкладка «Главная» на смартфоне (тёмная тема синхронизирована с темой «Кодо» в автомобиле).</figcaption>
+        </figure>
+        <ul class="callout-grid">
+          <li class="callout-item">
+            <span class="callout-badge c1">1</span>
+            <div>
+              <strong>Профиль Mazda, тариф и статус связи</strong>
+              <p>Показывает выбранную модель (влияет на объём бака в литрах), значок <code>PRO</code> / <code>FREE</code> и живой статус: <em>Онлайн BT</em>, <em>Онлайн BLE</em>, <em>Онлайн Wi-Fi</em> или <em>ДЕМО</em>.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c2">2</span>
+            <div>
+              <strong>Текущий адаптер и кнопка «Сменить»</strong>
+              <p>Показывает имя сохранённого адаптера ELM327 и тип транспорта. Нажатие «Сменить» останавливает текущее подключение и сразу переводит к выбору другого адаптера.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c3">3</span>
+            <div>
+              <strong>Подключиться / Отключить</strong>
+              <p>При подключении к Android Auto связь поднимается автоматически. Кнопка нужна для ручного старта на смартфоне или принудительного разрыва связи. <em>Важно:</em> адаптеры без аппаратного автосна на длительной стоянке вынимайте из разъёма.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c4">4</span>
+            <div>
+              <strong>Кнопка «Приборка» (полный экран)</strong>
+              <p>Разворачивает приборы на 100% экрана в альбомном или портретном виде — идеально для смартфона на держателе, приставок WIZCAR / Carlinkit и Android-магнитол. Внутри «Приборки» есть быстрый опрос (~2 Гц), кнопка поворота <code>↻</code>, скрытия панели <code>❯</code>, микрофон голосовых команд и переключатель системных кнопок Android (<code>Нав ✓/✕</code>).</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c5">5</span>
+            <div>
+              <strong>Живое превью экрана Android Auto</strong>
+              <p>Точная копия картинки, которая прямо сейчас транслируется на экран автомобиля. Поддерживает свайпы влево и вправо пальцем.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c6">6</span>
+            <div>
+              <strong>Чипы экранов и «Демо-режим»</strong>
+              <p>Быстрое переключение любого экрана одним касанием. Ниже под превью расположен тумблер <strong>«Демо-режим»</strong> — позволяет спокойно проверить все экраны и темы дома без автомобиля.</p>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- БЛОК 3: ДИАГНОСТИКА -->
+      <article class="manual-block" id="manual-diag">
+        <div class="manual-block-head">
+          <h3>3. Вкладка «Диагностика»: Текущая · Сервис · Журнал</h3>
+          <span class="pill">АКБ 250 мс • Mode 06 • i-Stop • CSV</span>
+        </div>
+        <figure class="manual-diagram">
+          <a href="/assets/img/guide_03_diagnostics_tabs.png" target="_blank" rel="noopener">
+            <img src="/assets/img/guide_03_diagnostics_tabs.png" alt="Схема 3: вкладка Диагностика (Текущая и Журнал CSV) в SkyMonitor" width="1280" height="760" loading="lazy" />
+          </a>
+          <figcaption>Схема 3. Три раздела диагностики: «Текущая» (слева), «Журнал» с записью и анализом CSV (справа) и «Сервис» (Check Engine, проверка авто и тест ELM327).</figcaption>
+        </figure>
+        <ul class="callout-grid">
+          <li class="callout-item">
+            <span class="callout-badge c1">1</span>
+            <div>
+              <strong>Три подвкладки (запоминаются)</strong>
+              <p><strong>Текущая</strong> — пуск АКБ, цилиндры Ц1–Ц4, масло, AWD, ОДО и светофор i-Stop. <strong>Сервис</strong> — Check Engine, Экспресс-проверка авто, Тест ELM327 и Скан TPMS. <strong>Журнал</strong> — запись/графики CSV, моточасы масла и история пусков АКБ.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c2">2</span>
+            <div>
+              <strong>Пуск и здоровье АКБ (захват 250 мс)</strong>
+              <p>Фиксирует напряжение <em>До пуска</em> (под нагрузкой включённого зажигания) и реальное дно <em>Просадки</em> на стартере: <strong>≥ 10,6 В</strong> — норма, <strong>9,5–10,5 В</strong> — подзарядить до морозов, <strong>&lt; 9,5 В</strong> — красная зона риска. Кнопка «На экран →» выводит АКБ Pro в авто.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c3">3</span>
+            <div>
+              <strong>Пропуски Ц1–Ц4, Масло, AWD, ОДО и i-Stop</strong>
+              <p>Цилиндры показаны так, как они стоят под капотом (слева ремень ГРМ → Ц1–Ц4 → справа АКПП): крупно — за текущую поездку, <code>10п</code> — среднее за 10 поездок (до 30 без перекоса одного цилиндра — норма Skyactiv-G). Ниже — <strong>светофор 4 причин i-Stop</strong> (можно свернуть кнопкой «Скрыть», если i-Stop отключён).</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c4">4</span>
+            <div>
+              <strong>Потоковая запись поездки в CSV</strong>
+              <p>Записывает 45 параметров (АКПП, ОЖ, масло, AWD, 4 колеса TPMS, пропуски, коррекции, просадка АКБ) с шагом ~2 сек и автосбросом на диск каждые 5 строк — данные не теряются при звонках или свёртывании.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c5">5</span>
+            <div>
+              <strong>Встроенные «Графики анализа» (офлайн)</strong>
+              <p>Без компьютера и Excel рассчитывает пробег, потраченные литры, средний расход, пики температур, min просадку АКБ и рисует 3 интерактивных графика: <code>t° ДВС/АКПП/Масло</code>, <code>АКБ (В)</code> и <code>Км/AWD</code>.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c6">6</span>
+            <div>
+              <strong>Выгрузка без адаптера + Моточасы масла</strong>
+              <p>Кнопки <strong>«В Загрузки»</strong> (папка <code>Загрузки/SkyMonitor/</code>) и <strong>«Поделиться»</strong> работают дома без машины. Ниже в «Журнале» ведётся автоматический счётчик моточасов масла (200 / 250 / 300 ч) и гистограмма последних утренних пусков АКБ.</p>
+            </div>
+          </li>
+        </ul>
+        <div class="manual-tip">
+          <strong>Как правильно замерить просадку стартера АКБ:</strong> нажмите кнопку <strong>Start</strong> дважды <em>без педали тормоза</em> (включится зажигание при RPM = 0), подождите 2–3 секунды, пока SkyMonitor подключится к ELM327, и затем заведите двигатель — быстрый 250-мс цикл поймает обе цифры (до пуска и точное дно просадки).
+        </div>
+        <details class="manual-subdetails">
+          <summary>Что находится в подвкладке «Сервис» (Check Engine и Экспресс-проверка авто) ▾</summary>
+          <ul class="callout-grid" style="margin-top:10px">
+            <li class="callout-item">
+              <span class="callout-badge c1">A</span>
+              <div>
+                <strong>Диагностика Check Engine (Mode 03 / 07 / 04)</strong>
+                <p>Кнопка <strong>«Сканировать»</strong> читает активные и ожидающие коды ЭБУ. В Pro открывается русская расшифровка, стоп-кадр ошибки (Mode 02: обороты, скорость, нагрузка, смесь в момент сбоя) и безопасный сброс (выполнять на заглушённом моторе с включённым зажиганием).</p>
+              </div>
+            </li>
+            <li class="callout-item">
+              <span class="callout-badge c2">B</span>
+              <div>
+                <strong>Экспресс-проверка авто (5 сек)</strong>
+                <p>Незаменима при покупке Mazda с пробегом: проверяет пробег после последнего сброса ЭБУ (<code>0131</code>), пробег с горящим Check Engine (<code>0121</code>), статус 6 мониторов самодиагностики (<code>0101</code>), реальный пробег ОДО (<code>22DD01</code>) и пропуски Ц1–Ц4. Отчёт копируется в буфер одной кнопкой.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- БЛОК 4: ЭКРАН AA И НАСТРОЙКИ -->
+      <article class="manual-block" id="manual-settings">
+        <div class="manual-block-head">
+          <h3>4. Вкладки «Экран AA» и «Настройки» (подгонка, темы и адаптер)</h3>
+          <span class="pill">6 тем • 28 датчиков • Профили TPMS</span>
+        </div>
+        <figure class="manual-diagram">
+          <a href="/assets/img/guide_04_aa_screen_and_settings.png" target="_blank" rel="noopener">
+            <img src="/assets/img/guide_04_aa_screen_and_settings.png" alt="Схема 4: настройка геометрии и тем на вкладке Экран AA и тестер ELM327" width="1280" height="760" loading="lazy" />
+          </a>
+          <figcaption>Схема 4. Вкладка «Экран AA» с живым превью (слева) и блок «Тестер ELM327 / Скан TPMS» с выгрузкой лога (справа).</figcaption>
+        </figure>
+        <ul class="callout-grid">
+          <li class="callout-item">
+            <span class="callout-badge c1">1</span>
+            <div>
+              <strong>Закреплённое мини-превью AA</strong>
+              <p>Остаётся вверху экрана при прокрутке: любое изменение полей, темы или флага сводки сразу видно в реальном времени.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c2">2</span>
+            <div>
+              <strong>Боковые поля 0% / 4% / 12% / 18% / 24%</strong>
+              <p><strong>0%</strong> — полный экран (1 окно); <strong>4% (10.25")</strong> — широкие ГУ CX-5 / Mazda 6; <strong>12%</strong> — штатные 8" экраны с нижней панелью; <strong>18–24%</strong> — узкая плитка Coolwalk или вертикальная панель слева.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c3">3</span>
+            <div>
+              <strong>Безопасная зона (2 экрана)</strong>
+              <p>Поднимает карточки выше нижних кнопок плеера Coolwalk (Play / Назад / Вперёд), чтобы они никогда не перекрывали цифры.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c4">4</span>
+            <div>
+              <strong>6 тем, конструктор и пресеты экранов</strong>
+              <p>6 тем приборки (<em>Макс. яркий, Контраст, Ночь, Спорт, Кодо, Светлый Кодо</em>) + автосинхронизация темы смартфона. Ниже раскрываются: <strong>Конструктор «Мой экран»</strong> (2–6 из 28 датчиков, с автоскрытием неподдерживаемых ЭБУ), <strong>Экраны AA</strong> с запоминанием вашего набора <strong>«В дорогу (N)»</strong>, автолистание, озвучка и редкое обновление (14 сек).</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c5">5</span>
+            <div>
+              <strong>«Тест (3 сек)» и «Скан TPMS»</strong>
+              <p>«Тест (3 сек)» сразу проверяет прошивку адаптера и поддержку блоков ДВС, АКПП (7E1) и кузова (выявляет урезанные клоны v2.1). «Скан TPMS» ищет блок шин по всем шинам CAN и проверяет расширенные датчики машины.</p>
+            </div>
+          </li>
+          <li class="callout-item">
+            <span class="callout-badge c6">6</span>
+            <div>
+              <strong>Лог подключения и вкладка «Настройки»</strong>
+              <p>Кнопки <strong>«В Загрузки»</strong> и <strong>«Поделиться»</strong> сохраняют технический лог без VIN и GPS. Во вкладке <strong>«Настройки»</strong> также доступны: выбор транспорта (<em>Классик / BLE Vgate / Wi-Fi</em>), модель Mazda, <strong>Калибровка колёс TPMS</strong> (перестановка любых колёс с привязкой ID лето/зима), запуск Мастера и проверка батареи без ограничений.</p>
+            </div>
+          </li>
+        </ul>
+      </article>
     </section>
 
     <section id="guides">
