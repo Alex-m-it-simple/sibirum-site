@@ -1,1 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Настройка Headswap и Android Auto на экране 10.25" (китайская Mazda CX-5) — SkyMonitor · СибирУм</title>
+  <meta name="description" content="Эталонные настройки Headswap для китайских Mazda CX-5 (ГУ KBST-669C0 / KBST-41-47-M5, экран 10.25&quot;): разрешение 1728×648, 180 dpi, прямой проброс, вывод виджета SkyMonitor рядом с навигатором и поля 0–24%." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://sibirum.ru/skymonitor/headswap-1025/" />
 
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="СибирУм — SkyMonitor" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Настройка Headswap и Android Auto на экране 10.25&quot; (Mazda CX-5 Китай)" />
+  <meta property="og:description" content="Проверенные параметры Headswap (1728×648, 180 dpi, прямой проброс) и пошаговая инструкция по выводу телеметрии SkyMonitor справа рядом с навигатором." />
+  <meta property="og:url" content="https://sibirum.ru/skymonitor/headswap-1025/" />
+  <meta property="og:image" content="https://sibirum.ru/assets/img/og-skymonitor-ny.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="stylesheet" href="/assets/css/skymonitor.css" />
+  <style>
+    :root { --topbar-h: 88px; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--topbar-h); }
+    section[id], article[id] { scroll-margin-top: var(--topbar-h); }
+
+    .hs-hero {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .hs-hero h1 {
+      margin: 12px 0 12px;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.22;
+      color: #f8fafc;
+    }
+    .hs-lead {
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1.62;
+      margin: 0 0 18px;
+      max-width: 820px;
+    }
+    .hs-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin: 16px 0 20px;
+    }
+    .hs-spec-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .hs-spec-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .hs-spec-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+    .hs-spec-sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .hs-tip {
+      margin: 16px 0 0;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(14, 165, 233, 0.12);
+      border-left: 3px solid #38bdf8;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    .hs-panel {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+    .hs-panel h2 {
+      margin-top: 0;
+    }
+    .hs-panel p {
+      color: #cbd5e1;
+      line-height: 1.62;
+    }
+    @media (max-width: 720px) {
+      .topbar .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      .topbar .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 8px;
+        padding-bottom: 2px;
+      }
+      .topbar .nav::-webkit-scrollbar { display: none; }
+      .topbar .nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .hs-hero, .hs-panel { padding: 18px; }
+      .cta-row { display: flex; flex-direction: column; align-items: stretch; }
+      .cta-row .btn, .cta-banner .btn { width: 100%; justify-content: center; text-align: center; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "СибирУм", "item": "https://sibirum.ru/" },
+          { "@type": "ListItem", "position": 2, "name": "SkyMonitor — для Mazda", "item": "https://sibirum.ru/skymonitor/" },
+          { "@type": "ListItem", "position": 3, "name": "Настройка Headswap 10.25\"", "item": "https://sibirum.ru/skymonitor/headswap-1025/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Настройка Headswap и SkyMonitor на экране 10.25 дюйма (китайская Mazda CX-5)",
+        "description": "Эталонные настройки Headswap для ГУ KBST-669C0 (KBST-41-47-M5) и вывод виджета SkyMonitor в правую плитку Android Auto 10.25 дюйма.",
+        "totalTime": "PT3M",
+        "step": [
+          { "@type": "HowToStep", "name": "Задайте эталонные параметры Headswap", "text": "Выберите режим «Прямой проброс», разрешение 1728×648 (8:3) и плотность 180 dpi. При блёклой картинке переключите «Цветовой диапазон» (Полный / Ограниченный)." },
+          { "@type": "HowToStep", "name": "Включите ярлык SkyMonitor в Android Auto", "text": "Настройки телефона → Android Auto → нажмите 10 раз на «Версия» → Для разработчиков → включите «Неизвестные источники», затем отметьте SkyMonitor в «Настройке панели запуска»." },
+          { "@type": "HowToStep", "name": "Выставьте боковые поля 4% в SkyMonitor", "text": "В приложении откройте «Экран AA → Геометрия экрана» и выберите 4% (10.25\"). Для узкой плитки Coolwalk используйте 18–24%." },
+          { "@type": "HowToStep", "name": "Выведите виджет справа от навигатора", "text": "Перейдите шайбой в правую плитку медиа, нажмите «…» в правом верхнем углу и выберите SkyMonitor." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Какое разрешение и DPI ставить в Headswap для Mazda CX-5 10.25 дюйма?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Для штатного ГУ KBST-669C0 (KBST-41-47-M5) эталонные настройки: режим «Прямой проброс», разрешение 1728×648 (8:3) и плотность 180 dpi." }
+          },
+          {
+            "@type": "Question",
+            "name": "Почему картинка через Headswap выглядит блёклой?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Переключите в настройках Headswap параметр «Цветовой диапазон» (Полный / Ограниченный) — глубокий чёрный фон и контрастность шрифтов восстановятся." }
+          },
+          {
+            "@type": "Question",
+            "name": "Работают ли радио, музыка и навигатор одновременно со SkyMonitor?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Да. SkyMonitor не перехватывает медиапоток — вы слушаете радио или музыку (в т.ч. через Headswap), ведёте маршрут и одновременно видите датчики." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="ny-mode">
+  <canvas id="ny-snow" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span><span class="brand-sibir">Сибир</span><span class="brand-um">Ум</span></span>
+        <span class="brand-tag">SkyMonitor v1.1.0</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/skymonitor/">SkyMonitor</a>
+        <a href="/skymonitor/#real-charts">Графики</a>
+        <a href="/skymonitor/#manual">Инструкция</a>
+        <a href="/skymonitor/headswap-1025/" class="active">10.25" Headswap</a>
+        <a href="/blog/">Гайды Mazda</a>
+        <a href="/skymonitor/#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener noreferrer">Скачать в RuStore</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">СибирУм</a> <span>/</span> <a href="/skymonitor/">SkyMonitor — для Mazda</a> <span>/</span> <span>Headswap и экран 10.25"</span>
+    </nav>
+
+    <section class="hs-hero">
+      <div class="pill-row">
+        <span class="pill pill-gold">Шпаргалка SkyMonitor v1.1.0</span>
+        <span class="pill">Mazda CX-5 (Китай) · 10.25"</span>
+        <span class="pill pill-green">ГУ KBST-669C0 / KBST-41-47-M5</span>
+      </div>
+      <h1>Настройка Headswap и Android Auto на экране 10.25"</h1>
+      <p class="hs-lead">
+        Проверенные параметры для широкого экрана 10.25" на китайских Mazda CX-5: чёткая графика без «мыла», глубокий чёрный цвет в темах «Кодо» и аккуратный вывод телеметрии SkyMonitor в правую плитку Coolwalk рядом с навигатором.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener noreferrer">Скачать SkyMonitor в RuStore</a>
+        <a class="btn btn-secondary" href="/skymonitor/#real-charts">Примеры графиков</a>
+        <a class="btn btn-secondary" href="/skymonitor/#manual">Полная инструкция</a>
+      </div>
+    </section>
+
+    <section class="hs-panel" id="headswap-params">
+      <h2>1. Эталонные параметры Headswap для ГУ 10.25"</h2>
+      <p>
+        Эти значения проверены на штатных головных устройствах <code>KBST-669C0</code> (<code>KBST-41-47-M5</code>) — они дают точное соотношение сторон <code>8:3</code> без растяжения шрифтов и обрезки краёв:
+      </p>
+      <div class="hs-spec-grid">
+        <div class="hs-spec-card">
+          <div class="hs-spec-label">Режим вывода</div>
+          <div class="hs-spec-val">Прямой проброс</div>
+          <div class="hs-spec-sub">Минимальная задержка и чёткий текст без пережатия</div>
+        </div>
+        <div class="hs-spec-card">
+          <div class="hs-spec-label">Разрешение</div>
+          <div class="hs-spec-val">1728 × 648</div>
+          <div class="hs-spec-sub">Родная пропорция 8:3 для широкого экрана 10.25"</div>
+        </div>
+        <div class="hs-spec-card">
+          <div class="hs-spec-label">Плотность</div>
+          <div class="hs-spec-val">180 dpi</div>
+          <div class="hs-spec-sub">Идеальный масштаб плиток навигатора и виджета</div>
+        </div>
+        <div class="hs-spec-card">
+          <div class="hs-spec-label">Поля в SkyMonitor</div>
+          <div class="hs-spec-val">4% (10.25")</div>
+          <div class="hs-spec-sub">Вкладка «Экран AA → Геометрия экрана»</div>
+        </div>
+      </div>
+      <div class="hs-tip">
+        <strong>Картинка выглядит блёклой или сероватой?</strong> Откройте настройки Headswap и переключите пункт
+        <strong>«Цветовой диапазон»</strong> (<em>Полный / Ограниченный</em>). Контрастность чёрного фона тем «Кодо» и яркость цифр сразу восстановятся.
+      </div>
+    </section>
+
+    <section class="hs-panel" id="right-tile">
+      <h2>2. Как вывести SkyMonitor в правую плитку рядом с навигатором</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Включите ярлык в Android Auto</h3>
+          <p>На смартфоне: <em>Настройки → Android Auto → нажмите 10 раз на «Версия» → Меню ⋮ → Для разработчиков → включите «Неизвестные источники»</em>, затем отметьте SkyMonitor в «Настройке панели запуска».</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Откройте режим 2 окон (Coolwalk)</h3>
+          <p>На экране машины слева откройте ваш навигатор (Яндекс / 2ГИС / Google), а справа останется плитка медиа/музыки.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Выберите SkyMonitor через «…»</h3>
+          <p>Перейдите шайбой Mazda Connect в правую плитку медиа, нажмите кнопку <code>…</code> в её правом верхнем углу и выберите <strong>SkyMonitor</strong>.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Подгоните боковые поля</h3>
+          <p>Во вкладке <em>«Экран AA → Геометрия экрана»</em> выберите <strong>4% (10.25")</strong> либо листайте поля кнопкой «2 окна» прямо на экране автомобиля.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hs-panel" id="margins-table">
+      <h2>3. Таблица боковых полей SkyMonitor для разных экранов Mazda</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Экран и режим</th>
+              <th>Рекомендуемые поля</th>
+              <th>Когда выбирать</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Полный экран (1 окно)</strong></td>
+              <td><code>0%</code></td>
+              <td>Максимальный размер цифр во всю ширину штатного ГУ</td>
+            </tr>
+            <tr>
+              <td><strong>Широкий 10.25" (Headswap / CX-5 Китай / CX-30)</strong></td>
+              <td><code>4%</code></td>
+              <td>Эталон для 1728×648 (180 dpi) — ровные края без обрезки</td>
+            </tr>
+            <tr>
+              <td><strong>Штатный экран 8" (CX-5 / Mazda 6)</strong></td>
+              <td><code>12%</code></td>
+              <td>Аккуратные отступы при включённой «Безопасной зоне»</td>
+            </tr>
+            <tr>
+              <td><strong>Узкая плитка Coolwalk (2 окна)</strong></td>
+              <td><code>18% – 24%</code></td>
+              <td>Когда слева карта, а справа вертикальный мини-виджет с панелью</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hs-tip">
+        <strong>Музыка, радио и навигатор работают одновременно:</strong> SkyMonitor не перехватывает медиапоток — вы слушаете штатное радио или музыку через Headswap, едете по маршруту и одновременно видите телеметрию и слышите голосовые подсказки с мягким приглушением звука.
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div>
+        <h3>Попробуйте SkyMonitor v1.1.0 на своей Mazda</h3>
+        <p>Бесплатный старт навсегда (4 экрана, TPMS, ОЖ, ДВС, часы без ELM327 и 3-секундный тест адаптера). Без прошивки ГУ и без рекламы.</p>
+      </div>
+      <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener noreferrer">Открыть в RuStore</a>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Главная СибирУм</a>
+        <a href="/skymonitor/">SkyMonitor — для Mazda</a>
+        <a href="/skymonitor/#real-charts">Примеры графиков</a>
+        <a href="/blog/">Блог и гайды Mazda</a>
+        <a href="/privacy-skymonitor">Политика конфиденциальности</a>
+        <a href="/terms">Пользовательское соглашение</a>
+        <a href="mailto:m-it-simple@yandex.ru">Поддержка: m-it-simple@yandex.ru</a>
+      </div>
+      <div>© 2026 СибирУм · ИП Смирнов Александр Сергеевич · ИНН 550313837956 · ОГРНИП 326554300118131 · Омская область</div>
+      <div class="disclaimer">SkyMonitor — неофициальное программное обеспечение для диагностики через OBD-II. Не связано с Mazda Motor Corporation. Все упомянутые товарные знаки принадлежат их правообладателям.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var topbar = document.querySelector('.topbar');
+      function syncTopbarVar() {
+        if (!topbar) return;
+        var pos = window.getComputedStyle(topbar).position;
+        var h = (pos === 'sticky' || pos === 'fixed') ? (Math.ceil(topbar.getBoundingClientRect().height) + 16) : 16;
+        document.documentElement.style.setProperty('--topbar-h', h + 'px');
+      }
+      syncTopbarVar();
+      window.addEventListener('resize', syncTopbarVar, { passive: true });
+      if (topbar && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncTopbarVar).observe(topbar);
+      }
+    })();
+  </script>
+  <script src="/assets/js/holiday.js" defer></script>
+</body>
+</html>
