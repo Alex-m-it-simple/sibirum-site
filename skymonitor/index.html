@@ -212,6 +212,122 @@
       background: rgba(15, 118, 110, 0.42);
     }
 
+
+    /* === Обновлённый блок #visuals: широкий баннер 16:9 + 3 стеклянные карточки режимов === */
+    .modes-banner-wrap {
+      margin: 0 0 20px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(71, 215, 223, 0.34);
+      background: #0a141d;
+      box-shadow: 0 18px 46px -22px rgba(71, 215, 223, 0.35), 0 0 0 1px rgba(71, 215, 223, 0.08) inset;
+    }
+    .modes-banner-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .modes-banner-btn img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .modes-banner-btn:hover img {
+      transform: scale(1.01);
+    }
+    .modes-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .mode-glass-card {
+      background: linear-gradient(180deg, rgba(19, 36, 48, 0.72) 0%, rgba(10, 20, 29, 0.86) 100%);
+      border: 1px solid rgba(71, 215, 223, 0.26);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 28px -18px rgba(71, 215, 223, 0.22);
+    }
+    .mode-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mode-num {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #47d7df;
+      background: rgba(71, 215, 223, 0.14);
+      border: 1px solid rgba(71, 215, 223, 0.38);
+    }
+    .mode-glass-card h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.28;
+      color: #f4f8fa;
+    }
+    .mode-glass-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.54;
+      color: #cbd5e1;
+    }
+    .mode-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .mode-tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #99f6e4;
+      background: rgba(15, 118, 110, 0.22);
+      border: 1px solid rgba(71, 215, 223, 0.26);
+    }
+
+    /* Примечание про ИИ-визуализацию графиков CSV */
+    .charts-ai-note {
+      margin: 0 0 22px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(14, 165, 233, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      border-left: 3px solid #38bdf8;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .charts-ai-note strong {
+      color: #7dd3fc;
+    }
+
+    @media (max-width: 860px) {
+      .modes-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* === Блок «Примеры реальных графиков» (#real-charts) в тёмном стиле SkyMonitor === */
     .charts-lead {
       color: #94a3b8;
@@ -721,44 +837,62 @@
     </section>
 
     <section id="visuals">
-      <h2>Три режима работы: Android Auto, 3D-телеметрия и «Приборка»</h2>
-      <div class="grid-3">
-        <figure class="visual-card" style="margin:0">
-          <a href="/assets/img/site_mode1_android_auto.png" target="_blank" rel="noopener noreferrer">
-            <img class="mode-panel-img" src="/assets/img/site_mode1_android_auto.png" alt="SkyMonitor в Android Auto: реальные экраны Mazda 6 (2 окна Coolwalk) и Mazda CX-5 (1 окно со сводкой)" width="1200" height="750" loading="lazy" />
-          </a>
-          <figcaption class="visual-card-body">
-            <h3>Android Auto (2 окна и полный экран)</h3>
-            <p>Реальные экраны Mazda 6 и CX-5: навигатор слева, телеметрия справа — либо 1 окно со сводкой. Управление шайбой и кнопками на руле без прерывания музыки.</p>
-          </figcaption>
-        </figure>
-        <figure class="visual-card" style="margin:0">
-          <a href="/assets/img/site_mode2_3d_telemetry.png" target="_blank" rel="noopener noreferrer">
-            <img class="mode-panel-img" src="/assets/img/site_mode2_3d_telemetry.png" alt="Реальная 3D-телеметрия Mazda в SkyMonitor: TPMS с полным приводом AWD, пропуски Ц1-Ц4 и дуговые приборы АКПП/ОЖ" width="1200" height="750" loading="lazy" />
-          </a>
-          <figcaption class="visual-card-body">
-            <h3>3D-телеметрия: TPMS, AWD и Kodo</h3>
-            <p>Живое давление и температура 4 колёс, кардан и тяга муфты i-Activ AWD, цилиндры Ц1–Ц4 с маслом ДВС и дуговые приборы АКПП / ОЖ в стиле Kodo.</p>
-          </figcaption>
-        </figure>
-        <figure class="visual-card" style="margin:0">
-          <a href="/assets/img/site_mode3_priborka.png" target="_blank" rel="noopener noreferrer">
-            <img class="mode-panel-img" src="/assets/img/site_mode3_priborka.png" alt="Режим Приборка и офлайн-диагностика SkyMonitor на смартфоне: просадка стартера, пропуски, ОДО и графики CSV" width="1200" height="750" loading="lazy" />
-          </a>
-          <figcaption class="visual-card-body">
-            <h3>«Приборка» и офлайн-диагностика</h3>
-            <p>Полноэкранная приборка для смартфона, WIZCAR и Android-магнитол, плюс просадка АКБ (250 мс), i-Stop, журнал пусков и графики поездок CSV в телефоне.</p>
-          </figcaption>
-        </figure>
+      <h2>Три режима отображения телеметрии на любом экране</h2>
+      <div class="modes-banner-wrap">
+        <button type="button" class="modes-banner-btn" data-sm-zoom="/assets/img/skymonitor-3-modes-wide.jpg" aria-label="Увеличить схему трёх режимов работы SkyMonitor для Mazda">
+          <img src="/assets/img/skymonitor-3-modes-wide.jpg" alt="SkyMonitor — для Mazda v1.1: 3 режима отображения телеметрии — 1 окно Android Auto, 2 окна Split-Screen рядом с навигатором и режим Приборка на смартфоне" width="1408" height="768" loading="lazy" />
+          <span class="chart-zoom-pill">🔍 Увеличить</span>
+        </button>
+      </div>
+      <div class="modes-grid-3">
+        <article class="mode-glass-card">
+          <div class="mode-card-head">
+            <span class="mode-num">01</span>
+            <h3>Полноэкранный (1 окно AA)</h3>
+          </div>
+          <p>Крупные приборы АКПП, масла, ОЖ, 3D-шин TPMS и муфты AWD во весь штатный экран Mazda Connect плюс живая текстовая сводка слева. Управляется шайбой и кнопками на руле.</p>
+          <div class="mode-tags">
+            <span class="mode-tag">Шайба и руль</span>
+            <span class="mode-tag">Музыка не гаснет</span>
+            <span class="mode-tag">Поля 0% / 4%</span>
+          </div>
+        </article>
+        <article class="mode-glass-card">
+          <div class="mode-card-head">
+            <span class="mode-num">02</span>
+            <h3>Split-Screen (2 окна Coolwalk)</h3>
+          </div>
+          <p>Компактный мини-виджет SkyMonitor справа прямо рядом с Яндекс Навигатором, 2ГИС или Google Картами. Листайте экраны на ходу, не сворачивая маршрут.</p>
+          <div class="mode-tags">
+            <span class="mode-tag">Рядом с картой</span>
+            <span class="mode-tag">Безопасная зона</span>
+            <span class="mode-tag">Экраны 7"–10.25"</span>
+          </div>
+        </article>
+        <article class="mode-glass-card">
+          <div class="mode-card-head">
+            <span class="mode-num">03</span>
+            <h3>Режим «Приборка»</h3>
+          </div>
+          <p>Полноэкранная панель приборов без Android Auto — для смартфона на держателе, Android-магнитолы (Teyes / FYT) и приставок WIZCAR / Carlinkit. Альбомная и книжная ориентация.</p>
+          <div class="mode-tags">
+            <span class="mode-tag">Быстрый опрос ~2 Гц</span>
+            <span class="mode-tag">6 тем «Кодо»</span>
+            <span class="mode-tag">Голос за рулём</span>
+          </div>
+        </article>
       </div>
     </section>
 
     <section id="real-charts">
-      <h2>Примеры реальных графиков SkyMonitor (CSV-логи)</h2>
+      <h2>Примеры реальных графиков по CSV-логам SkyMonitor</h2>
       <p class="charts-lead">
-        SkyMonitor записывает поездки в CSV (до 45 параметров) и строит графики прямо на смартфоне — без компьютера и Excel.
-        Ниже — реальные зимние замеры на Mazda CX-5 AWD: видно, как на самом деле греется АКПП, ведёт себя термостат и проседает АКБ в мороз.
+        SkyMonitor записывает каждую поездку в стандартный CSV-файл (до 45 параметров, шаг ~2 с) и умеет показывать компактные офлайн-графики прямо на смартфоне.
+        А при выгрузке CSV через кнопку «Поделиться» его можно за секунду отдать <strong>нейросети (ИИ)</strong> или открыть в Excel для глубокого разбора — ниже приведены именно такие реальные зимние замеры с Mazda CX-5 AWD.
       </p>
+      <div class="charts-ai-note">
+        <strong>Обратите внимание:</strong> представленные ниже подробные графики с выносками и комментариями <strong>построены с помощью ИИ</strong> на основе реальных CSV-логов, записанных SkyMonitor в поездках (не самим приложением). Внутри самого SkyMonitor доступен собственный встроенный офлайн-анализатор с базовыми графиками температур, напряжения АКБ и AWD без интернета.
+      </div>
 
       <div class="charts-stack">
         <article class="chart-showcase-card">
