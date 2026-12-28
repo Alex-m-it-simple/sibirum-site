@@ -175,6 +175,286 @@
     @media (max-width: 640px) {
       .manual-block { padding: 15px; }
     }
+
+    /* === Фикс якорного скролла, мобильной шапки и тач-кнопок === */
+    :root {
+      --topbar-h: 88px;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--topbar-h);
+    }
+    section[id],
+    article[id],
+    [id^="manual-"],
+    #real-charts,
+    #headswap-guide,
+    #pricing,
+    #faq,
+    #setup,
+    #compatibility,
+    #guides,
+    #visuals,
+    #whats-new {
+      scroll-margin-top: var(--topbar-h);
+    }
+    .manual-diagram img {
+      aspect-ratio: 1280 / 760;
+      object-fit: cover;
+    }
+    .manual-toc a.toc-external {
+      border-color: rgba(20, 184, 166, 0.55);
+      background: rgba(15, 118, 110, 0.24);
+      color: #99f6e4;
+    }
+    .manual-toc a.toc-external:hover {
+      border-color: rgba(45, 212, 191, 0.9);
+      background: rgba(15, 118, 110, 0.42);
+    }
+
+    /* === Блок «Примеры реальных графиков» (#real-charts) в тёмном стиле SkyMonitor === */
+    .charts-lead {
+      color: #94a3b8;
+      margin: 0 0 22px;
+      max-width: 860px;
+      line-height: 1.6;
+    }
+    .charts-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .chart-showcase-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+    .chart-media-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(7, 13, 26, 0.85);
+      border: 0;
+      border-right: 1px solid rgba(148, 163, 184, 0.16);
+      cursor: zoom-in;
+      width: 100%;
+      text-align: left;
+    }
+    .chart-media-btn img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      transition: transform 0.2s ease;
+    }
+    .chart-media-btn:hover img {
+      transform: scale(1.012);
+    }
+    .chart-media-btn.ratio-1024-601 img { aspect-ratio: 1024 / 601; }
+    .chart-media-btn.ratio-1024-576 img { aspect-ratio: 1024 / 576; }
+    .chart-zoom-pill {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(2, 6, 23, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .chart-card-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .chart-card-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .chart-card-body h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      line-height: 1.32;
+      color: #f8fafc;
+    }
+    .chart-card-body p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.56;
+      color: #cbd5e1;
+    }
+    .chart-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chart-metric {
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .chart-metric strong {
+      color: #38bdf8;
+    }
+
+    /* Баннер-перелинковка на /skymonitor/headswap-1025/ */
+    .headswap-promo {
+      margin-top: 22px;
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.24) 0%, rgba(15, 23, 42, 0.82) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .headswap-promo-text {
+      max-width: 660px;
+    }
+    .headswap-promo h3 {
+      margin: 8px 0 8px;
+      font-size: 1.22rem;
+      color: #f8fafc;
+    }
+    .headswap-promo p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    /* Сетка 2x2 для 4 технических гайдов в #guides */
+    #guides .guides-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    /* Лайтбокс увеличения графиков и схем */
+    .sm-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+    .sm-lightbox.open {
+      display: flex;
+    }
+    .sm-lightbox img {
+      max-width: 96vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      background: #0f172a;
+    }
+    .sm-lightbox-close {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* Адаптация под смартфоны (360–768 px) */
+    @media (max-width: 860px) {
+      .chart-showcase-card {
+        grid-template-columns: 1fr;
+      }
+      .chart-media-btn {
+        border-right: 0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      }
+      #guides .guides-grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 720px) {
+      .topbar .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      .topbar .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 8px;
+        padding-bottom: 2px;
+      }
+      .topbar .nav::-webkit-scrollbar {
+        display: none;
+      }
+      .topbar .nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .hero .cta-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero .cta-row .btn,
+      .headswap-promo .btn,
+      .cta-banner .btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+      .manual-toc {
+        gap: 8px;
+      }
+      .manual-toc a {
+        min-height: 40px;
+        font-size: 0.88rem;
+      }
+      .chart-card-body {
+        padding: 16px;
+      }
+      .headswap-promo {
+        padding: 18px;
+      }
+    }
+
   </style>
   <script type="application/ld+json">
 {
@@ -359,10 +639,12 @@
       </a>
       <nav class="nav" aria-label="Основная навигация">
         <a href="/skymonitor/" class="active">SkyMonitor</a>
+        <a href="#real-charts">Графики</a>
         <a href="#manual">Инструкция</a>
+        <a href="/skymonitor/headswap-1025/">10.25" Headswap</a>
         <a href="/blog/">Гайды Mazda</a>
-        <a href="/skymonitor/#faq">FAQ</a>
-        <a class="btn btn-primary btn-sm" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Скачать в RuStore</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener noreferrer">Скачать в RuStore</a>
       </nav>
     </div>
   </header>
@@ -391,7 +673,7 @@
           Температура АКПП (7E1) и передача D1–D6, масло двигателя, 3D-шины TPMS, нагрузка муфты i-Activ AWD %, схема пропусков зажигания Ц1–Ц4, точная причина блокировки i-Stop и расшифровка Check Engine — прямо в Android Auto или в режиме полноэкранной «Приборки» без ручной настройки PID.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener" data-cta="rustore-download">Скачать в RuStore — Бесплатный старт</a>
+          <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener noreferrer" data-cta="rustore-download">Скачать в RuStore — Бесплатный старт</a>
           <a class="btn btn-secondary" href="#manual">Подробная инструкция</a>
           <a class="btn btn-secondary" href="#pricing">Бесплатно vs Pro (449 ₽)</a>
         </div>
@@ -442,7 +724,7 @@
       <h2>Три режима работы: Android Auto, 3D-телеметрия и «Приборка»</h2>
       <div class="grid-3">
         <figure class="visual-card" style="margin:0">
-          <a href="/assets/img/site_mode1_android_auto.png" target="_blank" rel="noopener">
+          <a href="/assets/img/site_mode1_android_auto.png" target="_blank" rel="noopener noreferrer">
             <img class="mode-panel-img" src="/assets/img/site_mode1_android_auto.png" alt="SkyMonitor в Android Auto: реальные экраны Mazda 6 (2 окна Coolwalk) и Mazda CX-5 (1 окно со сводкой)" width="1200" height="750" loading="lazy" />
           </a>
           <figcaption class="visual-card-body">
@@ -451,7 +733,7 @@
           </figcaption>
         </figure>
         <figure class="visual-card" style="margin:0">
-          <a href="/assets/img/site_mode2_3d_telemetry.png" target="_blank" rel="noopener">
+          <a href="/assets/img/site_mode2_3d_telemetry.png" target="_blank" rel="noopener noreferrer">
             <img class="mode-panel-img" src="/assets/img/site_mode2_3d_telemetry.png" alt="Реальная 3D-телеметрия Mazda в SkyMonitor: TPMS с полным приводом AWD, пропуски Ц1-Ц4 и дуговые приборы АКПП/ОЖ" width="1200" height="750" loading="lazy" />
           </a>
           <figcaption class="visual-card-body">
@@ -460,7 +742,7 @@
           </figcaption>
         </figure>
         <figure class="visual-card" style="margin:0">
-          <a href="/assets/img/site_mode3_priborka.png" target="_blank" rel="noopener">
+          <a href="/assets/img/site_mode3_priborka.png" target="_blank" rel="noopener noreferrer">
             <img class="mode-panel-img" src="/assets/img/site_mode3_priborka.png" alt="Режим Приборка и офлайн-диагностика SkyMonitor на смартфоне: просадка стартера, пропуски, ОДО и графики CSV" width="1200" height="750" loading="lazy" />
           </a>
           <figcaption class="visual-card-body">
@@ -468,6 +750,97 @@
             <p>Полноэкранная приборка для смартфона, WIZCAR и Android-магнитол, плюс просадка АКБ (250 мс), i-Stop, журнал пусков и графики поездок CSV в телефоне.</p>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section id="real-charts">
+      <h2>Примеры реальных графиков SkyMonitor (CSV-логи)</h2>
+      <p class="charts-lead">
+        SkyMonitor записывает поездки в CSV (до 45 параметров) и строит графики прямо на смартфоне — без компьютера и Excel.
+        Ниже — реальные зимние замеры на Mazda CX-5 AWD: видно, как на самом деле греется АКПП, ведёт себя термостат и проседает АКБ в мороз.
+      </p>
+
+      <div class="charts-stack">
+        <article class="chart-showcase-card">
+          <button type="button" class="chart-media-btn ratio-1024-601" data-sm-zoom="/assets/img/chart-warmup-atf-oj.jpg" aria-label="Увеличить график зимнего прогрева ДВС и АКПП в -9 °C">
+            <img src="/assets/img/chart-warmup-atf-oj.jpg" alt="Mazda CX-5 AWD: реальный зимний прогрев ДВС и АКПП в -9 °C по логам SkyMonitor" width="1024" height="601" loading="lazy" />
+            <span class="chart-zoom-pill">🔍 Увеличить</span>
+          </button>
+          <div class="chart-card-body">
+            <div>
+              <span class="chart-card-kicker">Зимний прогрев · −9 °C · 45,3 км</span>
+              <h3>Почему нельзя газовать, когда погасла синяя лампа</h3>
+              <p>
+                Через 3,5 минуты после запуска синяя лампа на приборке гаснет (ОЖ 50 °C), но в коробке Skyactiv-Drive
+                в этот момент всего <strong>+5,2 °C</strong>. Даже после 17 минут холостого хода в АКПП лишь 27 °C,
+                а на рабочие 80 °C коробка выходит на <strong>25 минут позже двигателя</strong>.
+              </p>
+            </div>
+            <div class="chart-metrics">
+              <span class="chart-metric">Старт: <strong>ОЖ −9° / АКПП −8,8°</strong></span>
+              <span class="chart-metric">ОЖ 90 °C: <strong>29,6 мин</strong></span>
+              <span class="chart-metric">АКПП 80 °C: <strong>55,1 мин</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="chart-showcase-card">
+          <button type="button" class="chart-media-btn ratio-1024-601" data-sm-zoom="/assets/img/chart-frost-22-akb-thermostat.jpg" aria-label="Увеличить график проверки термостата и просадки АКБ в -22 °C">
+            <img src="/assets/img/chart-frost-22-akb-thermostat.jpg" alt="Проверка Mazda CX-5 в -22 °C: термостат 81 °C, просадка АКБ до 8,6 В на тёплом моторе, коррекция LTFT и TPMS" width="1024" height="601" loading="lazy" />
+            <span class="chart-zoom-pill">🔍 Увеличить</span>
+          </button>
+          <div class="chart-card-body">
+            <div>
+              <span class="chart-card-kicker">Мороз −22 °C · 4 городские поездки · 1 942 строки CSV</span>
+              <h3>Термостат в норме (81 °C), а АКБ просела до 8,6 В</h3>
+              <p>
+                Замер каждые 250 мс поймал скрытую просадку батареи до <strong>8,6 В даже на прогретом моторе</strong> (ОЖ 67 °C) —
+                ранний сигнал, который не покажет обычный вольтметр. Термостат уверенно держит 81 °C, а датчики шин TPMS
+                отработали все 4 поездки в −22 °C без единого пропуска.
+              </p>
+            </div>
+            <div class="chart-metrics">
+              <span class="chart-metric">Термостат: <strong>81 °C ✓</strong></span>
+              <span class="chart-metric">Просадка пуска: <strong>8,6 В!</strong></span>
+              <span class="chart-metric">TPMS: <strong>0 пропусков</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="chart-showcase-card">
+          <button type="button" class="chart-media-btn ratio-1024-576" data-sm-zoom="/assets/img/chart-istop-akb-50km.jpg" aria-label="Увеличить график поездки 50 км и просадки АКБ на 29-секундном i-Stop">
+            <img src="/assets/img/chart-istop-akb-50km.jpg" alt="50 км после зарядки АКБ: генератор 14,2 В в норме и крупный план 29-секундной остановки i-Stop с просадкой до 11,9 В" width="1024" height="576" loading="lazy" />
+            <span class="chart-zoom-pill">🔍 Увеличить</span>
+          </button>
+          <div class="chart-card-body">
+            <div>
+              <span class="chart-card-kicker">Диагностика АКБ и i-Stop · 50 км · 53,6 мин</span>
+              <h3>Наглядный тест остаточной ёмкости АКБ под i-Stop</h3>
+              <p>
+                Всю 50-километровую поездку генератор стабильно выдаёт <strong>14,2 В</strong>, но на крупном плане 29-секундной
+                остановки i-Stop видно быстрое падение с <strong>12,8 В до 11,9 В</strong> (и 11,8 В на рестарте).
+                За один выезд понятно, что генератор исправен, а проблема именно в остаточной ёмкости батареи.
+              </p>
+            </div>
+            <div class="chart-metrics">
+              <span class="chart-metric">Генератор: <strong>14,2 В (норма)</strong></span>
+              <span class="chart-metric">i-Stop 29 сек: <strong>12,8 → 11,9 В</strong></span>
+              <span class="chart-metric">Расход: <strong>7,2 л/100 км</strong></span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="headswap-promo" id="headswap-guide">
+        <div class="headswap-promo-text">
+          <span class="pill">Шпаргалка · Mazda CX-5 (Китай) · 10.25"</span>
+          <h3>Широкий экран 10.25" и Headswap? Собрали эталонные настройки</h3>
+          <p>
+            Точное разрешение <code>1728×648</code>, <code>180 dpi</code>, исправление блёклых цветов, боковые поля <code>4%</code>
+            и пошаговый вывод виджета SkyMonitor в правую плитку Coolwalk рядом с навигатором.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="/skymonitor/headswap-1025/">Открыть гайд 10.25" →</a>
       </div>
     </section>
 
@@ -488,7 +861,7 @@
             <li>Поиск кодов Check Engine (Mode 03 / 07) и полный <strong>Демо-режим</strong> всех экранов дома без авто</li>
             <li>Базовый режим полноэкранной «Приборки» на смартфоне и Android-боксах</li>
           </ul>
-          <a class="btn btn-secondary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Попробовать бесплатно</a>
+          <a class="btn btn-secondary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener noreferrer">Попробовать бесплатно</a>
         </div>
 
         <div class="price-card pro">
@@ -506,7 +879,7 @@
             <li><strong>Экспресс-проверка авто</strong>, расшифровка и сброс Check Engine (Mode 04), запись и анализ поездок CSV</li>
             <li><strong>Все 6 тем оформления</strong> (включая «Кодо» и «Светлый Кодо»), конструктор «Мой экран» (28 датчиков) и автолистание</li>
           </ul>
-          <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Скачать и открыть Pro в RuStore</a>
+          <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener noreferrer">Скачать и открыть Pro в RuStore</a>
         </div>
       </div>
       <p class="cta-note">
@@ -638,6 +1011,7 @@
         <a href="#manual-home">2. Вкладка «Главная» и «Приборка»</a>
         <a href="#manual-diag">3. «Диагностика» (АКБ, Ц1–Ц4, CSV)</a>
         <a href="#manual-settings">4. «Экран AA» и «Настройки»</a>
+        <a href="/skymonitor/headswap-1025/" class="toc-external">5. Экран 10.25" и Headswap →</a>
       </nav>
 
       <!-- БЛОК 1: ANDROID AUTO -->
@@ -647,7 +1021,7 @@
           <span class="pill">Шайба • Кнопки на руле • Голос</span>
         </div>
         <figure class="manual-diagram">
-          <a href="/assets/img/guide_01_android_auto_controls.png" target="_blank" rel="noopener">
+          <a href="/assets/img/guide_01_android_auto_controls.png" target="_blank" rel="noopener noreferrer">
             <img src="/assets/img/guide_01_android_auto_controls.png" alt="Схема 1: назначение кнопок SkyMonitor на экране Android Auto Mazda" width="1280" height="760" loading="lazy" />
           </a>
           <figcaption>Схема 1. Полноэкранный режим Android Auto на Mazda CX-5. Все кнопки доступны штатной шайбой и кнопками на руле (нажмите на схему для увеличения).</figcaption>
@@ -704,7 +1078,7 @@
           </li>
         </ul>
         <div class="manual-tip">
-          <strong>Подсказка для широкого экрана 10.25" (CX-5 / Mazda 6):</strong> чтобы вывести SkyMonitor в правую плитку Coolwalk рядом с навигатором, перейдите шайбой в правое окно медиа и нажмите <code>…</code> в правом верхнем углу → <strong>SkyMonitor</strong>. Если используете <strong>Headswap</strong> на китайской CX-5 (ГУ KBST-669C0), оптимальные параметры: прямой проброс, <code>1728×648</code>, <code>180 dpi</code> и поля <strong>4% (10.25")</strong> в SkyMonitor.
+          <strong>Подсказка для широкого экрана 10.25" (CX-5 / Mazda 6):</strong> чтобы вывести SkyMonitor в правую плитку Coolwalk рядом с навигатором, перейдите шайбой в правое окно медиа и нажмите <code>…</code> в правом верхнем углу → <strong>SkyMonitor</strong>. Если используете <strong>Headswap</strong> на китайской CX-5 (ГУ KBST-669C0), оптимальные параметры: прямой проброс, <code>1728×648</code>, <code>180 dpi</code> и поля <strong>4% (10.25")</strong> — <a href="/skymonitor/headswap-1025/" style="color:#7dd3fc;font-weight:600">подробная шпаргалка 10.25" →</a>.
         </div>
       </article>
 
@@ -715,7 +1089,7 @@
           <span class="pill">Ежедневный контроль • WIZCAR • Android-ГУ</span>
         </div>
         <figure class="manual-diagram">
-          <a href="/assets/img/guide_02_home_tab.png" target="_blank" rel="noopener">
+          <a href="/assets/img/guide_02_home_tab.png" target="_blank" rel="noopener noreferrer">
             <img src="/assets/img/guide_02_home_tab.png" alt="Схема 2: элементы вкладки Главная в приложении SkyMonitor" width="1280" height="760" loading="lazy" />
           </a>
           <figcaption>Схема 2. Вкладка «Главная» на смартфоне (тёмная тема синхронизирована с темой «Кодо» в автомобиле).</figcaption>
@@ -773,7 +1147,7 @@
           <span class="pill">АКБ 250 мс • Mode 06 • i-Stop • CSV</span>
         </div>
         <figure class="manual-diagram">
-          <a href="/assets/img/guide_03_diagnostics_tabs.png" target="_blank" rel="noopener">
+          <a href="/assets/img/guide_03_diagnostics_tabs.png" target="_blank" rel="noopener noreferrer">
             <img src="/assets/img/guide_03_diagnostics_tabs.png" alt="Схема 3: вкладка Диагностика (Текущая и Журнал CSV) в SkyMonitor" width="1280" height="760" loading="lazy" />
           </a>
           <figcaption>Схема 3. Три раздела диагностики: «Текущая» (слева), «Журнал» с записью и анализом CSV (справа) и «Сервис» (Check Engine, проверка авто и тест ELM327).</figcaption>
@@ -853,7 +1227,7 @@
           <span class="pill">6 тем • 28 датчиков • Профили TPMS</span>
         </div>
         <figure class="manual-diagram">
-          <a href="/assets/img/guide_04_aa_screen_and_settings.png" target="_blank" rel="noopener">
+          <a href="/assets/img/guide_04_aa_screen_and_settings.png" target="_blank" rel="noopener noreferrer">
             <img src="/assets/img/guide_04_aa_screen_and_settings.png" alt="Схема 4: настройка геометрии и тем на вкладке Экран AA и тестер ELM327" width="1280" height="760" loading="lazy" />
           </a>
           <figcaption>Схема 4. Вкладка «Экран AA» с живым превью (слева) и блок «Тестер ELM327 / Скан TPMS» с выгрузкой лога (справа).</figcaption>
@@ -907,7 +1281,7 @@
 
     <section id="guides">
       <h2>Полезные технические гайды для владельцев Mazda</h2>
-      <div class="grid-3">
+      <div class="guides-grid-4">
         <article class="card">
           <span class="pill" style="margin-bottom:10px;display:inline-block">АКПП и Android Auto</span>
           <h3><a href="/blog/temperatura-akpp-mazda-android-auto/">Температура АКПП Mazda (7E1) в Android Auto без прошивки</a></h3>
@@ -922,6 +1296,11 @@
           <span class="pill" style="margin-bottom:10px;display:inline-block">OBD-II, TPMS и Mode 06</span>
           <h3><a href="/blog/vybor-elm327-i-tpms-mazda-skyactiv/">Какой ELM327 выбрать для Mazda, шины TPMS и пропуски Mode 06</a></h3>
           <p>Сравнение PIC18F25K80, Vgate BLE и vLinker, почему датчики шин спят на стоянке и как проверить реальный пробег перед покупкой.</p>
+        </article>
+        <article class="card">
+          <span class="pill" style="margin-bottom:10px;display:inline-block">Экран 10.25" и Headswap</span>
+          <h3><a href="/skymonitor/headswap-1025/">Настройка Headswap и Android Auto на экране 10.25" (CX-5 Китай)</a></h3>
+          <p>Эталонные параметры ГУ KBST-669C0 (1728×648, 180 dpi), решение блёклой картинки, таблица полей 0–24% и вывод виджета справа от карты.</p>
         </article>
       </div>
     </section>
@@ -977,7 +1356,7 @@
         <h3>Готовы вывести скрытые датчики вашей Mazda?</h3>
         <p>Скачайте SkyMonitor v1.1.0 в RuStore: бесплатный старт, Демо-режим всех экранов и 3-секундная проверка вашего ELM327.</p>
       </div>
-      <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener">Открыть в RuStore</a>
+      <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/ru.sibirum.skymonitor" target="_blank" rel="noopener noreferrer">Открыть в RuStore</a>
     </section>
 
 
@@ -985,6 +1364,7 @@
       <div class="footer-links">
         <a href="/">Главная СибирУм</a>
         <a href="/skymonitor/">SkyMonitor — для Mazda</a>
+        <a href="/skymonitor/headswap-1025/">Настройка 10.25" Headswap</a>
         <a href="/blog/">Блог и гайды Mazda</a>
         <a href="/privacy-skymonitor">Политика конфиденциальности</a>
         <a href="/terms">Пользовательское соглашение</a>
@@ -994,6 +1374,123 @@
       <div class="disclaimer">SkyMonitor — неофициальное программное обеспечение для диагностики через OBD-II. Не связано с Mazda Motor Corporation. Все упомянутые товарные знаки принадлежат их правообладателям.</div>
     </footer>
   </main>
+
+
+  <!-- Лайтбокс для графиков -->
+  <div class="sm-lightbox" id="smLightbox" role="dialog" aria-modal="true" aria-label="Увеличенный график SkyMonitor">
+    <button class="sm-lightbox-close" type="button" aria-label="Закрыть">×</button>
+    <img id="smLightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      var topbar = document.querySelector('.topbar');
+
+      function getHeaderOffset() {
+        if (!topbar) return 76;
+        var pos = window.getComputedStyle(topbar).position;
+        if (pos === 'sticky' || pos === 'fixed') {
+          return Math.ceil(topbar.getBoundingClientRect().height) + 16;
+        }
+        return 16;
+      }
+
+      function syncTopbarVar() {
+        document.documentElement.style.setProperty('--topbar-h', getHeaderOffset() + 'px');
+      }
+
+      syncTopbarVar();
+      window.addEventListener('resize', syncTopbarVar, { passive: true });
+      if (topbar && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncTopbarVar).observe(topbar);
+      }
+
+      function eagerLoadImagesAbove(targetEl) {
+        var targetTop = targetEl.getBoundingClientRect().top + window.scrollY;
+        document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+          var imgTop = img.getBoundingClientRect().top + window.scrollY;
+          if (imgTop <= targetTop + 400) {
+            img.setAttribute('loading', 'eager');
+          }
+        });
+      }
+
+      function scrollToTarget(targetEl, instant) {
+        if (!targetEl) return;
+        syncTopbarVar();
+        eagerLoadImagesAbove(targetEl);
+
+        var calcY = function () {
+          return Math.max(0, Math.round(targetEl.getBoundingClientRect().top + window.scrollY - getHeaderOffset()));
+        };
+
+        window.scrollTo({ top: calcY(), behavior: instant ? 'auto' : 'smooth' });
+
+        // Повторная коррекция после подгрузки отложенных изображений на мобильном
+        [260, 620].forEach(function (delay) {
+          window.setTimeout(function () {
+            var desiredY = calcY();
+            if (Math.abs(window.scrollY - desiredY) > 24) {
+              window.scrollTo({ top: desiredY, behavior: 'auto' });
+            }
+          }, delay);
+        });
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var href = link.getAttribute('href');
+          if (!href || href.length < 2) return;
+          var id = decodeURIComponent(href.slice(1));
+          var target = document.getElementById(id);
+          if (!target) return;
+          e.preventDefault();
+          if (history.replaceState) {
+            history.replaceState(null, '', '#' + encodeURIComponent(id));
+          }
+          scrollToTarget(target, false);
+        });
+      });
+
+      // Если перешли по прямой ссылке с якорем (#manual, #real-charts, #faq)
+      if (window.location.hash && window.location.hash.length > 1) {
+        var initId = decodeURIComponent(window.location.hash.slice(1));
+        var initTarget = document.getElementById(initId);
+        if (initTarget) {
+          window.addEventListener('load', function () {
+            scrollToTarget(initTarget, true);
+          });
+        }
+      }
+
+      // Лайтбокс для графиков
+      var lb = document.getElementById('smLightbox');
+      var lbImg = document.getElementById('smLightboxImg');
+      if (lb && lbImg) {
+        function openLb(src, alt) {
+          lbImg.src = src;
+          lbImg.alt = alt || 'График SkyMonitor';
+          lb.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+        function closeLb() {
+          lb.classList.remove('open');
+          lbImg.src = '';
+          document.body.style.overflow = '';
+        }
+        document.querySelectorAll('[data-sm-zoom]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var img = el.querySelector('img');
+            openLb(el.getAttribute('data-sm-zoom'), img ? img.alt : '');
+          });
+        });
+        lb.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+        });
+      }
+    })();
+  </script>
 
   <script src="/assets/js/holiday.js" defer></script>
 </body>
