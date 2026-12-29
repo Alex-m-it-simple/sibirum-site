@@ -1580,7 +1580,7 @@
           if (!target) return;
           e.preventDefault();
           if (history.replaceState) {
-            history.replaceState(null, '', '#' + encodeURIComponent(id));
+            history.replaceState(null, '', window.location.pathname + window.location.search + '#' + encodeURIComponent(id));
           }
           scrollToTarget(target, false);
         });
@@ -1622,6 +1622,41 @@
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
         });
+      }
+
+      // Проброс UTM-меток в трекер AppMetrica (без cookie и хранилищ)
+      if (window.location.search && typeof URLSearchParams !== 'undefined') {
+        var incoming = new URLSearchParams(window.location.search);
+        var utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+        var paramsToPass = utmKeys.filter(function (k) { return incoming.get(k); });
+
+        if (paramsToPass.length) {
+          var fileExtRe = /\.(pdf|zip|apk|png|jpe?g|webp|svg|mp4|csv|txt)$/i;
+          document.querySelectorAll('a[href]').forEach(function (a) {
+            var rawHref = (a.getAttribute('href') || '').trim();
+            if (!rawHref || rawHref.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(rawHref)) {
+              return;
+            }
+            try {
+              var url = new URL(a.href, window.location.href);
+              var isAppMetrica = /(^|\.)appmetrica\.yandex\./i.test(url.hostname);
+              var isSameSite = url.origin === window.location.origin && !fileExtRe.test(url.pathname);
+
+              if (isSameSite && url.pathname === window.location.pathname && url.hash) {
+                return;
+              }
+
+              if (isAppMetrica || isSameSite) {
+                paramsToPass.forEach(function (k) {
+                  url.searchParams.set(k, incoming.get(k));
+                });
+                a.href = url.toString();
+              }
+            } catch (e) {
+              // Пропускаем некорректные ссылки
+            }
+          });
+        }
       }
     })();
   </script>
